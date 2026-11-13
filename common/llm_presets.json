@@ -1,0 +1,98 @@
+[
+  {
+    "id": "fast",
+    "name": "fast",
+    "summary": "quick replies",
+    "description": "Autocomplete, chat suggestions, simple Q&A",
+    "origin": "system",
+    "enabled": true,
+    "version": 1,
+    "sort_order": 10,
+    "parameters": {
+      "temperature": 0.5,
+      "max_tokens": 1024,
+      "reasoning_effort": "none",
+      "enable_cache": false
+    }
+  },
+  {
+    "id": "strict",
+    "name": "strict",
+    "summary": "exact answers",
+    "description": "Lookup, extraction, routing, classification, sentiment tagging, short structured output (e.g. calendar resolution, intent routing)",
+    "origin": "system",
+    "enabled": true,
+    "version": 1,
+    "sort_order": 20,
+    "parameters": {
+      "temperature": 0.0,
+      "max_tokens": 4096,
+      "reasoning_effort": "none",
+      "enable_cache": true
+    }
+  },
+  {
+    "id": "balanced",
+    "name": "balanced",
+    "summary": "general chat",
+    "description": "General chat, customer support, content summarization, email drafting, product descriptions",
+    "origin": "system",
+    "enabled": true,
+    "version": 1,
+    "sort_order": 30,
+    "parameters": {
+      "temperature": 0.5,
+      "max_tokens": 4096,
+      "reasoning_effort": "low",
+      "enable_cache": true
+    }
+  },
+  {
+    "id": "data",
+    "name": "data",
+    "summary": "tool & data calls",
+    "description": "Tool-using data retrieval, NL-to-SQL data agents, large result sets",
+    "origin": "system",
+    "enabled": true,
+    "version": 1,
+    "sort_order": 40,
+    "parameters": {
+      "temperature": 0.1,
+      "max_tokens": 32768,
+      "reasoning_effort": "low",
+      "enable_cache": true
+    }
+  },
+  {
+    "id": "precise",
+    "name": "precise",
+    "summary": "accurate analysis",
+    "description": "Financial data, medical Q&A, legal summaries, school quizzes, fact-based research, code review, report/JSON synthesis, orchestration decisions",
+    "origin": "system",
+    "enabled": true,
+    "version": 1,
+    "sort_order": 50,
+    "parameters": {
+      "temperature": 0.2,
+      "max_tokens": 65536,
+      "reasoning_effort": "medium",
+      "enable_cache": true
+    }
+  },
+  {
+    "id": "thorough",
+    "name": "thorough",
+    "summary": "deep reasoning",
+    "description": "Multi-tool agents, deep research, peer analysis, complex reasoning chains, audit reports, diagnosis support",
+    "origin": "system",
+    "enabled": true,
+    "version": 1,
+    "sort_order": 60,
+    "parameters": {
+      "temperature": 0.1,
+      "max_tokens": 65536,
+      "reasoning_effort": "high",
+      "enable_cache": true
+    }
+  }
+]
