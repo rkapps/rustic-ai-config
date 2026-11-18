@@ -1,0 +1,21 @@
+{
+  "mcp_servers": [
+    {
+      "id": "Tavily",
+      "name": "Tavily",
+      "url": "https://mcp.tavily.com/mcp/",
+      "api_key_env": "TAVILY_API_KEY",
+      "enabled_tools": ["tavily_search", "tavily_extract", "tavily_crawl"],
+      "all_tools": ["tavily_search", "tavily_extract", "tavily_crawl"]
+    },
+    {
+      "id": "BsetDomo",
+      "name": "BsetDomo",
+      "url": "https://bassettfurniture.domo.com/api/ai/v1/assistant/mcp/toolkits/e3206540-5741-4afc-93e0-d5f0cdf178d4",
+      "api_key_env": "BSET_DOMO_TOKEN",
+      "auth_header_name": "X-Domo-Developer-Token",
+      "enabled_tools": ["domo_sql_query"],
+      "all_tools": ["domo_sql_query"]
+    }
+  ]
+}
