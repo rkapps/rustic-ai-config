@@ -1,0 +1,56 @@
+{
+  "user_prompt": "show me sales for 2026 by region",
+  "previous_stage_context": {
+    "retail-sales-data": {
+      "domo-retail-sales-data": {
+        "rows": {
+          "dataSourceId": "15dabf0f-7e84-4aba-8407-52db59ece80f",
+          "executedSql": "SELECT Year AS `Written Fiscal Year`, `District Manager Region`, SUM(Sales) AS Sales FROM `15dabf0f-7e84-4aba-8407-52db59ece80f` WHERE Year = 2026 AND TransactionFiscalWeek <= 49 GROUP BY Year, `District Manager Region`",
+          "rows": [
+            {
+              "Written Fiscal Year": 2026,
+              "District Manager Region": "SOUTHEAST",
+              "Sales": 61676654.92
+            },
+            {
+              "Written Fiscal Year": 2026,
+              "District Manager Region": "SOUTHWEST",
+              "Sales": 33733944.4
+            },
+            {
+              "Written Fiscal Year": 2026,
+              "District Manager Region": "NORTHEAST",
+              "Sales": 54923268.06
+            },
+            {
+              "Written Fiscal Year": 2026,
+              "District Manager Region": "WEST",
+              "Sales": 18795016.48
+            },
+            {
+              "Written Fiscal Year": 2026,
+              "District Manager Region": "MIDWEST",
+              "Sales": 16969248
+            },
+            {
+              "Written Fiscal Year": 2026,
+              "District Manager Region": "WEB STORE",
+              "Sales": 7618187.17
+            },
+            {
+              "Written Fiscal Year": 2026,
+              "District Manager Region": "CORPORATE",
+              "Sales": 0
+            },
+            {
+              "Written Fiscal Year": 2026,
+              "District Manager Region": "OTHER",
+              "Sales": 0
+            }
+          ]
+        },
+        "message": null
+      }
+    }
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "title": "Fiscal Year 2026 — Top 10 and Bottom 10 Stores by Sales",
+  "sections": [
+    {
+      "type": "context",
+      "title": "Fiscal Year 2026 — Store Sales Extremes",
+      "group": "overview",
+      "content": "For fiscal year 2026 (through fiscal week 51), **BASSETT WEB STORE** leads all locations with **$7.86M** in sales, while **PINEVILLE** and **RALEIGH** round out a strong Southeast showing near the top. At the other end, several warehouse and closed-store accounts post negative sales from returns, with **ST. LOUIS WAREHOUSE** at **-$9,318.00** the single lowest-performing line in the system."
+    },
+    {
+      "type": "metric_cards",
+      "title": "Snapshot",
+      "group": "snapshot",
+      "data": [
+        {
+          "label": "Top Store Sales",
+          "value": 7864913.31,
+          "format": "currency",
+          "change": null,
+          "signal": "up",
+          "benchmark": "BASSETT WEB STORE"
+        },
+        {
+          "label": "Top 10 Combined Sales",
+          "value": 58204954.28,
+          "format": "currency",
+          "change": null,
+          "signal": "up",
+          "benchmark": null
+        },
+        {
+          "label": "Bottom 10 Combined Sales",
+          "value": -25788.41,
+          "format": "currency",
+          "change": null,
+          "signal": "down",
+          "benchmark": null
+        },
+        {
+          "label": "Lowest Line Sales",
+          "value": -9318,
+          "format": "currency",
+          "change": null,
+          "signal": "down",
+          "benchmark": "ST. LOUIS WAREHOUSE"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Top 10 Stores by Sales — FY2026",
+      "group": "bset",
+      "headers": ["Region", "Store", "Sales", "Units"],
+      "formats": [null, null, "currency", "integer"],
+      "rows": [
+        {
+          "label": "WEB STORE",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "BASSETT WEB STORE",
+            { "value": 7864913.31, "note": null, "signal": "up" },
+            117614
+          ]
+        },
+        {
+          "label": "SOUTHEAST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "PINEVILLE ",
+            { "value": 7756883.29, "note": null, "signal": "up" },
+            9064
+          ]
+        },
+        {
+          "label": "SOUTHEAST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "RALEIGH",
+            { "value": 7369359.33, "note": null, "signal": "up" },
+            9105
+          ]
+        },
+        {
+          "label": "WEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "IRVINE",
+            { "value": 5892633.12, "note": null, "signal": "up" },
+            7311
+          ]
+        },
+        {
+          "label": "NORTHEAST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "KING OF PRUSSIA",
+            { "value": 5601104.4, "note": null, "signal": "up" },
+            5709
+          ]
+        },
+        {
+          "label": "SOUTHEAST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "GREENVILLE",
+            { "value": 5005508.71, "note": null, "signal": "up" },
+            7367
+          ]
+        },
+        {
+          "label": "SOUTHWEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "AUSTIN #1",
+            { "value": 4959806.78, "note": null, "signal": "up" },
+            9488
+          ]
+        },
+        {
+          "label": "SOUTHEAST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "PERIMETER",
+            { "value": 4620035.89, "note": null, "signal": "up" },
+            6367
+          ]
+        },
+        {
+          "label": "WEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "SCOTTSDALE",
+            { "value": 4613989.42, "note": null, "signal": "up" },
+            6092
+          ]
+        },
+        {
+          "label": "NORTHEAST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "PARAMUS",
+            { "value": 4520720.03, "note": null, "signal": "up" },
+            6042
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "label": "TOTAL",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "",
+            { "value": 58204954.28, "note": null, "signal": "up" },
+            184159
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bottom 10 Stores by Sales — FY2026",
+      "group": "bset",
+      "headers": ["Region", "Store", "Sales", "Units"],
+      "formats": [null, null, "currency", "integer"],
+      "rows": [
+        {
+          "label": "MIDWEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "ST. LOUIS WAREHOUSE",
+            { "value": -9318, "note": null, "signal": "down" },
+            -2
+          ]
+        },
+        {
+          "label": "NORTHEAST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "ESSEX MD WAREHOUSE",
+            { "value": -8531.71, "note": null, "signal": "down" },
+            -5
+          ]
+        },
+        {
+          "label": "NORTHEAST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "CONNECTICUT WAREHOUSE",
+            { "value": -2358, "note": null, "signal": "down" },
+            -2
+          ]
+        },
+        {
+          "label": "WEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "PHOENIX WAREHOUSE",
+            { "value": -1699, "note": null, "signal": "down" },
+            -4
+          ]
+        },
+        {
+          "label": "WEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "ZCLOSED - WOODLAND HILLS",
+            { "value": -1638, "note": null, "signal": "down" },
+            -2
+          ]
+        },
+        {
+          "label": "WEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "ZCLOSED LAS VEGAS WHSE",
+            { "value": -1598, "note": null, "signal": "down" },
+            -2
+          ]
+        },
+        {
+          "label": "SOUTHEAST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "KNOXVILLE WAREHOUSE",
+            { "value": -494.16, "note": null, "signal": "down" },
+            -1
+          ]
+        },
+        {
+          "label": "SOUTHWEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "ZCLOSED WICHITA",
+            { "value": -418, "note": null, "signal": "down" },
+            0
+          ]
+        },
+        {
+          "label": "SOUTHWEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "Z- CLOSED FORT WORTH",
+            { "value": 24.46, "note": null, "signal": "up" },
+            -3
+          ]
+        },
+        {
+          "label": "SOUTHWEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "HOUSTON WAREHOUSE ",
+            { "value": 242, "note": null, "signal": "up" },
+            3
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "label": "TOTAL",
+          "format": null,
+          "kind": null,
+          "cells": [
+            "",
+            { "value": -25788.41, "note": null, "signal": "down" },
+            -18
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insight_cards",
+      "title": "Key Insights",
+      "group": "insights",
+      "data": [
+        {
+          "title": "E-commerce is now the single largest revenue line",
+          "signal": "up",
+          "evidence": "**BASSETT WEB STORE** posted **$7.86M** in FY2026 sales, edging out every brick-and-mortar location including **PINEVILLE** ($7.76M) and **RALEIGH** ($7.37M). This confirms the web channel has become a core revenue driver, not a side channel, and deserves dedicated marketing and inventory attention.",
+          "source": "Domo retail data"
+        },
+        {
+          "title": "Southeast dominates the top of the store ranking",
+          "signal": "up",
+          "evidence": "Three of the top 10 stores — **PINEVILLE**, **RALEIGH**, and **GREENVILLE** — sit in the **SOUTHEAST** region, together contributing over **$20.1M** in FY2026 sales. This region's showroom strategy is clearly working and may be worth replicating in underperforming markets.",
+          "source": "Domo retail data"
+        },
+        {
+          "title": "Warehouse accounts are dragging on reported totals with negative sales",
+          "signal": "down",
+          "evidence": "**ST. LOUIS WAREHOUSE** (**-$9,318.00**) and **ESSEX MD WAREHOUSE** (**-$8,531.71**) show negative net sales, almost certainly from returns or adjustments processed outside the retail floor. These aren't trading locations, so the negative figures should be reconciled separately from storefront performance reviews.",
+          "source": "Domo retail data"
+        },
+        {
+          "title": "Closed stores still carry residual activity worth tracking",
+          "signal": "neutral",
+          "evidence": "**ZCLOSED - WOODLAND HILLS** (**-$1,638.00**) and **ZCLOSED LAS VEGAS WHSE** (**-$1,598.00**) both show small negative balances in FY2026 despite being shuttered. These are likely post-closure returns or credits and should be confirmed closed out in the general ledger.",
+          "source": "Domo retail data"
+        },
+        {
+          "title": "Southwest small-format stores need attention",
+          "signal": "neutral",
+          "evidence": "**TYLER** ($1,483,103.96) and **FREDERICKSBURG** ($1,263,891.36) sit well below the **SOUTHWEST** and **SOUTHEAST** regional peer averages seen in the top 10. Comparing their traffic and average ticket against nearby stores like **AUSTIN #1** could reveal whether the gap is a staffing, assortment, or market-size issue.",
+          "source": "Domo retail data"
+        }
+      ]
+    },
+    {
+      "type": "suggested_prompts",
+      "title": "Explore Further",
+      "group": "prompts",
+      "prompts": [
+        "How did BASSETT WEB STORE sales trend week over week through FY2026?",
+        "Compare SOUTHEAST region store sales FY2026 vs FY2025",
+        "What is driving the negative balances at ST. LOUIS WAREHOUSE and ESSEX MD WAREHOUSE?",
+        "Show average ticket and traffic for TYLER and FREDERICKSBURG vs the SOUTHWEST region average"
+      ]
+    }
+  ]
+}
