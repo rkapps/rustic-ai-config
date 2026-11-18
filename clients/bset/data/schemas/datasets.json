@@ -1,0 +1,225 @@
+{
+  "resources": [
+    {
+      "uri": "domo://datasource/dc26218a-e05b-4795-9cc7-9f148e77ae24",
+      "name": "Storis | Orders",
+      "id": "dc26218a-e05b-4795-9cc7-9f148e77ae24",
+      "title": "Storis | Orders",
+      "description": null,
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/010930c2-b3b1-4889-b28c-3c6212bc91c5",
+      "name": "Bassett_Output_ItemMaster_Basics_New",
+      "id": "010930c2-b3b1-4889-b28c-3c6212bc91c5",
+      "title": "Bassett_Output_ItemMaster_Basics_New",
+      "description": null,
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/8911ec4a-4150-4fdb-902e-35a60d29ca1a",
+      "name": "Orders Check by Channels PROD",
+      "id": "8911ec4a-4150-4fdb-902e-35a60d29ca1a",
+      "title": "Orders Check by Channels PROD",
+      "description": null,
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/b35523e1-b352-4f0c-92c8-969f9b781db5",
+      "name": "BassettDW_Calendar",
+      "id": "b35523e1-b352-4f0c-92c8-969f9b781db5",
+      "title": "BassettDW_Calendar",
+      "description": null,
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/a872cfbc-aa4c-4358-b78b-ffb5a2c56650",
+      "name": "Bassett | DW Calendar | INT",
+      "id": "a872cfbc-aa4c-4358-b78b-ffb5a2c56650",
+      "title": "Bassett | DW Calendar | INT",
+      "description": "Converts weeks in 53 weeks years form 1-53 to 0-52",
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/13fe300f-3e74-4cdc-b27e-47fe2d7fcc5a",
+      "name": "Storis_DwCalendar",
+      "id": "13fe300f-3e74-4cdc-b27e-47fe2d7fcc5a",
+      "title": "Storis_DwCalendar",
+      "description": null,
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/322047f2-5fed-4d52-83c2-7590e1adb317",
+      "name": "Governance | Dataset Cleanup Tags | RAW",
+      "id": "322047f2-5fed-4d52-83c2-7590e1adb317",
+      "title": "Governance | Dataset Cleanup Tags | RAW",
+      "description": null,
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/1ff08683-69b0-4a83-8904-6bdfe13d24bd",
+      "name": "Governance| Activity & Scorecard | PROD",
+      "id": "1ff08683-69b0-4a83-8904-6bdfe13d24bd",
+      "title": "Governance| Activity & Scorecard | PROD",
+      "description": null,
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/f902b5ee-dc33-4b75-b355-e2cf43ba0c52",
+      "name": "JDE_BehindGatekeeper",
+      "id": "f902b5ee-dc33-4b75-b355-e2cf43ba0c52",
+      "title": "JDE_BehindGatekeeper",
+      "description": null,
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/5425bdfe-54ca-4df4-97f8-f2393c860ff3",
+      "name": "BassettDW_InventoryStock_Sum",
+      "id": "5425bdfe-54ca-4df4-97f8-f2393c860ff3",
+      "title": "BassettDW_InventoryStock_Sum",
+      "description": null,
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/92950909-800e-41b7-aeef-d5ce0c2f1322",
+      "name": "Storis Salesperson Goals - Unpivot",
+      "id": "92950909-800e-41b7-aeef-d5ce0c2f1322",
+      "title": "Storis Salesperson Goals - Unpivot",
+      "description": null,
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/a53b8856-6d20-41cd-bf43-7923f2e54137",
+      "name": "Shipments Check by Channels PROD",
+      "id": "a53b8856-6d20-41cd-bf43-7923f2e54137",
+      "title": "Shipments Check by Channels PROD",
+      "description": null,
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/4df440e8-c559-42d7-9007-6c48e33cb11d",
+      "name": "Storis | Orders historic KPI | PROD",
+      "id": "4df440e8-c559-42d7-9007-6c48e33cb11d",
+      "title": "Storis | Orders historic KPI | PROD",
+      "description": null,
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/1949d99f-3c56-420d-aaa5-c74e357839a3",
+      "name": "Domostats | Dataset Tags | RAW",
+      "id": "1949d99f-3c56-420d-aaa5-c74e357839a3",
+      "title": "Domostats | Dataset Tags | RAW",
+      "description": "",
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/d89b7b28-9a7f-4d9a-86a2-27884401ee6d",
+      "name": "Cylindo Update SKUs vs Basset IM",
+      "id": "d89b7b28-9a7f-4d9a-86a2-27884401ee6d",
+      "title": "Cylindo Update SKUs vs Basset IM",
+      "description": "",
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/110c7df3-cb6b-4fee-9d18-5c8483e987c1",
+      "name": "BassettDW_SummarizedShipments",
+      "id": "110c7df3-cb6b-4fee-9d18-5c8483e987c1",
+      "title": "BassettDW_SummarizedShipments",
+      "description": null,
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/2974c687-64eb-4f93-97e0-bbf94f0b5a28",
+      "name": "Testing",
+      "id": "2974c687-64eb-4f93-97e0-bbf94f0b5a28",
+      "title": "Testing",
+      "description": "",
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/0b440d04-7cc9-41eb-84ef-3e592bfa9e15",
+      "name": "Storis | Floor Inventory",
+      "id": "0b440d04-7cc9-41eb-84ef-3e592bfa9e15",
+      "title": "Storis | Floor Inventory",
+      "description": null,
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/4acd54cd-4ac8-40cd-a091-fb2793038ba2",
+      "name": "DW Purchase Orders",
+      "id": "4acd54cd-4ac8-40cd-a091-fb2793038ba2",
+      "title": "DW Purchase Orders",
+      "description": null,
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    },
+    {
+      "uri": "domo://datasource/f127a0a3-9604-43fb-baa3-320cfee6df18",
+      "name": "Storis_LoadBTA_02",
+      "id": "f127a0a3-9604-43fb-baa3-320cfee6df18",
+      "title": "Storis_LoadBTA_02",
+      "description": null,
+      "mimeType": null,
+      "size": null,
+      "metadata": null,
+      "type": "DATA_SOURCE"
+    }
+  ],
+  "totalCount": 706
+}

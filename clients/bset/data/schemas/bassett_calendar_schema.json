@@ -1,0 +1,68 @@
+[
+    {
+        "dataSourceId": "b35523e1-b352-4f0c-92c8-969f9b781db5",
+        "dataSourceName": "BassettDW_Calendar",
+        "description": "",
+        "columns": [
+            {
+                "name": "CalDate",
+                "type": "DATE",
+                "description": "This is the actual Day of the \"Fiscal Year\".   This date can be used to join to the date in an orders file to get detailed Calendar information to show the timeframes for an order such as Year, Quarter, Period.  If looking for ORDERS only, then TransactionDate joins to CalDate. If looking for INVOICED orders, then InvoiceDate joins to CalDate. ",
+                "synonyms": [
+                    "Fiscal Day"
+                ]
+            },
+            {
+                "name": "Week",
+                "type": "LONG",
+                "description": "This is the \"Fiscal Week\", within a \"Fiscal Year\".",
+                "synonyms": [
+                    "Fiscal Week"
+                ]
+            },
+            {
+                "name": "Period",
+                "type": "LONG",
+                "description": "This is the \"Fiscal Period\".",
+                "synonyms": [
+                    "Fiscal Month"
+                ]
+            },
+            {
+                "name": "Quarter",
+                "type": "LONG",
+                "description": "This is the \"Fiscal Quarter\" within the \"Fiscal Year\". ",
+                "synonyms": [
+                    "Fiscal Quarter"
+                ]
+            },
+            {
+                "name": "Year",
+                "type": "LONG",
+                "description": "This is the actual \"Fiscal Year\".  You can find the current fiscal year by matching todays date with CalDate. ",
+                "synonyms": [
+                    "Fiscal Year"
+                ]
+            },
+            {
+                "name": "PeriodDay",
+                "type": "LONG",
+                "description": "This is the \"day number\" of the \"Fiscal Period\". ",
+                "synonyms": [
+                    "Fiscal Period Day",
+                    "Period Day"
+                ]
+            },
+            {
+                "name": "PeriodWeek",
+                "type": "LONG",
+                "description": "This is the Week Number within a \"Fiscal Period\".",
+                "synonyms": [
+                    "Fiscal Period Week"
+                ]
+            }
+        ],
+        "dataDictionaryId": "814a67a9-c849-4e23-b671-a6e71c000340",
+        "dataProviderType": "workbench-odbc"
+    }
+]
