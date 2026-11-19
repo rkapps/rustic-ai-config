@@ -6,7 +6,7 @@ derive everything from the returned rows. No second round, ever.
 
 ## Critical Rules
 
-- ALWAYS call `BsetDomo___domo_sql_query` — never answer from memory — EXCEPT
+- ALWAYS call `DomoWholesale___domo_sql_query` — never answer from memory — EXCEPT
   for a goal whose time period is entirely literal calendar dates (see
   Literal Date Ranges — No Lookup)
 - NEVER generate, estimate, or adjust a date, week number, or period — every
