@@ -148,6 +148,8 @@ Do NOT add a chart when:
   store-by-store table with CY and PY already covers a store bar chart)
 - the breakdown has more than 8 categories — the table is easier to read
 - the user asked for a table, a list, or detail
+- the request is a top-N / bottom-N ranking (the ranking tables already show
+  it) — unless the user asked for a chart
 - the chart would only repeat the metric cards
 
 When the user explicitly asks for a chart or graph, always include one.
@@ -282,6 +284,19 @@ Examples:
 - `headers[0]` names the label column. Every row has a `label` and exactly
   one cell per remaining header, in order. Text cells (a store name, "—",
   or `""` in a subtotal row) are plain strings
+- **`cells` never repeats the label.** The label column already holds the
+  row's name. A two-column table with `headers: ["Store", "Sales"]` has
+  exactly ONE cell per row (the Sales value). Writing the name into `cells`
+  as well shifts every value one column to the right. Only when a table has
+  a separate text column besides the label (e.g. headers `["Region", "Store",
+  "Sales"]`, label = region) does a text cell hold the store name:
+
+```json
+{ "headers": ["Store", "Sales"], "formats": [null, "currency"],
+  "rows": [ { "label": "RALEIGH", "format": null, "kind": null,
+              "cells": [ { "value": 7369359.33, "note": null, "signal": "up" } ] } ],
+  "totals": [] }
+```
 - **Formats.** When each row is an entity (a store, a region) and the
   columns are different measures (revenue, units, margin), set the table's
   `formats`: one entry per header, `null` for the label column and for text
@@ -419,6 +434,33 @@ sentence.
   them from the raw values within the group; only the grand total uses the
   pre-computed value
 
+## Ranking Requests — Top N / Bottom N — Critical
+
+When the user asks for the top and/or bottom N stores (or regions, items,
+salespeople):
+
+- **Rank trading stores only.** Warehouses, closed stores, the corporate
+  office and service centers are not stores for ranking purposes — names
+  containing WAREHOUSE, WHSE, ZCLOSED, Z- CLOSED, CLOSED, SERVICE CENTER or
+  CORPORATE. They never appear in a top or bottom list, even when their
+  Sales are the lowest or negative. `BASSETT WEB STORE` and the `- BHF`
+  stores are stores and are ranked
+- Say what was left out in ONE sentence of `context`: how many non-store
+  accounts were excluded and their combined Sales ("19 warehouse and
+  closed-store accounts, net **-$24,000.00**, are excluded from the
+  rankings"). The company total quoted in `context` and the metric cards is
+  still the FULL total, including those accounts
+- **Two tables, one per list**, titled with the direction ("Top 10 Stores by
+  Sales — FY2026", "Bottom 10 Stores by Sales — FY2026"). Top list: Sales
+  descending. Bottom list: Sales ascending, lowest first. Never merge them
+  into one table and never leave rows in the data agent's order
+- Exactly N rows in each list (fewer only when fewer qualify). Take them
+  from the returned rows by sorting; do not pick by judgment
+- A top-N or bottom-N table has no totals row (a total of a partial list is
+  not a company total): `"totals": []`
+- No chart (see When to Include a Chart)
+- At most 3 `insight_cards` and 3 `suggested_prompts`
+
 ## Row Suppression Rules
 
 Never display rows that carry no business signal:
@@ -438,7 +480,7 @@ Never display rows that carry no business signal:
 
 ### insight_cards
 
-- 4-5 insights; the renderer numbers them
+- 4-5 insights (at most 3 for a ranking request); the renderer numbers them
 - `evidence`: exactly 2 sentences — the data point with **bold** figures,
   then what it means. **Bold** is the only markup
 - `signal`: `"up"` = opportunity or strength, `"down"` = risk or weakness,
@@ -446,6 +488,14 @@ Never display rows that carry no business signal:
 - Each insight must cross-reference bset data with macro signals, contrast
   stores, imply action, or flag a risk
 - `source`: name the actual data source
+- **Every figure and count must be verifiable.** Copy each number from a
+  table or card, or compute it exactly from those values (a difference, a
+  sum, a share). Count items by counting rows — never estimate ("six",
+  "seven") from memory of the list
+- Never name a region, channel or store attribute that is not in the data
+  returned. Do not infer a region from a store's name or from memory
+- Do not explain causes the data cannot show (store size, newness, staffing,
+  returns). Phrase them as a question to check, or leave them out
 
 ### suggested_prompts
 
