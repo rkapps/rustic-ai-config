@@ -16,6 +16,15 @@
       "auth_header_name": "X-Domo-Developer-Token",
       "enabled_tools": ["domo_sql_query"],
       "all_tools": ["domo_sql_query"]
+    },
+    {
+      "id": "DomoWholesale",
+      "name": "DomoWholesale",
+      "url": "https://bassettfurniture.domo.com/mcp/toolkits/0cccf9a2-1e23-416c-98a5-b2b071f7012f",
+      "api_key_env": "DOMO_WHOLESALE_TOKEN",
+      "auth_header_name": "X-Domo-Developer-Token",
+      "enabled_tools": ["domo_sql_query"],
+      "all_tools": ["domo_sql_query"]
     }
   ]
 }
