@@ -2,7 +2,7 @@
   "agents": [
     {
       "id": "project-analyser-dynamic",
-      "name": "Project Analyser Orchestrator",
+      "name": "Project Analyser Agent",
       "description": "Analyse the project data based on the used prompt. Behave like a orchestrator who decide what agents to run and when enough output is available to synthesize.",
       "enabled": true,
       "origin": "system",
