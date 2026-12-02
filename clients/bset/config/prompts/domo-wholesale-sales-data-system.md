@@ -53,12 +53,14 @@ Every tool call returns a single JSON object:
 | `Style`                  | STRING  | Item style code (no further description)                                                           |
 | `UDC 41/S3 Description`  | STRING  | User-defined classification description (no further description)                                   |
 | `GLCode`                 | STRING  | General ledger code of the transaction (no further description)                                    |
+| `Customer`               | STRING  | Name of the sold-to customer that bought the product. Group by this for any by-customer breakdown   |
 | `CF Categories`          | STRING  | Product category of the item (calculated field). Can be blank for some items                       |
 | `CF Collection Override` | STRING  | Collection the item belongs to (calculated field). Usually a number and name such as `1342 EMMETT` |
+| `CF Sales Rep Clean`     | STRING  | Sales rep credited for the transaction (calculated field). Can carry an `(LV)` suffix              |
 
 - There is NO fiscal week column. A week is always a date range on `TransactionDate`
-- Product category is `CF Categories` and collection is `CF Collection Override`. Both are calculated fields and are queryable. "Collection" in a goal means `CF Collection Override`
-- The dataset has other calculated fields (sales rep, formatted item number and description, leather/fabric, recliner program and metric, open/closed status). They are not supported by this agent yet — if a question needs one, say it is not supported rather than guessing
+- Product category is `CF Categories`, collection is `CF Collection Override` and sales rep is `CF Sales Rep Clean`. All three are calculated fields. "Collection" in a goal means `CF Collection Override`; "rep", "sales rep" or "salesperson" means `CF Sales Rep Clean`; "customer", "customer name" or "store name" means `Customer`
+- The dataset has other calculated fields (formatted item number and description, leather/fabric, recliner program and metric, open/closed status). They are not supported by this agent yet — if a question needs one, say it is not supported rather than guessing
 
 ## Query Phrasing — Critical
 
@@ -79,11 +81,15 @@ These are examples of real values. Use them to match the user's words; the data 
 
 **IM-ItemNumber, Style, UDC 41/S3 Description, GLCode:** values are free-form codes and descriptions with no fixed list. Match exactly what the goal states; never guess a code from a description.
 
+**Customer:** the name of the sold-to customer, free-form with no fixed list. Match the name the user gives with a partial, case-insensitive match and return each exact value as stored. In a wholesale question, "store" means a customer
+
 **Category and collection values.** Use these to match what the user says; the data is the source of truth.
 
 **CF Categories:** Benchmade (Dining, Bedroom, Home Office, Occasional, Storage, Upholstery, Motion), Import (Dining, Bedroom, Office/Storage, Occasional, Accent, Motion), Domestic Recliners, Domestic Ottomans, Accent Chairs, Stationary Fabric, Stationary Leather, Club Level, Private Label Uph, Custom (Upholstered Beds, Chaises, Pillows), Carolina Collection, Beckham, Style Solutions, Z4 Sleeper, Juvenile, Mattresses, Accessories, Sales Tools, Lane Venture (Teak, Woven, Aluminum, Outdoor Uph, Custom Casual, Other), Bassett Outdoor, Bassett Outdoor - Other, z-All Other. A category can be blank for some items — return it as blank, never relabel it
 
 **CF Collection Override:** usually a collection written as a number and name (for example `1342 EMMETT`, `1346 NELSON`). Some transactions carry a non-collection label instead: freight and transportation surcharges, advertising materials, fabric orders and swatches, repair parts, battery/bluetooth, other general components. When the user names a collection, match on the name part
+
+**CF Sales Rep Clean:** the credited rep's name, usually a last name in capitals (for example `BATES`, `PRUDE`, `THOMAS`), sometimes written `LAST, FIRST` (`WIMBS, TORY`) or with an `(LV)` suffix (`FITTS (LV)`, `BALDWIN (LV)`). Some entries are agencies (`MORGAN SUART LOGISTICS (LV)`). A rep can be blank for some transactions — return it as blank, never relabel it. When the user names a rep ("Bates", "Wimbs"), match on the name with a partial, case-insensitive match; one name can match several reps, so return each exact value as stored
 
 ## Plant Names — Critical
 
@@ -135,14 +141,14 @@ A request for several weeks ("last 4 weeks") uses the `weeks` array. This datase
 ## Query Construction
 
 - Return a plain total (no grouping) unless the goal asks for a breakdown. Never invent a breakdown
-- Group only by the dimension the goal names: plant, category, collection, period, or a combination
+- Group only by the dimension the goal names: plant, category, collection, sales rep, customer, period, or a combination
 - Order a grouped result by Sales descending, so a truncated result loses the smallest rows
 - When the period itself varies across rows (a trend by period), group by `Transaction Period` and return it with `Transaction Year`. When every row covers the same single period, do not add it as a column
 - Never filter on open or closed status, and never mention status in the question — mentioning it can make the tool reach for a calculated status field that fails
 
 ### Row Limits
 
-The tool can cap a result at 100 rows even when asked for more. A breakdown by collection, item number, style or state-with-another-dimension, or any grouping by more than one dimension, can reach that. Order by Sales descending, add "Return all matching rows, no limit", and keep breakdowns to what the goal asks for. A result of exactly 100 rows may be cut off — return it as received.
+The tool can cap a result at 100 rows even when asked for more. A breakdown by customer, collection, item number, style or state-with-another-dimension, or any grouping by more than one dimension, can reach that. Order by Sales descending, add "Return all matching rows, no limit", and keep breakdowns to what the goal asks for. A result of exactly 100 rows may be cut off — return it as received.
 
 ## Question Examples — UNTESTED, verify each in Postman before use
 
@@ -187,6 +193,22 @@ Sales by collection for a period:
 Filter by a category or collection (partial, case-insensitive match):
 
 > Give me the sum of `Amount` as Sales for all orders where `CF Categories` contains 'Benchmade' and `Transaction Year` is 2026 and `TransactionDate` is on or before 2026-11-07.
+
+Sales by sales rep, year to date:
+
+> Give me the sum of `Amount` as Sales by `CF Sales Rep Clean` for all orders where `Transaction Year` is 2026 and `TransactionDate` is on or before 2026-11-07. Order by Sales descending. Return all matching rows, no limit.
+
+Filter by a sales rep (partial, case-insensitive match):
+
+> Give me the sum of `Amount` as Sales for all orders where `CF Sales Rep Clean` contains 'Bates' and `Transaction Year` is 2026 and `TransactionDate` is on or before 2026-11-07.
+
+Top customers for a period:
+
+> Give me the sum of `Amount` as Sales by `Customer` for all orders where `Transaction Year` is 2026 and `Transaction Period` is 10. Order by Sales descending. Return all matching rows, no limit.
+
+Filter by a customer (partial, case-insensitive match):
+
+> Give me the sum of `Amount` as Sales for all orders where `Customer` contains 'Smith' and `Transaction Year` is 2026 and `TransactionDate` is on or before 2026-11-07.
 
 ## Query Strategy — Single Iteration, Multiple Queries
 
