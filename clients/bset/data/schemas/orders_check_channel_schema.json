@@ -1,205 +1,334 @@
 [
     {
-        "dataSourceId": "8911ec4a-4150-4fdb-902e-35a60d29ca1a",
-        "dataSourceName": "Orders Check by Channels PROD",
+        "dataSourceId": "2a08583f-e9eb-4fa4-88ff-cb31a24a38e4",
+        "dataSourceName": "Orders Check by Channels PROD -  Ai View",
         "description": "",
         "columns": [
             {
-                "name": "TransactionDate",
+                "name": "Date",
                 "type": "DATE",
-                "description": "This is the actual date when a transaction occurred.",
+                "description": "This date represents the date an order sale occurred. ",
                 "synonyms": [
-                    "date",
-                    "day"
+                    "Order Date",
+                    "Transaction Date"
                 ]
             },
             {
-                "name": "Transaction Year",
+                "name": "InvoiceDate",
+                "type": "DATE",
+                "description": "This is the Invoice Date; only closed orders will have an Invoice Date.",
+                "synonyms": [
+                    "Invoice Date"
+                ]
+            },
+            {
+                "name": "Year",
                 "type": "LONG",
-                "description": "This column is the Fiscal Year within which a transaction occurred. \nThe current period we are in can be determined by looking at the (max(sales)>0) for the max(Date) within the current fiscal year.\nThe current year we are in can be determined by looking at the (max(sales)>0) for the max(Transaction Year).",
+                "description": "This is the actual fiscal year within the transaction occurred. ",
                 "synonyms": [
                     "Fiscal Year",
-                    "Year"
+                    "FY",
+                    "Transaction Year"
                 ]
             },
             {
-                "name": "Transaction Period",
+                "name": "Period",
                 "type": "LONG",
-                "description": "This is the Fiscal Month within which a transaction occurred. ",
+                "description": "This represents the Fiscal Month in which an order sale occurred. ",
                 "synonyms": [
-                    "Period",
                     "Fiscal Month"
                 ]
             },
             {
-                "name": "Amount",
+                "name": "Quarter",
+                "type": "LONG",
+                "description": "This represents the Fiscal Quarter in which a transaction occurred.",
+                "synonyms": [
+                    "Fiscal Quarter"
+                ]
+            },
+            {
+                "name": "TransactionWeek",
+                "type": "LONG",
+                "description": "This is the Fiscal Week within which an Order occurred.",
+                "synonyms": [
+                    "Transaction Fiscal Week"
+                ]
+            },
+            {
+                "name": "Sales",
                 "type": "DECIMAL",
-                "description": "This column is the actual SALES amount per transaction.  ",
+                "description": "This represents the Sales Amount.",
                 "synonyms": [
-                    "Sales"
+                    "Amount",
+                    "Sales Dollars"
                 ]
             },
             {
-                "name": "ItemDimensionGroup",
-                "type": "STRING",
-                "description": "This column is the Plant Number, or \"Item Dimension\", where the item is manufactured.  Use with \"Plant Names\" column for description.\nDefaults:  OPEN orders. CURRENT FISCAL YEAR.",
+                "name": "Units",
+                "type": "LONG",
+                "description": "This represents the Order quantity of a sale. ",
                 "synonyms": [
-                    "Item Dimension",
-                    "Plant Number",
-                    "Item Dim"
+                    "Sales Units",
+                    "Sales Quantity"
                 ]
             },
             {
-                "name": "GLCode",
-                "type": "STRING",
+                "name": "Work Order Completed Date",
+                "type": "DATE",
+                "description": "The date that this line became complete.",
                 "synonyms": [
-                    "glcode",
-                    "GLCode",
-                    "Glcode"
+                    "Complete Date"
                 ]
             },
             {
-                "name": "StateId",
-                "type": "STRING",
-                "description": "This column represents the geographic state location (such as VA = Virginia).",
+                "name": "Cubes",
+                "type": "DECIMAL",
+                "description": "This is the total cubes for an item.",
                 "synonyms": [
-                    "State"
+                    "Cube Amount"
+                ]
+            },
+            {
+                "name": "Pick Date",
+                "type": "DATETIME",
+                "description": "Pick date of the order line.",
+                "synonyms": [
+                    "Order Pick Date"
                 ]
             },
             {
                 "name": "IM-ItemNumber",
                 "type": "STRING",
-                "description": "This column is the actual Item Number.",
+                "description": "This is the actual ItemNumber or SKU.",
                 "synonyms": [
-                    "Item Number",
+                    "Item",
                     "ProductID",
                     "SKU"
                 ]
             },
             {
-                "name": "Style",
+                "name": "IM-Description",
                 "type": "STRING",
+                "description": "This is the Description of an itemNumber.",
                 "synonyms": [
-                    "Style"
+                    "Description"
                 ]
             },
             {
-                "name": "UDC 41/S3 Description",
+                "name": "ItemDimensionGroup",
+                "type": "STRING",
+                "description": "This is the associated manufacturing location.",
+                "synonyms": [
+                    "Dimension"
+                ]
+            },
+            {
+                "name": "Formatted Configuration String",
+                "type": "STRING",
+                "description": "This column has the pipe-delimited options that make up the configuration that this item is made up of.",
+                "synonyms": [
+                    "Configuration String",
+                    "Config String"
+                ]
+            },
+            {
+                "name": "AnalysisCollection",
+                "type": "STRING",
+                "description": "This column is used to override the default \"CF Collection\" or \"Collection\" columns.\\nThis is primarily used for executive-level reporting.",
+                "synonyms": [
+                    "Reporting Collection",
+                    "Analysis Collection"
+                ]
+            },
+            {
+                "name": "PIM Collection Name",
+                "type": "STRING",
+                "description": "This column comes from the Product Information Management system. Sometimes, it has the correct Collection name. ",
+                "synonyms": [
+                    "PIM Collection"
+                ]
+            },
+            {
+                "name": "Category",
+                "type": "STRING",
+                "description": "This is the category of how product is organized.",
+                "synonyms": [
+                    "Product Category"
+                ]
+            },
+            {
+                "name": "SoldTo",
+                "type": "LONG",
+                "description": "This is the Account that the order was sold to.",
+                "synonyms": [
+                    "Account",
+                    "Sold To"
+                ]
+            },
+            {
+                "name": "Store Name",
+                "type": "STRING",
+                "description": "This is the account name.",
+                "synonyms": [
+                    "Account Name",
+                    "StoreName"
+                ]
+            },
+            {
+                "name": "StateID",
+                "type": "STRING",
+                "description": "This column is the geographic STATE, or the location within the United States where a transaction occurred.  Whenever a users asks for sales by State, use this field to group or map data onto a map of the united states.",
+                "synonyms": [
+                    "State",
+                    "State Location"
+                ]
+            },
+            {
+                "name": "CurrentPeriod",
+                "type": "LONG",
+                "description": "This is the Current Period, the Period that we are currently in. ",
+                "synonyms": [
+                    "Period We Are In"
+                ]
+            },
+            {
+                "name": "Next Status",
+                "type": "STRING",
+                "description": "This is the JDE Next Status level of the order.",
+                "synonyms": [
+                    "Next Status Number",
+                    "NextStatus",
+                    "Order Next Status"
+                ]
+            },
+            {
+                "name": "Next Status Description",
+                "type": "STRING",
+                "description": "This is the text description of the Next Status code.",
+                "synonyms": [
+                    "NextStatus Description"
+                ]
+            },
+            {
+                "name": "PO Number",
+                "type": "STRING",
+                "description": "This is the PO Number assigned to the line.",
+                "synonyms": [
+                    "Purchase Order Number"
+                ]
+            },
+            {
+                "name": "Last Status",
+                "type": "STRING",
+                "description": "This is the JDE last status code for an order.",
+                "synonyms": [
+                    "Order Last Status"
+                ]
+            },
+            {
+                "name": "Line Type",
+                "type": "STRING",
+                "description": "This is the Line Type code applied to an order line.",
+                "synonyms": [
+                    "LineType"
+                ]
+            },
+            {
+                "name": "Order Type",
+                "type": "STRING",
+                "description": "This is the Order Type that is applied to an order.",
+                "synonyms": [
+                    "OrderType"
+                ]
+            },
+            {
+                "name": "Order Number",
+                "type": "LONG",
+                "description": "This is the actual Order Number. ",
+                "synonyms": [
+                    "Sales Order Number",
+                    "OrderNumber"
+                ]
+            },
+            {
+                "name": "Order Line",
+                "type": "LONG",
+                "description": "This is the actual Order Line that is inside of an Order Number.  Display as Text.",
+                "synonyms": [
+                    "Order Line"
+                ]
+            },
+            {
+                "name": "Carrier",
+                "type": "LONG",
+                "description": "This is the shipper, or trucking company, or delivery service that handled this order.",
+                "synonyms": [
+                    "Delivery Service",
+                    "Shipper"
+                ]
+            },
+            {
+                "name": "Carrier Name",
+                "type": "STRING",
+                "description": "This is the normalized human-readable name of the carrier or delivery service for an order.",
+                "synonyms": [
+                    "Shipper Name",
+                    "Delivery Service Name"
+                ]
+            },
+            {
+                "name": "Order Status",
+                "type": "STRING",
+                "description": "If OPEN then the order is OPEN.",
+                "synonyms": [
+                    "Last Order Status"
+                ]
+            },
+            {
+                "name": "Channels 2025",
+                "type": "STRING",
+                "description": "This is the Channel that is associated with this order line. ",
+                "synonyms": [
+                    "Selling Channel"
+                ]
+            },
+            {
+                "name": "Category Names",
                 "type": "STRING",
                 "synonyms": []
             },
             {
-                "name": "CF Categories",
-                "type": "STRING",
-                "description": "This column represents the Category that an Item belongs to.",
-                "synonyms": [
-                    "Category"
-                ],
-                "templateId": 3328,
-                "formula": "CASE\n\nWHEN `IM-ItemNumber` = 'LEATHPIL1' \t\t\t\t\t\t\t\t        THEN 'CUSTOM PILLOWS'\nWHEN SUBSTRING(`IM-ItemNumber`,8,4) = 'SASH' \t\t\t\t\t\t    THEN 'SALES TOOLS'\nWHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('MKTG','MKT2','SAMP','DSPR')     THEN 'SALES TOOLS'\nWHEN SUBSTRING(`IM-ItemNumber`,1,5) IN('OMKTG','OMUPH','ACTRO','LEATH') THEN 'SALES TOOLS'\nWHEN `IM-ItemNumber` IN('BMADE-TOWER','4015-CBLKX','4015-POPD')   \t\tTHEN 'SALES TOOLS'\nWHEN SUBSTRING(`IM-ItemNumber`,1,9) IN('2058-PART','2056-PART','2055-PART') THEN 'z-ALL OTHER'\nWHEN `Style` = 'MAT'  \t                            THEN 'MATTRESSES'\nWHEN `Division` = 'ACC' AND trim(`Style`) = 'PIL'   THEN 'ACCESSORIES' \nWHEN trim(`Style`) IN('LIT','OAC','RUG','TEX','WD') THEN 'ACCESSORIES'\n   \nWHEN `IM-ItemNumber` IN('4021-1685') THEN 'BENCHMADE DINING'\nWHEN SUBSTRING(`IM-ItemNumber`,1,4) = '4025' THEN 'BENCHMADE DINING'\n\nWHEN `ItemDimensionGroup` IN('11000','11400') THEN\n\tCASE\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('4523','4723','4834','4934','4S97','4500','4K19','4695')               THEN 'IMPORT DINING'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('2468','2572','2968','2768','2723','2523','2559','2454','2421','2S72') THEN 'IMPORT BEDROOM'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('9000','9001') \t\t\t\t\t\t\t  THEN 'BENCHMADE DINING'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('9500') \t\t\t\t\t\t\t  \t\t  THEN 'BENCHMADE HOME OFFICE'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,1) = '4' \t\t\t\t\t\t\t\t\t\t  THEN 'BENCHMADE DINING'\n\tWHEN SUBSTRING(`IM-ItemNumber`,1,1) = '2' \t\t   \t\t\t\t\t\t\t\t  THEN 'BENCHMADE BEDROOM' \n\tWHEN `IM-ItemNumber`IN ('6015-5424LX','6015-5424LXE','6015-7024X','6015-7024XLE') THEN 'BENCHMADE HOME OFFICE' \n\tWHEN SUBSTRING(`IM-ItemNumber`,1,1) = '6' \t\t\t\t\t\t\t\t\t\t  THEN 'BENCHMADE OCCASIONAL' \n\tWHEN SUBSTRING(`IM-ItemNumber`,1,1) = '9' \t\t\t\t\t\t\t\t\t\t  THEN 'BENCHMADE STORAGE' \n    END\n\nWHEN `ItemDimensionGroup` = '12300' AND SUBSTRING(`IM-ItemNumber`,1,1) = '2' THEN 'IMPORT BEDROOM'\n\nWHEN `ItemDimensionGroup` IN('12000','12007','12100','12130') THEN\n\tCASE\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('2468','2572','2791','2728') THEN 'IMPORT BEDROOM'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('4000','4K19','4523')        THEN 'IMPORT DINING'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('4521','4122') \t\t  \t    THEN 'BENCHMADE DINING'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('2098')       \t\t\t\tTHEN 'IMPORT OFFICE/STORAGE'\n    WHEN SUBSTRING(`IM-ItemNumber`,6,4) IN('AN85','SH85','MB85')  \t\tTHEN 'IMPORT OFFICE/STORAGE'\n    WHEN `UDC 41/S3 Description` LIKE('2608/6K19%') \t  THEN 'IMPORT BEDROOM' \n\tWHEN SUBSTRING(`IM-ItemNumber`,1,1) = '2'             THEN 'IMPORT BEDROOM' \n\tWHEN SUBSTRING(`IM-ItemNumber`,1,1) = '4'             THEN 'IMPORT DINING'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,1) = '5'\t\t\t  THEN 'JUVENILE'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) = '6C11' \t\t  THEN 'BENCHMADE STORAGE'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) = '6792' \t\t  THEN 'IMPORT OFFICE/STORAGE'\n\tWHEN SUBSTRING(`IM-ItemNumber`,1,1) = '6'             THEN 'IMPORT OCCASIONAL' \n\tWHEN SUBSTRING(`IM-ItemNumber`,1,1) = '9'             THEN 'IMPORT OFFICE/STORAGE'\n    END  \n   \n\nWHEN `ItemDimensionGroup` IN('31000','10424') THEN\n\tCASE\n    WHEN SUBSTRING(`IM-ItemNumber`,1,5) IN ('2848-', '2850-', '2852-','2854-') \t\t\t\t THEN 'Z4 SLEEPER'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN ('C000','C913','C414','C614') \t\t\t\t     THEN 'BENCHMADE UPHOLSTERY'\n    WHEN `UDC 41/S3 Description` = 'CUSTOM PILLOW'                     \t\t\t\t         THEN 'CUSTOM PILLOWS' \n\tWHEN SUBSTRING(`IM-ItemNumber`,1,4) IN ('M000','2900','2906','M323','M923')              THEN 'BENCHMADE MOTION'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN ('1342','1346') \t\t\t\t\t\t\t\t\t THEN 'DOMESTIC RECLINERS'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('1951','1494','1124') AND SUBSTRING(`IM-ItemNumber`,6,1) = '3' THEN 'DOMESTIC RECLINERS'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('1494','1496','1937','1951','1952') \t\t\t\t THEN 'ACCENT CHAIRS'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,2) = '19' \t\t\t\t\t\t\t\t\t\t\t     THEN 'CUSTOM UPHOLSTERED BEDS'\n\tWHEN SUBSTRING(`IM-ItemNumber`,1,4)           IN('2016','2017','2032','2033','2086','2094','2095','2098','2099','2602','2603','2826','2828','2829','2830','2827','2836','2837','2096','2097') \n    THEN 'CUSTOM UPHOLSTERED BEDS'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,3) = '212' \t\t\t\t\t\t\t\t\t\t     THEN 'CUSTOM CHAISES'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('2055','2056','2058','2060') \t\t\t\t\t THEN 'CLUB LEVEL'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('4000','6000','1000','7000','2000') \t\t\t     THEN 'PRIVATE LABEL UPH'\n\tWHEN SUBSTRING(`IM-ItemNumber`,1,2) IN('14','15') \t\t\t\t\t\t\t\t\t     THEN 'DOMESTIC OTTOMANS'\n\tWHEN SUBSTRING(`IM-ItemNumber`,1,4) = 'D000'      \t\t\t\t\t\t\t\t\t     THEN 'DOMESTIC OTTOMANS'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) = '3121' \t\t\t\t\t\t\t\t\t\t     THEN 'STATIONARY LEATHER'\n\tWHEN SUBSTRING(`IM-ItemNumber`,1,2) IN ('31') AND SUBSTRING(`IM-ItemNumber`,8,1) = 'L'   THEN 'STATIONARY LEATHER'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN ('2697','2686','2696','2692','2740')\t\t\t\t THEN 'PRIVATE LABEL UPH'\n\tWHEN SUBSTRING(`IM-ItemNumber`,1,2) IN ('31')                                            THEN 'STATIONARY FABRIC' \n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN ('1117','1119','1198','1256','1257','1126','3544')              THEN 'DOMESTIC RECLINERS'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN ('3885','3851','3849','3887','3845','3847') \t\t THEN 'CAROLINA COLLECTION'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) = '2676' \t\t\t\t\t\t\t\t\t\t\t THEN 'BECKHAM' \n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('1072','1118','1128') \t\t\t\t\t\t\t THEN 'BENCHMADE DINING'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,2) IN ('10','11','12','13','17','18') \t\t\t\t\t THEN 'ACCENT CHAIRS'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN ('1666')\t\t\t\t\t\t\t\t\t\t\t THEN 'ACCENT CHAIRS'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN ('2712','2714','2715','2768','2762','2774','2787') \t\t\t\t\t THEN 'STATIONARY FABRIC'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('3990','3991') \t\t\t\t\t \t\t\t\t THEN 'STYLE SOLUTIONS'\n    WHEN `Style` IN('SSG') \t \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t THEN 'STYLE SOLUTIONS'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,2) IN('49') \t\t\t\t\t \t\t\t\t\t\t THEN 'PRIVATE LABEL UPH'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('3712','3714') \t\t\t\t\t \t\t\t\t THEN 'PRIVATE LABEL UPH'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('BATT','BLUE')  \t\t\t\t\t\t\t\t\t THEN 'z-ALL OTHER'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) = '4023' \t\t\t\t\t\t\t\t\t\t     THEN 'BENCHMADE DINING'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('4022','4122') AND SUBSTRING(`IM-ItemNumber`,6,4) IN('0684','0686') THEN 'BENCHMADE DINING'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('2611', '2713','2716','2728','2658','2608','2791','2752','2756','3892')            THEN 'STATIONARY FABRIC'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,7) = 'LV PART' THEN 'LANE VENTURE OTHER'\n    WHEN TRIM(`IM-ItemNumber`) = 'REPAIR TRUCK LV'  THEN 'LANE VENTURE OTHER'\n    ELSE 'STATIONARY FABRIC'\n    END\n\nWHEN `ItemDimensionGroup` IN('33000','33100') THEN\n\tCASE\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN ('1334','3000','3002','1338','3910') THEN 'IMPORT ACCENT'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,2) IN('35','37','39') THEN 'CLUB LEVEL'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('3664','3672', '3670','3668') THEN 'CLUB LEVEL'\n    WHEN SUBSTRING(`IM-ItemNumber`,1,4) IN('3662') THEN 'IMPORT MOTION'\n    \n    END\n\nWHEN `ItemDimensionGroup` IN('32100','32500') THEN\n\tCASE\n    WHEN trim(`Style`) = 'LVT' THEN 'LANE VENTURE TEAK'\n    WHEN trim(`Style`) = 'LVW' THEN 'LANE VENTURE WOVEN'\n    WHEN trim(`Style`) = 'LVA' THEN 'LANE VENTURE ALUMINUM'\n    WHEN trim(`Style`) = 'LVH' THEN 'LANE VENTURE OUTDOOR UPH'\n    WHEN trim(`Style`) = 'LVC' THEN 'LANE VENTURE CUSTOM CASUAL' \n    ELSE 'LANE VENTURE OTHER'\n    END\n    \nWHEN `ItemDimensionGroup` = '32400' THEN\n\tCASE\n\tWHEN trim(`Style`) IN('OBA','OBU','OBT','OBD','OBW','OAC') THEN 'BASSETT OUTDOOR' \n    WHEN SUBSTRING(`IM-ItemNumber`,1,5) IN('BOPIL','BOKID')    THEN 'BASSETT OUTDOOR'\n    ELSE 'BASSETT OUTDOOR - OTHER'\n    END\n    \nWHEN trim(`Style`) IN('LIT','OAC','RUG','TEX','WD') THEN 'ACCESSORIES' \n\nELSE 'z-ALL OTHER'\n\nEND\n",
-                "aggregatable": true,
-                "legacyId": "calculation_76cbd4ad-8688-4b84-8c0e-54f854a48ebc"
-            },
-            {
-                "name": "CF Sales Rep Clean",
-                "type": "STRING",
-                "description": "This is the salesrep credited for a transaction. ",
-                "synonyms": [
-                    "Rep",
-                    "Salesperson"
-                ],
-                "templateId": 3361,
-                "formula": "trim(CASE \n\nWHEN `Salesperson1` IN('1143810','11369771','11369772','11369774','1147186') THEN 'BATES'\nWHEN `Salesperson1` IN('11324921','1133149')                       THEN 'FITTS (LV)'\nWHEN `Salesperson1` IN('93594803','103722','11522361')             THEN 'BEYER'\nWHEN `Salesperson1` IN('1147977')                       \t\t\tTHEN 'GUZMAN'\nWHEN `Salesperson1` IN('11504031', '1150403','11475931', '1147593','11479531', '1151051', '1153467') AND `StateId` IN ('MI','IN','OH','IL') THEN 'FLOYD (LV)'\nWHEN `Salesperson1` IN('1154065','1154069','11504031', '1150403','11475931', '1147593','11479531', '1151051', '1146323') AND `StateId` IN ('WV') THEN 'BALDWIN (LV)' \nWHEN `Salesperson1` IN ('1146323','1154065','1154069') THEN 'BALDWIN (LV)'  \nWHEN `SoldTo` = '1131883' THEN 'OLIVEIRA'\n  WHEN `Salesperson1` IN('11504031', '1150403','11475931', '1147593','11479531', '1151051', '1132489') AND `CountryId` IN ('CA') THEN 'OLIVEIRA (LV)'\nWHEN `Salesperson1` IN('1150860') THEN 'SCARSELLA (LV)'\nWHEN `Salesperson1` IN('11508601') THEN 'SCARSELLA/COYLE (LV)'\nWHEN `Salesperson1` IN('1122183','1130150','1131865','1132679','1134579','1138904','1141413') THEN 'MORGAN SUART LOGISTICS (LV)'\nWHEN `Salesperson1`= '1150739' THEN 'HANSEN & Associates LLC (LV)'\nWHEN `Salesperson1` IN('1150318','1153994') THEN 'KAZMIERCZAK (LV)'\nWHEN `SoldTo` IN('1124508','1131379') THEN 'PRUDE'     \nWHEN `Salesperson1` IN('1129766','1152236') THEN 'BETLEY'\nWHEN `Salesperson1` IN('1149369','1153013','11493691') THEN 'PRUDE' \nWHEN `Salesperson1` IN('1143028','11430281') THEN 'DRAGOO'\nWHEN (`Salesperson1` IN('1144008') AND `StateId`='CO') THEN 'JOHNSON'\nWHEN (`Salesperson1` IN('1144008') AND `StateId`='NM') THEN 'MEHAFFEY'\nWHEN (`Salesperson1` IN('1144008','1153787','1149292','1154729','1136953') AND `StateId`='AZ') THEN 'TAYLOR' \nWHEN (`Salesperson1` IN('1149292') AND `StateId`='CA') THEN 'THOMAS'     \nWHEN `Salesperson1` IN('1149292','1153787') THEN 'MEHAFFEY'\n\nWHEN `Salesperson1` IN('1152347') THEN 'PHIFER'\nWHEN `SoldTo` IN ('447951','118691') THEN 'PHIFER'     \nWHEN `Salesperson1` IN('93594806','93594802','11524151','1150235') THEN 'THOMAS'\nWHEN `Salesperson1` IN ('1107878','1155613') THEN 'FOX'     \n     \n     \n-- WHEN `Salesperson1` IN('1149357') AND `SoldTo` IN('1153211','1098923','1134437','951088','1148300','1148837','1130048','1043233','1120510','1152176','1153966','1153231','116910','1064547','1143215','1151160','1100279','1057825','1139456','1036429','1134200','1134913','1143171','1111090','937187','1139610','1136203','1107079','848361','1122964','1152861','1154271','1154576','1138658','1150201','601094','1047893','1152182','1143980') THEN 'BUCCI'\n-- BUCCI DESIGN (Pulled from Ranoldo Territory)\n     \n-- WHEN `ETLFC Channel Names` IN ('Contract Design') AND `Salesperson1`IN('11456521','1127106','1149357') AND `StateId`IN('VT','RI','NH','ME','MA','CT','NY','PA') THEN 'BUCCI'\n     \nWHEN `Salesperson1` IN('11456521') THEN 'BUCCI'   \nWHEN `Salesperson1` IN('1154919') THEN 'RANOLDO'\nWHEN `Salesperson1` IN('1149357','1127106') THEN 'RANOLDO'\n\t\nWHEN INSTR(`RepName`,' LV') > 0   -- handle LV Reps \n\tTHEN\n\t\tCASE\n    \tWHEN INSTR(`RepName`,',') > 0 THEN CONCAT(SUBSTRING(`RepName`,1,INSTR(`RepName`,',')-1),' (LV)')\n\t\tELSE SUBSTRING(`RepName`,1,INSTR(`RepName`,' LV')-1) \n \t\tEND\n    \n \t-- handle everyone else\nWHEN (trim(upper(`RepName`)) like '%DISTRICT 6%')   THEN 'WIMBS, TORY'\nWHEN (trim(upper(`RepName`)) like '%-FIELD SALES%') THEN REPLACE(`RepName`,'-FIELD SALES',' ')\n\nWHEN (trim(upper(`RepName`)) like '%TY WIMBS%')     THEN 'WIMBS, TY'\nWHEN (trim(upper(`RepName`)) like '%-FIELD SALES%') THEN REPLACE(`RepName`,'-FIELD SALES',' ')\n\nWHEN (trim(upper(`RepName`)) like '%CHRIS WIMBS%')  THEN 'WIMBS, CHRIS'\nWHEN (trim(upper(`RepName`)) like '%-FIELD SALES%') THEN REPLACE(`RepName`,'-FIELD SALES',' ')\n\t\nELSE\n\n -- `RepName`\nREPLACE(REPLACE(`RepName`,'- FIELD SALES',''),'REGIONAL MGR -','')\n\nEND)\n\n\n",
-                "aggregatable": true,
-                "legacyId": "calculation_614c2921-1bf7-4a25-bdab-c30e7b8b5f3b"
-            },
-            {
                 "name": "CF Collection Override",
                 "type": "STRING",
-                "description": "This is the collection that an item belongs to.",
+                "description": "This is the alternate name for a collection that an item belongs to. Used for grouping up items and displaying.",
                 "synonyms": [
-                    "Collection"
-                ],
-                "templateId": 6561,
-                "formula": "-- Creator: Mark Woomer\n-- Date Created: 10/12/22\n-- Description: Overrides UDC 41/S3 Description so that we can identify specific Transportation categories.\n\nCASE\n\nWHEN `GLCode` = 'FUEL' THEN 'LANDED TRANSPORTATION SURCHARGE'\nWHEN `GLCode` = 'AFGT' THEN 'LV TRANSPORTATION SURCHARGE'\nWHEN `GLCode` = 'FTF1' THEN 'FREIGHT BOC'\nWHEN `GLCode` = 'FTFT' THEN 'FREIGHT'\nWHEN `GLCode` = 'ADVM' THEN 'ADVERTISING MATERIALS'\nWHEN `GLCode` = 'UPFA' THEN 'FABRIC ORDERS'\nWHEN `GLCode` = 'UPRP' THEN 'UPH REPAIR PARTS'\nWHEN `GLCode` = 'BFDA' THEN 'BFD ALLOWANCE - NATIONAL ADV SUBSIDY'\nWHEN `GLCode` = 'BTGE' THEN 'OTHER GENERAL COMPONENTS'\nWHEN `GLCode` = 'BTHD' AND SUBSTRING(`IM-ItemNumber`,1,4) IN('BATT','BLUE') THEN 'BATTERY/BLUETOOTH'\nWHEN `GLCode` = 'UPSW' THEN 'FABRIC SWATCHES'\nWHEN `GLCode` IN('RP11','RP12','RP14') THEN 'WOOD REPAIR PARTS'\nWHEN SUBSTRING(`IM-ItemNumber`,1,4) = '1503' AND SUBSTRING(`IM-ItemNumber`,10,1) = 'L' THEN '1503 PRESTON'\nWHEN SUBSTRING(`IM-ItemNumber`,1,4) = 'C000' AND `IM-ItemNumber`LIKE '%L' THEN 'C000L CUSTOM LEATHER'\nWHEN SUBSTRING(`IM-ItemNumber`,1,4) = '3849' AND `IM-ItemNumber`LIKE '%L' THEN '3849 CAROLINA LEATHER'\nWHEN SUBSTRING(`IM-ItemNumber`,1,4) = '3885' AND `IM-ItemNumber`LIKE '%L' THEN '3885 CAROLINA LEATHER'\nWHEN SUBSTRING(`IM-ItemNumber`,1,4) = '3851' AND `IM-ItemNumber`LIKE '%L' THEN '3851 CAROLINA LEATHER'\nWHEN SUBSTRING(`IM-ItemNumber`,1,4) = '3887' AND `IM-ItemNumber`LIKE '%L' THEN '3887 CAROLINA LEATHER'\nWHEN SUBSTRING(`IM-ItemNumber`,1,4) = '1342' THEN '1342 EMMETT'\n\nELSE `UDC 41/S3 Description`\n\nEND",
-                "aggregatable": true,
-                "legacyId": "calculation_5e91eb47-5f6d-4dca-b2c7-4a6649d10048"
+                    "Collection Override"
+                ]
             },
             {
-                "name": "CF Item Number and Description Formatted",
+                "name": "Customer",
                 "type": "STRING",
-                "description": "This is the item number, and it's descriptive name. ",
+                "description": "This is the sold to customer's name. It represents the label applied to the customer buying product. When a user asks for data by customer, use this field to group.",
                 "synonyms": [
-                    "Item Name",
-                    "Item Detail",
-                    "Item Description"
-                ],
-                "templateId": 4610,
-                "formula": "-- item and description \nCONCAT(`IM-ItemNumber`,'  ',`IM-Description`)",
-                "aggregatable": true,
-                "legacyId": "calculation_9c8c876d-6b8a-4aa0-8516-f864986d346d"
+                    "store name",
+                    "customer name",
+                    "customer"
+                ]
             },
             {
-                "name": "Last Status Filter Primary",
+                "name": "Rep",
                 "type": "STRING",
-                "description": "This column indicates the status of a transaction, whether Open or Closed. \n ",
+                "description": "This field represents the salesperson a transaction is attributed to. whenever a user asks for sales by rep, group by this dimension.",
                 "synonyms": [
-                    "Open or Closed",
-                    "Status Code",
-                    "Last Status Filter"
-                ],
-                "templateId": 2996,
-                "formula": "-- determine last status code\nCASE \n\twhen `Last Status - Number` not in (980, 981, 982, 983, 984, 985) and `ItemDimensionGroup Trimmed` <> '99999' then 'OPEN'\n    else\n    'CLOSED'\n\nend",
-                "aggregatable": true,
-                "legacyId": "calculation_8db0116d-9b96-4869-bb94-3d9f538ab8ba"
-            },
-            {
-                "name": "CF Leather/Fabric",
-                "type": "STRING",
-                "description": "This column has identification if an item should be considered a Leather or a Fabric item. ",
-                "synonyms": [
-                    "Leather and Fabric"
-                ],
-                "templateId": 12567,
-                "formula": "CASE \n  WHEN RIGHT(`IM-ItemNumber`, 1) = 'L'\n    OR `IM-Description` IN ('Reclining Leather Chair', 'Swivel Glider Recliner(7235-5')\n    OR SUBSTRING(`IM-ItemNumber`, 6, 3) IN ('3LT','MLC')\n  THEN 'LEATHER'\n  ELSE 'FABRIC'\nEND",
-                "aggregatable": true,
-                "legacyId": "calculation_92e8b598-1d9d-4783-a28f-5ca3bc629217"
-            },
-            {
-                "name": "CF Recliner Program - G,B,B",
-                "type": "STRING",
-                "description": "This column \"Recliner Program\" items into a classification If user asks to analyze the \"Recliner Program\", these rows indicate if the Item should be classified as Good, Better, and Best. This column is used along with the \"Recliner Metric\" to check if any items should not be included.  If grouping is requested, then group by BEST, BETTER, GOOD, OTHER.   ",
-                "synonyms": [
-                    "Recliner Rating"
-                ],
-                "templateId": 12568,
-                "formula": "CASE \n\nWHEN DOMO_BEAST_MODE(6561) IN('1346 NELSON','1342 EMMETT','1121 AYDEN', '1250 SALEM') THEN 'GOOD'\nWHEN DOMO_BEAST_MODE(6561) IN('1256 MARIS','1117 HUDSON','1124 THOMPSON','1198 TREVOR','1119 HARRIS','1430 FOX HAVEN','1951 KENT','1952 KENT') THEN 'BETTER'\nWHEN DOMO_BEAST_MODE(6561) IN('2900 SOMERS','2906 WRENN', 'M000 MAGNIFICENT MOTION') AND `IM-Description` IN('Reclining Leather Chair','Reclining Fabric Chair','Power Recliner') THEN 'BEST'\n\nELSE 'OTHER'\n\nEND\n",
-                "aggregatable": true,
-                "legacyId": "calculation_1f824b84-84a2-4b6c-986c-b0c1095cec6d"
-            },
-            {
-                "name": "CF Recliner Metric",
-                "type": "LONG",
-                "description": "Some items of a Collection are not supposed to be measured. This column is a boolean that indicates whether an item is disqualified from the \"Recliner Program\". If user asks for \"Recliner Program\" do not select any items when set to \"0\". ",
-                "synonyms": [],
-                "templateId": 12570,
-                "formula": "CASE \n    WHEN `IM-ItemNumber` IN (\n        '1124-02',\n        '1124-02L',\n        '1124-09',\n        '1124-09L',\n        '1430-01',\n        '1430-02',\n        '1951-01',\n        '1951-01L',\n        '1951-02',\n        '1951-02L',\n        '1951-02P',\n        '1951-05',\n        '1951-05L',\n        '1952-09',\n        '1952-09P',\n        '1952-09L',\n        '2055-CTFC'\n    ) \n    THEN 0 \n    ELSE 1 \nEND\n",
-                "aggregatable": true,
-                "legacyId": "calculation_5b6dd220-5f4f-4c72-9423-888fec600ceb"
-            },
-            {
-                "name": "Plant Names",
-                "type": "STRING",
-                "description": "This column is the descriptive name of the \"Plant Number\". \nDefaults:  OPEN orders. CURRENT FISCAL YEAR.",
-                "synonyms": [
-                    "Plant Name"
-                ],
-                "templateId": 334,
-                "formula": "-- Creator: ASD\n-- Date Created:\n-- Description: Assigns plant name to each Item Dimension Group\n-- Date Modified: 9/29/22 MTW\n-- Description: Assigned 12023 to \"Accessories - Licensee\" to filter that data into a separate category from other Accessories\n-- Date Modified: 11/3/22 MTW\n-- Description: Corrected to move Lane Venture Custom Casual (LVC) made at 32500 to Lane Venture instead of Bassett Outdoor.\n-- Date Modified: 12/15/22 MTW\n-- Description: Removed line for ItemDimensionGroup 05000 and 10220 so that data moves to Other category\n--   Broke out 12022 to separate Accessories - Hardware category.\n\ncase\n\nwhen `ItemDimensionGroup Trimmed` = '12023'  then 'Accessories - Licensee'\nwhen `ItemDimensionGroup Trimmed` = '12022'  then 'Accessories - Hardware'\nwhen `Division Trimmed` in ('ACD','ACC')     then 'Accessories'\nwhen `ItemDimensionGroup Trimmed` = '32100'  then 'Lane Venture'\nwhen `ItemDimensionGroup Trimmed` = '32400'  then 'Bassett Outdoor - Newton'\nwhen `ItemDimensionGroup Trimmed` = '32500' and `Style` = 'LVC' then 'Lane Venture'\nwhen `ItemDimensionGroup Trimmed` = '32500'  then 'Bassett Outdoor - Haleyville'\nwhen `ItemDimensionGroup Trimmed` = '11000'  then 'Plant 11'\nwhen `ItemDimensionGroup Trimmed` = '11100'  then 'Domestic Source'\nwhen `ItemDimensionGroup Trimmed` = '11400'  then 'Benchmade'\nwhen `ItemDimensionGroup Trimmed` like '12%' then 'Wood Import'\nwhen `ItemDimensionGroup Trimmed` = '31000'  then 'Upholstery'\nwhen `ItemDimensionGroup Trimmed` = '33100'  then 'Upholstery - Club Level'\n-- Add 33000 to 33100 per MDaniel 1/19/21\nwhen `ItemDimensionGroup Trimmed` = '33000'  then 'Upholstery - Club Level'\nWHEN `GLCode` IN('AFGT','BTGE','FTF1','FTFT','FUEL') THEN 'Transportation'\nelse 'Other'\n\n\nend",
-                "aggregatable": true,
-                "legacyId": "calculation_fa88bce0-3ec4-492d-aca7-12d1f968ead6"
+                    "account rep",
+                    "sales rep",
+                    "salesman",
+                    "sales person"
+                ]
             }
         ],
-        "dataDictionaryId": "0da6d7db-9115-4848-ad49-2e3091f25cc9"
+        "dataDictionaryId": "77409e18-598d-4896-ac18-156a1d4989d8",
+        "dataProviderType": "dataset-view"
     }
 ]

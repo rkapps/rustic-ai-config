@@ -1,0 +1,576 @@
+{
+  "dataSourceId": "15dabf0f-7e84-4aba-8407-52db59ece80f",
+  "executedSql": "SELECT Store, `Store Name`, `Store State`, SUM(Sales) AS Sales FROM `15dabf0f-7e84-4aba-8407-52db59ece80f` WHERE Year = 2026 GROUP BY Store, `Store Name`, `Store State` ORDER BY Sales DESC LIMIT 100",
+  "rows": [
+    {
+      "Store": "0011",
+      "Store Name": "BASSETT WEB STORE",
+      "Store State": "VA",
+      "Sales": 7920402.31
+    },
+    {
+      "Store": "0102",
+      "Store Name": "PINEVILLE ",
+      "Store State": "NC",
+      "Sales": 7776784.29
+    },
+    {
+      "Store": "0113",
+      "Store Name": "RALEIGH",
+      "Store State": "NC",
+      "Sales": 7443688.33
+    },
+    {
+      "Store": "1460",
+      "Store Name": "IRVINE",
+      "Store State": "CA",
+      "Sales": 5906692.12
+    },
+    {
+      "Store": "1780",
+      "Store Name": "KING OF PRUSSIA",
+      "Store State": "PA",
+      "Sales": 5650171.4
+    },
+    {
+      "Store": "0104",
+      "Store Name": "GREENVILLE",
+      "Store State": "SC",
+      "Sales": 5045593.91
+    },
+    {
+      "Store": "0301",
+      "Store Name": "AUSTIN #1",
+      "Store State": "TX",
+      "Sales": 4992876.78
+    },
+    {
+      "Store": "0911",
+      "Store Name": "PERIMETER",
+      "Store State": "GA",
+      "Sales": 4694203.89
+    },
+    {
+      "Store": "1402",
+      "Store Name": "SCOTTSDALE",
+      "Store State": "AZ",
+      "Sales": 4632323.42
+    },
+    {
+      "Store": "0311",
+      "Store Name": "SAN ANTONIO #1",
+      "Store State": "TX",
+      "Sales": 4557604.33
+    },
+    {
+      "Store": "1652",
+      "Store Name": "PARAMUS",
+      "Store State": "NJ",
+      "Sales": 4551931.03
+    },
+    {
+      "Store": "0322",
+      "Store Name": "HOUSTON #2",
+      "Store State": "TX",
+      "Sales": 4484511.25
+    },
+    {
+      "Store": "0903",
+      "Store Name": "TOWNCENTER",
+      "Store State": "GA",
+      "Sales": 4243714.1
+    },
+    {
+      "Store": "0701",
+      "Store Name": "VICTOR",
+      "Store State": "NY",
+      "Sales": 4117997.22
+    },
+    {
+      "Store": "1203",
+      "Store Name": "SARASOTA",
+      "Store State": "FL",
+      "Sales": 4097236.5
+    },
+    {
+      "Store": "1775",
+      "Store Name": "WILMINGTON",
+      "Store State": "DE",
+      "Sales": 4021255.41
+    },
+    {
+      "Store": "2245",
+      "Store Name": "KNOXVILLE",
+      "Store State": "TN",
+      "Sales": 3943316.96
+    },
+    {
+      "Store": "1601",
+      "Store Name": "ROCKVILLE",
+      "Store State": "MD",
+      "Sales": 3891023.27
+    },
+    {
+      "Store": "0156",
+      "Store Name": "DULLES",
+      "Store State": "VA",
+      "Sales": 3715021.56
+    },
+    {
+      "Store": "0321",
+      "Store Name": "HOUSTON #1",
+      "Store State": "TX",
+      "Sales": 3708976.05
+    },
+    {
+      "Store": "1802",
+      "Store Name": "PALM BEACH GARDENS",
+      "Store State": "FL",
+      "Sales": 3700367.89
+    },
+    {
+      "Store": "0151",
+      "Store Name": "SHORT PUMP",
+      "Store State": "VA",
+      "Sales": 3573195.64
+    },
+    {
+      "Store": "0602",
+      "Store Name": "SOUTHLAKE",
+      "Store State": "TX",
+      "Sales": 3562545.69
+    },
+    {
+      "Store": "1525",
+      "Store Name": "CHESTNUT HILL",
+      "Store State": "MA",
+      "Sales": 3530662.85
+    },
+    {
+      "Store": "0752",
+      "Store Name": "WESTBURY",
+      "Store State": "NY",
+      "Sales": 3513371.51
+    },
+    {
+      "Store": "2250",
+      "Store Name": "MANCHESTER",
+      "Store State": "MO",
+      "Sales": 3471731.8
+    },
+    {
+      "Store": "2263",
+      "Store Name": "LOUISVILLE",
+      "Store State": "KY",
+      "Sales": 3371423.26
+    },
+    {
+      "Store": "1500",
+      "Store Name": "LITTLE ROCK",
+      "Store State": "AR",
+      "Sales": 3320143.11
+    },
+    {
+      "Store": "0703",
+      "Store Name": "AMHERST",
+      "Store State": "NY",
+      "Sales": 3246084.68
+    },
+    {
+      "Store": "1202",
+      "Store Name": "ESTERO",
+      "Store State": "FL",
+      "Sales": 3022097
+    },
+    {
+      "Store": "1205",
+      "Store Name": "TAMPA",
+      "Store State": "FL",
+      "Sales": 3006714.09
+    },
+    {
+      "Store": "0901",
+      "Store Name": "MALL OF GEORGIA",
+      "Store State": "GA",
+      "Sales": 2944244.61
+    },
+    {
+      "Store": "0252",
+      "Store Name": "ORANGE",
+      "Store State": "CT",
+      "Sales": 2887283.79
+    },
+    {
+      "Store": "0616",
+      "Store Name": "FRISCO",
+      "Store State": "TX",
+      "Sales": 2856071.05
+    },
+    {
+      "Store": "0103",
+      "Store Name": "CONCORD",
+      "Store State": "NC",
+      "Sales": 2719789.5
+    },
+    {
+      "Store": "0552",
+      "Store Name": "LAS VEGAS",
+      "Store State": "NV",
+      "Sales": 2678127.12
+    },
+    {
+      "Store": "1803",
+      "Store Name": "JENSEN BEACH",
+      "Store State": "FL",
+      "Sales": 2642577.52
+    },
+    {
+      "Store": "1750",
+      "Store Name": "TYSONS CORNER",
+      "Store State": "VA",
+      "Sales": 2642335.39
+    },
+    {
+      "Store": "0101",
+      "Store Name": "GREENSBORO",
+      "Store State": "NC",
+      "Sales": 2545941.36
+    },
+    {
+      "Store": "1405",
+      "Store Name": "CHANDLER",
+      "Store State": "AZ",
+      "Sales": 2537091.47
+    },
+    {
+      "Store": "0617",
+      "Store Name": "INWOOD",
+      "Store State": "TX",
+      "Sales": 2374022.54
+    },
+    {
+      "Store": "1782",
+      "Store Name": "PITTSBURGH",
+      "Store State": "PA",
+      "Sales": 2309881.62
+    },
+    {
+      "Store": "1656",
+      "Store Name": "PRINCETON",
+      "Store State": "NJ",
+      "Sales": 2305423.4
+    },
+    {
+      "Store": "1608",
+      "Store Name": "HUNT VALLEY",
+      "Store State": "MD",
+      "Sales": 2284697.04
+    },
+    {
+      "Store": "0256",
+      "Store Name": "WESTPORT",
+      "Store State": "CT",
+      "Sales": 2231071.42
+    },
+    {
+      "Store": "0325",
+      "Store Name": "HOUSTON #5",
+      "Store State": "TX",
+      "Sales": 2223314.85
+    },
+    {
+      "Store": "0707",
+      "Store Name": "HARTSDALE",
+      "Store State": "NY",
+      "Sales": 2205355.68
+    },
+    {
+      "Store": "0326",
+      "Store Name": "POST OAK",
+      "Store State": "TX",
+      "Sales": 2170854.91
+    },
+    {
+      "Store": "1607",
+      "Store Name": "ANNAPOLIS",
+      "Store State": "MD",
+      "Sales": 2151699.32
+    },
+    {
+      "Store": "0253",
+      "Store Name": "NEWINGTON",
+      "Store State": "CT",
+      "Sales": 2141811.78
+    },
+    {
+      "Store": "2265",
+      "Store Name": "COLUMBUS",
+      "Store State": "OH",
+      "Sales": 2124444.59
+    },
+    {
+      "Store": "0950",
+      "Store Name": "OKLAHOMA CITY",
+      "Store State": "OK",
+      "Sales": 2113055.11
+    },
+    {
+      "Store": "1657",
+      "Store Name": "CHERRY HILL",
+      "Store State": "NJ",
+      "Sales": 2033878.63
+    },
+    {
+      "Store": "1406",
+      "Store Name": "TUCSON",
+      "Store State": "AZ",
+      "Sales": 1831033.42
+    },
+    {
+      "Store": "0614",
+      "Store Name": "EL PASO",
+      "Store State": "TX",
+      "Sales": 1764870.41
+    },
+    {
+      "Store": "2267",
+      "Store Name": "EASTON",
+      "Store State": "OH",
+      "Sales": 1753535.13
+    },
+    {
+      "Store": "0604",
+      "Store Name": "TYLER",
+      "Store State": "TX",
+      "Sales": 1486573.31
+    },
+    {
+      "Store": "1700",
+      "Store Name": "FREDERICKSBURG",
+      "Store State": "VA",
+      "Sales": 1265486.36
+    },
+    {
+      "Store": "2268",
+      "Store Name": "CINCINNATI - BHF",
+      "Store State": "OH",
+      "Sales": 1139297.86
+    },
+    {
+      "Store": "0115",
+      "Store Name": "CAMERON VILLAGE",
+      "Store State": "NC",
+      "Sales": 755543.43
+    },
+    {
+      "Store": "1206",
+      "Store Name": "ORLANDO - BHF",
+      "Store State": "FL",
+      "Sales": 171005.6
+    },
+    {
+      "Store": "0330",
+      "Store Name": "HOUSTON WAREHOUSE ",
+      "Store State": "TX",
+      "Sales": 242
+    },
+    {
+      "Store": "0613",
+      "Store Name": "Z- CLOSED FORT WORTH",
+      "Store State": "TX",
+      "Sales": 24.46
+    },
+    {
+      "Store": "0016",
+      "Store Name": "VA ACCESSORY WHSE-BHF",
+      "Store State": "VA",
+      "Sales": 0
+    },
+    {
+      "Store": "0906",
+      "Store Name": "ATLANTA WAREHOUSE",
+      "Store State": "GA",
+      "Sales": 0
+    },
+    {
+      "Store": "0013",
+      "Store Name": "BASSETT SERVICE CENTER",
+      "Store State": "VA",
+      "Sales": 0
+    },
+    {
+      "Store": "8100",
+      "Store Name": "HUNTSVILLE WAREHOUSE",
+      "Store State": "AL",
+      "Sales": 0
+    },
+    {
+      "Store": "0609",
+      "Store Name": "ARLINGTON WAREHOUSE",
+      "Store State": "TX",
+      "Sales": 0
+    },
+    {
+      "Store": "1804",
+      "Store Name": "LAKELAND FL WAREHOUSE",
+      "Store State": "FL",
+      "Sales": 0
+    },
+    {
+      "Store": "0154",
+      "Store Name": "VIRGINIA WAREHOUSE",
+      "Store State": "VA",
+      "Sales": 0
+    },
+    {
+      "Store": "0705",
+      "Store Name": "NEW YORK WAREHOUSE",
+      "Store State": "NY",
+      "Sales": 0
+    },
+    {
+      "Store": "0001",
+      "Store Name": "CORPORATE OFFICE",
+      "Store State": "VA",
+      "Sales": 0
+    },
+    {
+      "Store": "0850",
+      "Store Name": "ZCLOSED WICHITA",
+      "Store State": "KS",
+      "Sales": -418
+    },
+    {
+      "Store": "2246",
+      "Store Name": "KNOXVILLE WAREHOUSE",
+      "Store State": "TN",
+      "Sales": -494.16
+    },
+    {
+      "Store": "0551",
+      "Store Name": "ZCLOSED LAS VEGAS WHSE",
+      "Store State": "NV",
+      "Sales": -1598
+    },
+    {
+      "Store": "1453",
+      "Store Name": "ZCLOSED - WOODLAND HILLS",
+      "Store State": "CA",
+      "Sales": -1638
+    },
+    {
+      "Store": "1403",
+      "Store Name": "PHOENIX WAREHOUSE",
+      "Store State": "AZ",
+      "Sales": -1699
+    },
+    {
+      "Store": "0254",
+      "Store Name": "CONNECTICUT WAREHOUSE",
+      "Store State": "CT",
+      "Sales": -2358
+    },
+    {
+      "Store": "1603",
+      "Store Name": "ESSEX MD WAREHOUSE",
+      "Store State": "MD",
+      "Sales": -8531.71
+    },
+    {
+      "Store": "2252",
+      "Store Name": "ST. LOUIS WAREHOUSE",
+      "Store State": "MO",
+      "Sales": -9318
+    },
+    {
+      "Store": "0115",
+      "Store Name": "CAMERON VILLAGE",
+      "Store State": "",
+      "Sales": ""
+    },
+    {
+      "Store": "0602",
+      "Store Name": "SOUTHLAKE",
+      "Store State": "",
+      "Sales": ""
+    },
+    {
+      "Store": "0113",
+      "Store Name": "RALEIGH",
+      "Store State": "",
+      "Sales": ""
+    },
+    {
+      "Store": "0321",
+      "Store Name": "HOUSTON #1",
+      "Store State": "",
+      "Sales": ""
+    },
+    {
+      "Store": "0950",
+      "Store Name": "OKLAHOMA CITY",
+      "Store State": "",
+      "Sales": ""
+    },
+    {
+      "Store": "0903",
+      "Store Name": "TOWNCENTER",
+      "Store State": "",
+      "Sales": ""
+    },
+    {
+      "Store": "0102",
+      "Store Name": "PINEVILLE ",
+      "Store State": "",
+      "Sales": ""
+    },
+    { "Store": "0617", "Store Name": "INWOOD", "Store State": "", "Sales": "" },
+    {
+      "Store": "0311",
+      "Store Name": "SAN ANTONIO #1",
+      "Store State": "",
+      "Sales": ""
+    },
+    { "Store": "0252", "Store Name": "ORANGE", "Store State": "", "Sales": "" },
+    { "Store": "0701", "Store Name": "VICTOR", "Store State": "", "Sales": "" },
+    {
+      "Store": "0614",
+      "Store Name": "EL PASO",
+      "Store State": "",
+      "Sales": ""
+    },
+    {
+      "Store": "0326",
+      "Store Name": "POST OAK",
+      "Store State": "",
+      "Sales": ""
+    },
+    {
+      "Store": "0301",
+      "Store Name": "AUSTIN #1",
+      "Store State": "",
+      "Sales": ""
+    },
+    {
+      "Store": "0552",
+      "Store Name": "LAS VEGAS",
+      "Store State": "",
+      "Sales": ""
+    },
+    { "Store": "1202", "Store Name": "ESTERO", "Store State": "", "Sales": "" },
+    { "Store": "1460", "Store Name": "IRVINE", "Store State": "", "Sales": "" },
+    {
+      "Store": "1782",
+      "Store Name": "PITTSBURGH",
+      "Store State": "",
+      "Sales": ""
+    },
+    {
+      "Store": "1656",
+      "Store Name": "PRINCETON",
+      "Store State": "",
+      "Sales": ""
+    },
+    { "Store": "1406", "Store Name": "TUCSON", "Store State": "", "Sales": "" }
+  ]
+}
