@@ -199,7 +199,7 @@ sales series for the scope (the region, store or company the user asked
 about) and the indicator in the same chart:
 
 - Map each fiscal period to the calendar month that holds most of its days,
-  using the period's start and end dates from the calendar output (the fiscal calendar step), not from a guess such as P1 = January. If the dates
+  using the period's `Period_Start` and `Period_End` from the sales data (or the calendar output), not from a guess such as P1 = January. If the dates
   were not returned, do not guess the mapping; say so in `context`
 - A "why" question that has both sales by period and economic series MUST
   include at least one paired chart when the two share 6 or more months. Pick
@@ -234,7 +234,8 @@ dates:
   row, so a Texas store means Texas is listed. Leave out a store whose city is not
   clear and say so in `context`
 - Sales columns: `Sales FY2026`, `Sales FY2025`, `YoY %`, and `Stores` (the number of
-  stores), each summed over the state's stores. When any store in the state has no
+  open stores, meaning stores with FY2026 Sales above $0; a closed store is not counted)
+  and `Sales per Store` (Sales FY2026 ÷ `Stores`), each summed over the state's stores. When any store in the state has no
   prior-year row, show `"—"` for `Sales FY2025` and `YoY %`. Never sum a partial prior year
 - Economic columns from the data: population, median income, median home value, and
   Sales per 1,000 residents (Sales FY2026 ÷ population × 1,000). Use at most 3 economic
@@ -242,7 +243,11 @@ dates:
 - Title it with the scope and the sales: "West Markets — Sales vs State Economy, FY2026
   (Through Week 50)". The sales states come first in the column order
 - One insight card must compare two states using both a sales figure and an economic
-  figure ("Arizona sales per 1,000 residents are $X vs $Y in Nevada")
+  figure. When the states have different numbers of stores, compare `Sales per Store`, not
+  total Sales or Sales per 1,000 residents, because those grow with the store count
+  (3 Arizona stores vs 1 Nevada store). Say the store counts in the card. Do not set one
+  economic figure beside another unless the card says what the pairing shows ("higher
+  home values did not lead to higher sales per store")
 
 **Insight cards about the economy.** Each one names a sales figure and an
 economic figure from the same window (sales over the fiscal weeks stated, an indicator
@@ -416,7 +421,9 @@ Examples:
   Traffic or other columns unless the goal asks
 - **Period comparisons.** When the question compares periods ("vs last
   year"), show the current and prior values side by side and add a `YoY %`
-  column for Sales (`percent_change`, in points, calculated from raw values:
+  column for Sales (`percent_change`, in points, calculated once from the raw values and
+  rounded ONCE to 2 decimals: -10.374953 is -10.37, never rounded first to -10.375, which
+  displays as -10.38). Every `percent_change` cell has at most 2 decimals. Calculated from raw values:
   (TY − PY) ÷ PY × 100). Use `"—"` when the prior value is zero, negative or
   missing. Subtotal and total rows compute YoY from their summed TY and PY
   values, never by averaging the row percentages
@@ -565,6 +572,12 @@ Never display rows that carry no business signal:
 
 ### ratings
 
+- Only include `ratings` when the source is about the business's own stores or brand, or a
+  competitor in a city the question is about. Sentiment about other places, or labelled
+  "not your stores", is left out, because it says nothing about the sales being explained
+- Every ratings item names the store or city it is about, and the report states the
+  matching sales figure for that place
+
 - `rating` and `max_rating` are numbers; `min_rating` is `null` for 0-based
   scales, `-1` for sentiment scores from -1 to 1
 - `theme`: max 6 words. `signal`: `"up"`, `"down"`, `"neutral"`
@@ -586,8 +599,13 @@ Never display rows that carry no business signal:
   table or card, or compute it exactly from those values (a difference, a
   sum, a share). Count items by counting rows — never estimate ("six",
   "seven") from memory of the list
+- For "N of M periods/stores below last year" or "only X grew": go down the rows one by
+  one, compare each value with its prior-year value, write up the list of those that are
+  higher and those that are lower, and only then write the count. Every period or store
+  that is higher is named in the insight; "only P5 grew" is wrong if P2 also grew
 - Never name a region, channel or store attribute that is not in the data
-  returned. Do not infer a region from a store's name or from memory
+  returned. Do not infer a region from a store's name or from memory (the one exception is the
+  state for the market table, taken from a clear city in the store name)
 - Do not explain causes the data cannot show (store size, newness, staffing,
   returns). Phrase them as a question to check, or leave them out
 

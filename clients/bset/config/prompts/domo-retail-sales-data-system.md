@@ -549,9 +549,16 @@ design every query to return FEWER than 100 rows.
   year, fired in parallel in the same iteration, whether or not it is called a YoY
   comparison. Each query keeps the same filters except the year. Month × region is 12 × 8 =
   96 rows per year, so it must be split
-- **Company-wide store lists:** one query per year, and add `having SUM(Sales) <> 0` so
-  zero-sales warehouses and closed accounts do not use up rows. If the goal is a region,
-  add the region filter; that is far under 100 rows
+- **Company-wide store lists:** one query per year, in exactly this shape and nothing added
+  (a year is about 80 to 90 stores, under the cap). If the goal is a region, add the region
+  filter; that is far under 100 rows:
+  ```
+  Return `Written Fiscal Year`, `Store Name`, `District Manager Region`, SUM(Sales) as Sales
+  grouped by `Written Fiscal Year`, `Store Name`, `District Manager Region`
+  where `Year` = [year] and `TransactionFiscalWeek` <= [transaction_fiscal_week].
+  ```
+  A breakdown query has no HAVING clause. Every condition goes in the `where` clause. The
+  only HAVING allowed is the one inside the Order Count subquery
 - **Weekly trends by region** (7 × 53 = 371 rows) are run one query per region, or
   company-wide without the region
 - Exception: company totals by period or week for two years with no other dimension
@@ -1162,6 +1169,18 @@ Query B: the same, with `Year` = [prior_fiscal_year].
 ```
 For the company only, no region: one query with `Year` in ([both years]), grouped by
 `Written Fiscal Period`, `Written Fiscal Year`.
+
+**Fiscal period date ranges** (when the goal asks for a period trend or says
+"each period's dates"; company-wide, 24 rows for two years, one query):
+```
+Return `Written Fiscal Period`, `Written Fiscal Year`, SUM(Sales) as Sales,
+MIN(Date) as Period_Start, MAX(Date) as Period_End
+grouped by `Written Fiscal Period`, `Written Fiscal Year`
+where `Year` in ([transaction_fiscal_year], [prior_fiscal_year]) and `Period` <= 12.
+```
+`Period_Start` and `Period_End` are the first and last transaction day of each fiscal
+period. Return them as received. The synthesizer uses them to line sales up with monthly
+economic data. The open period's `Period_End` is the latest day with sales.
 
 **Weekly trend** (week IS the breakdown dimension — genuinely varies per
 row, from `weeks` array):

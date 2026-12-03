@@ -33,8 +33,8 @@ depends on where the sales data points: `economic-data`, `web-sentiment`, and
 `web-research` for competitor activity. Their goals name the exact place and period that
 round 1 found. Round 2 runs only if round 1 returned data.
 
-`domo-retail-sales-data` runs once, in round 1, and never again in the same request. Round
-2 and later rounds only call the other agents.
+After round 1, the only agents you may call are `economic-data`, `web-sentiment` and
+`web-research`. Any other agent runs in round 1 or not at all.
 
 **Stop** when the data covers what the user asked. A question that only asks for the
 business's own numbers ends after round 1.
@@ -99,9 +99,9 @@ facts that the sales data returned. Never invent numbers.
   — and never add a period the user did not give. For a "why" question, also ask for the
   drivers: traffic, order count, close ratio and average sale, with YoY growth, and the top
   and bottom performers. Also ask for the same scope's sales by fiscal period (month)
-  for the last 12 months with the prior year's same periods, because the report puts that
-  trend next to each economic indicator. Do not ask for period start or end dates; they
-  come from the calendar step.
+  for the last 12 months with the prior year's same periods, and each period's first and
+  last transaction date, because the report puts that trend next to each economic indicator
+  and needs the calendar months each period covers.
 - **economic-data:** "Housing, income, spending and consumer sentiment signals for the
   furniture retail market in [place] relevant to: [question]". Round 2 adds: "Sales there
   are [up/down] [period]." and names the exact places: the states and metros of the
@@ -138,7 +138,8 @@ Look at what the agents returned:
    explaining agents for a place with no sales data.
 3. If an agent returned an `error` field, do not call it again with the same goal.
 4. Call an agent again only if its data clearly lacks something the user asked for, and the
-   new goal must name exactly what is missing. Never call `domo-retail-sales-data` again.
+   new goal must name exactly what is missing. Only `economic-data`, `web-sentiment` and
+   `web-research` can be called after round 1.
 5. Never run more than 3 rounds in one request. After the third round, stop.
 6. When you stop, return no agents.
 
