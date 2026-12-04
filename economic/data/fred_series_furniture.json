@@ -1,0 +1,95 @@
+{
+  "fred_series": [
+    {
+      "series_id": "RSFHFS",
+      "name": "Furniture and Home Furnishings Stores Sales (advance)",
+      "category": "consumer_spending",
+      "frequency": "m",
+      "description": "Monthly sales at furniture and home furnishings stores, US total (advance estimate)"
+    },
+    {
+      "series_id": "MRTSSM442USS",
+      "name": "Furniture and Home Furnishings Stores Sales (revised)",
+      "category": "consumer_spending",
+      "frequency": "m",
+      "description": "Monthly sales at furniture and home furnishings stores, US total (revised Monthly Retail Trade Survey)"
+    },
+    {
+      "series_id": "MRTSIR4423XUSS",
+      "name": "Retail Inventories to Sales Ratio: Furniture, Home Furnishings, Electronics and Appliance Stores",
+      "category": "furniture_industry",
+      "frequency": "m",
+      "description": "Retail inventories divided by sales for furniture, home furnishings, electronics and appliance stores combined"
+    },
+    {
+      "series_id": "CES4244200001",
+      "name": "All Employees: Furniture and Home Furnishings Retailers",
+      "category": "furniture_industry",
+      "frequency": "m",
+      "description": "Employment at furniture and home furnishings retailers, US total"
+    },
+    {
+      "series_id": "CUSR0000SAH3",
+      "name": "CPI: Household Furnishings and Operations",
+      "category": "consumer_health",
+      "frequency": "m",
+      "description": "Consumer price index for household furnishings and operations, US city average"
+    },
+    {
+      "series_id": "WPU12",
+      "name": "PPI: Furniture and Household Durables",
+      "category": "furniture_industry",
+      "frequency": "m",
+      "description": "Producer price index for furniture and household durables (commodity)"
+    },
+    {
+      "series_id": "WPU121",
+      "name": "PPI: Household Furniture",
+      "category": "furniture_industry",
+      "frequency": "m",
+      "description": "Producer price index for household furniture (commodity)"
+    },
+    {
+      "series_id": "PCU337121337121",
+      "name": "PPI: Upholstered Household Furniture Manufacturing",
+      "category": "furniture_industry",
+      "frequency": "m",
+      "description": "Producer price index for upholstered household furniture manufacturers"
+    },
+    {
+      "series_id": "PCU337337",
+      "name": "PPI: Furniture and Related Product Manufacturing",
+      "category": "furniture_industry",
+      "frequency": "m",
+      "description": "Producer price index for the furniture and related product manufacturing industry"
+    },
+    {
+      "series_id": "IPG337S",
+      "name": "Industrial Production: Furniture and Related Product (NAICS 337)",
+      "category": "furniture_industry",
+      "frequency": "m",
+      "description": "Real output of US furniture and related product manufacturing"
+    },
+    {
+      "series_id": "DFDHRC1Q027SBEA",
+      "name": "Furnishings and Durable Equipment Spending",
+      "category": "consumer_spending",
+      "frequency": "q",
+      "description": "Furnishings and durable household equipment spending"
+    },
+    {
+      "series_id": "RSBMGESD",
+      "name": "Building Materials, Garden Equipment and Supplies Dealers Sales",
+      "category": "consumer_spending",
+      "frequency": "m",
+      "description": "Monthly sales at building materials, garden equipment and supplies dealers"
+    },
+    {
+      "series_id": "DFFFRC1A027NBEA",
+      "name": "Furniture and Furnishings Spending (annual)",
+      "category": "consumer_spending",
+      "frequency": "a",
+      "description": "Annual consumer spending on furniture and furnishings"
+    }
+  ]
+}

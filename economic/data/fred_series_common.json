@@ -1,0 +1,95 @@
+{
+  "fred_series": [
+    {
+      "series_id": "MORTGAGE30US",
+      "name": "30-Year Fixed Rate Mortgage Average",
+      "category": "housing",
+      "frequency": "w",
+      "description": "Weekly average 30-year fixed mortgage rate"
+    },
+    {
+      "series_id": "EXHOSLUSM495S",
+      "name": "Existing Home Sales",
+      "category": "housing",
+      "frequency": "m",
+      "description": "Existing home sales, US, seasonally adjusted annual rate"
+    },
+    {
+      "series_id": "HSN1F",
+      "name": "New One Family Houses Sold",
+      "category": "housing",
+      "frequency": "m",
+      "description": "New single-family houses sold, US, seasonally adjusted annual rate"
+    },
+    {
+      "series_id": "CSUSHPINSA",
+      "name": "Case-Shiller U.S. National Home Price Index",
+      "category": "housing",
+      "frequency": "m",
+      "description": "National home price index, not seasonally adjusted"
+    },
+    {
+      "series_id": "HOUST",
+      "name": "Housing Starts",
+      "category": "housing",
+      "frequency": "m",
+      "description": "Housing starts, new residential construction"
+    },
+    {
+      "series_id": "PERMIT",
+      "name": "Building Permits",
+      "category": "housing",
+      "frequency": "m",
+      "description": "Building permits issued for new housing units"
+    },
+    {
+      "series_id": "UMCSENT",
+      "name": "Consumer Sentiment",
+      "category": "consumer_health",
+      "frequency": "m",
+      "description": "University of Michigan consumer sentiment index"
+    },
+    {
+      "series_id": "DSPIC96",
+      "name": "Real Disposable Personal Income",
+      "category": "consumer_health",
+      "frequency": "m",
+      "description": "Real disposable personal income"
+    },
+    {
+      "series_id": "UNRATE",
+      "name": "Unemployment Rate",
+      "category": "consumer_health",
+      "frequency": "m",
+      "description": "National unemployment rate"
+    },
+    {
+      "series_id": "RSFSXMV",
+      "name": "Retail Sales Excluding Motor Vehicles and Parts",
+      "category": "consumer_spending",
+      "frequency": "m",
+      "description": "Retail trade and food services sales excluding motor vehicle and parts dealers (monthly)"
+    },
+    {
+      "series_id": "CPIAUCSL",
+      "name": "Consumer Price Index (all items)",
+      "category": "consumer_health",
+      "frequency": "m",
+      "description": "Headline consumer price index"
+    },
+    {
+      "series_id": "PCE",
+      "name": "Personal Consumption Expenditures",
+      "category": "consumer_health",
+      "frequency": "m",
+      "description": "Total personal consumption expenditures"
+    },
+    {
+      "series_id": "RHORUSQ156N",
+      "name": "Homeownership Rate",
+      "category": "housing",
+      "frequency": "q",
+      "description": "Share of occupied units that are owner-occupied"
+    }
+  ]
+}

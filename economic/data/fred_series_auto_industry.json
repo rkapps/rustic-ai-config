@@ -1,0 +1,60 @@
+{
+  "fred_series": [
+    {
+      "series_id": "RSMVPD",
+      "name": "Motor Vehicle and Parts Dealer Sales (advance)",
+      "category": "consumer_spending",
+      "frequency": "m",
+      "description": "Advance monthly sales at motor vehicle and parts dealers, US total (monthly, seasonally adjusted)"
+    },
+    {
+      "series_id": "ALTSALES",
+      "name": "Light Vehicle Sales",
+      "category": "auto_industry",
+      "frequency": "m",
+      "description": "Unit sales of autos and light trucks, seasonally adjusted annual rate (monthly, millions of units)"
+    },
+    {
+      "series_id": "TOTALSA",
+      "name": "Total Vehicle Sales",
+      "category": "auto_industry",
+      "frequency": "m",
+      "description": "Total vehicle sales, seasonally adjusted annual rate (monthly, millions of units)"
+    },
+    {
+      "series_id": "MRTSIR441USS",
+      "name": "Auto Dealer Inventory to Sales Ratio",
+      "category": "auto_industry",
+      "frequency": "m",
+      "description": "Inventories divided by sales at motor vehicle and parts dealers (monthly)"
+    },
+    {
+      "series_id": "CES4244100001",
+      "name": "Motor Vehicle and Parts Dealer Employment",
+      "category": "auto_industry",
+      "frequency": "m",
+      "description": "All employees at motor vehicle and parts dealers, US total (monthly, thousands)"
+    },
+    {
+      "series_id": "CUSR0000SETA01",
+      "name": "CPI: New Vehicles",
+      "category": "consumer_health",
+      "frequency": "m",
+      "description": "Consumer price index for new vehicles, US city average (monthly)"
+    },
+    {
+      "series_id": "CUSR0000SETA02",
+      "name": "CPI: Used Cars and Trucks",
+      "category": "consumer_health",
+      "frequency": "m",
+      "description": "Consumer price index for used cars and trucks, US city average (monthly)"
+    },
+    {
+      "series_id": "IPG3361T3S",
+      "name": "Industrial Production: Motor Vehicles and Parts",
+      "category": "auto_industry",
+      "frequency": "m",
+      "description": "Real output of US motor vehicles and parts manufacturing (monthly)"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "geo_level": "state",
+  "series": [
+    {
+      "series_id": "SMU{state_fips}000004245800001",
+      "name": "Clothing, Shoe and Jewelry Retail Employment in {state_name}",
+      "category": "apparel_industry",
+      "frequency": "m",
+      "description": "All employees at clothing, clothing accessories, shoe and jewelry retailers in {state_name} (monthly, thousands, not seasonally adjusted)"
+    },
+    {
+      "series_id": "MSRS{state_code}448",
+      "name": "Clothing Store Sales Growth in {state_name}",
+      "category": "consumer_spending",
+      "frequency": "m",
+      "description": "Year-over-year percent change in retail sales at clothing and clothing accessory stores in {state_name} (monthly, Census experimental state estimate)"
+    }
+  ]
+}

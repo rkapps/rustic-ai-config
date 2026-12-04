@@ -1,0 +1,19 @@
+{
+  "geo_level": "state",
+  "series": [
+    {
+      "series_id": "SMU{state_fips}000004244110001",
+      "name": "Automobile Dealer Employment in {state_name}",
+      "category": "auto_industry",
+      "frequency": "m",
+      "description": "All employees at automobile dealers in {state_name} (monthly, thousands, not seasonally adjusted)"
+    },
+    {
+      "series_id": "MSRS{state_code}441",
+      "name": "Motor Vehicle and Parts Dealer Sales Growth in {state_name}",
+      "category": "consumer_spending",
+      "frequency": "m",
+      "description": "Year-over-year percent change in retail sales at motor vehicle and parts dealers in {state_name} (monthly, Census experimental state estimate)"
+    }
+  ]
+}
