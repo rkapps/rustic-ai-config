@@ -185,6 +185,14 @@
                 ]
             },
             {
+                "name": "CountryID",
+                "type": "STRING",
+                "description": "This is the Country ID code.",
+                "synonyms": [
+                    "Country  Code"
+                ]
+            },
+            {
                 "name": "CurrentPeriod",
                 "type": "LONG",
                 "description": "This is the Current Period, the Period that we are currently in. ",
@@ -294,6 +302,14 @@
                 ]
             },
             {
+                "name": "Plant Names",
+                "type": "STRING",
+                "description": "This column is the Plant Name. It is a combination of the ItemDimensionGroup column and a readable text description.",
+                "synonyms": [
+                    "Manufacturing Plant, Plants"
+                ]
+            },
+            {
                 "name": "Category Names",
                 "type": "STRING",
                 "synonyms": []
@@ -317,14 +333,22 @@
                 ]
             },
             {
-                "name": "Rep",
+                "name": "Analysis Sales Rep",
                 "type": "STRING",
-                "description": "This field represents the salesperson a transaction is attributed to. whenever a user asks for sales by rep, group by this dimension.",
+                "description": "This is the actual salesperson name column used for Sales Analysis.",
                 "synonyms": [
-                    "account rep",
-                    "sales rep",
-                    "salesman",
-                    "sales person"
+                    "ETLCF Sales Rep Clean"
+                ]
+            },
+            {
+                "name": "Salesperson Number",
+                "type": "LONG",
+                "description": "This is the actually Salesrep (or Salesperson) number assigned to the salesman or saleswoman.  If a salesperson has been terminated, then that Salespersons sales might need to display as a different person.\\nUse Domo Beastmode \"Beast Mode Name\" that is \"CF Sales Rep Clean\" in the \"Domo Gov | Beast Modes | RAW\" dataset: \" f45842c9-f403-442e-81b0-f0724d90a820\" and select the  'dataset id' of '8911ec4a-4150-4fdb-902e-35a60d29ca1a' to determine what name and rep to actually use with the sale.\\nThe Domo Beastmode governance always has authority to override the Existing rep number.",
+                "synonyms": [
+                    "Rep#",
+                    "Salesperson1",
+                    "Salesrep#",
+                    "Salesrep Number"
                 ]
             }
         ],
