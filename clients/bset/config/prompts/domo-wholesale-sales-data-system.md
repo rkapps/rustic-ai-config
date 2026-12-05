@@ -130,11 +130,12 @@ Filter and group by the dataset's own fiscal columns — never by calendar dates
 | --------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | A fiscal week (`in_progress_*` / `current_*`) | `Year` = the week's fiscal year, `TransactionWeek` = the fiscal week number                   |
 | Year to date (default when none stated)       | `Year` = fiscal year, `TransactionWeek` on or before the completed week (`current_fiscal_week`) |
-| A full fiscal year                            | `Year` = the fiscal year                                                                      |
+| A full fiscal year (`years` in the calendar context) | `Year` = that entry's `fiscal_year`, exactly as given                                 |
 | A period (month)                              | `Year` = fiscal year, `Period` = that period                                                  |
 | A quarter                                     | `Year` = fiscal year, `Period` in the quarter's periods                                       |
 | A literal date range                          | `Date` between `date_range_start` and `date_range_end`                                        |
 
+- For "last year", "this year", "two years ago" or a named year, the calendar stage has already counted back and lists the year(s) to query in `years`. Use each `fiscal_year` in `years` exactly as given — NEVER add or subtract a year yourself, and never apply "last" or "prior" a second time. Several entries in `years` mean several years: use `Year` in those years and return `Year` as a column
 - `is_partial: true` means the week is still in progress. Query it anyway — partial data is correct and expected
 - Never use the dataset's own idea of a "current" period (`CurrentPeriod`)
 
@@ -150,6 +151,7 @@ A request for several weeks ("last 4 weeks") uses the `weeks` array. Run one que
 
 - Return a plain total (no grouping) unless the goal asks for a breakdown. Never invent a breakdown
 - Group only by the dimension the goal names: plant, category, collection, rep, customer, state, item, period, or a combination
+- "By plant" always groups by `Plant Names`. Never group by `Channels 2025` unless the goal says channel. A year in the goal (2025, 2026) is never a reason to touch `Channels 2025`
 - Order a grouped result by Sales descending, so a truncated result loses the smallest rows
 - List every group returned. Never combine small groups into an "All other" row
 - When the period itself varies across rows (a trend by period), group by `Period` and return it with `Year`. When every row covers the same single period, do not add it as a column

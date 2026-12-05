@@ -1,526 +1,906 @@
 {
   "dataSourceId": "b35523e1-b352-4f0c-92c8-969f9b781db5",
-  "executedSql": "SELECT Year AS `Year`, Week AS `Week`, Period AS `Period`, Quarter AS `Quarter`, MIN(CalDate) AS `StartDate`, MAX(CalDate) AS `EndDate`, CASE WHEN CURRENT_DATE() BETWEEN MIN(CalDate) AND MAX(CalDate) THEN 1 ELSE 0 END AS `InProgress`, CASE WHEN MAX(CalDate) < CURRENT_DATE() THEN 1 ELSE 0 END AS `Completed` FROM `b35523e1-b352-4f0c-92c8-969f9b781db5` WHERE Year = 2026 GROUP BY Year, Week, Period, Quarter ORDER BY `StartDate` ASC LIMIT 100",
+  "executedSql": "SELECT CalDate AS CalendarDate, Week, Period, Quarter, Year, PeriodDay, PeriodWeek FROM `b35523e1-b352-4f0c-92c8-969f9b781db5` WHERE Year = 2027 ORDER BY CalDate ASC",
   "rows": [
     {
-      "Year": 2026,
+      "CalendarDate": "2026-11-29",
       "Week": 1,
       "Period": 1,
       "Quarter": 1,
-      "StartDate": "2025-11-30",
-      "EndDate": "2025-12-06",
-      "InProgress": 0,
-      "Completed": 1
+      "Year": 2027,
+      "PeriodDay": 1,
+      "PeriodWeek": 1
     },
     {
-      "Year": 2026,
+      "CalendarDate": "2026-11-30",
+      "Week": 1,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 2,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2026-12-01",
+      "Week": 1,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 3,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2026-12-02",
+      "Week": 1,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 4,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2026-12-03",
+      "Week": 1,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 5,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2026-12-04",
+      "Week": 1,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 6,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2026-12-05",
+      "Week": 1,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 7,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2026-12-06",
       "Week": 2,
       "Period": 1,
       "Quarter": 1,
-      "StartDate": "2025-12-07",
-      "EndDate": "2025-12-13",
-      "InProgress": 0,
-      "Completed": 1
+      "Year": 2027,
+      "PeriodDay": 8,
+      "PeriodWeek": 2
     },
     {
-      "Year": 2026,
+      "CalendarDate": "2026-12-07",
+      "Week": 2,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 9,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2026-12-08",
+      "Week": 2,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 10,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2026-12-09",
+      "Week": 2,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 11,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2026-12-10",
+      "Week": 2,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 12,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2026-12-11",
+      "Week": 2,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 13,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2026-12-12",
+      "Week": 2,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 14,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2026-12-13",
       "Week": 3,
       "Period": 1,
       "Quarter": 1,
-      "StartDate": "2025-12-14",
-      "EndDate": "2025-12-20",
-      "InProgress": 0,
-      "Completed": 1
+      "Year": 2027,
+      "PeriodDay": 15,
+      "PeriodWeek": 3
     },
     {
-      "Year": 2026,
+      "CalendarDate": "2026-12-14",
+      "Week": 3,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 16,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2026-12-15",
+      "Week": 3,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 17,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2026-12-16",
+      "Week": 3,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 18,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2026-12-17",
+      "Week": 3,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 19,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2026-12-18",
+      "Week": 3,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 20,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2026-12-19",
+      "Week": 3,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 21,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2026-12-20",
       "Week": 4,
       "Period": 1,
       "Quarter": 1,
-      "StartDate": "2025-12-21",
-      "EndDate": "2025-12-27",
-      "InProgress": 0,
-      "Completed": 1
+      "Year": 2027,
+      "PeriodDay": 22,
+      "PeriodWeek": 4
     },
     {
-      "Year": 2026,
+      "CalendarDate": "2026-12-21",
+      "Week": 4,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 23,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2026-12-22",
+      "Week": 4,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 24,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2026-12-23",
+      "Week": 4,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 25,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2026-12-24",
+      "Week": 4,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 26,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2026-12-25",
+      "Week": 4,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 27,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2026-12-26",
+      "Week": 4,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 28,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2026-12-27",
       "Week": 5,
       "Period": 1,
       "Quarter": 1,
-      "StartDate": "2025-12-28",
-      "EndDate": "2026-01-03",
-      "InProgress": 0,
-      "Completed": 1
+      "Year": 2027,
+      "PeriodDay": 29,
+      "PeriodWeek": 5
     },
     {
-      "Year": 2026,
+      "CalendarDate": "2026-12-28",
+      "Week": 5,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 30,
+      "PeriodWeek": 5
+    },
+    {
+      "CalendarDate": "2026-12-29",
+      "Week": 5,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 31,
+      "PeriodWeek": 5
+    },
+    {
+      "CalendarDate": "2026-12-30",
+      "Week": 5,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 32,
+      "PeriodWeek": 5
+    },
+    {
+      "CalendarDate": "2026-12-31",
+      "Week": 5,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 33,
+      "PeriodWeek": 5
+    },
+    {
+      "CalendarDate": "2027-01-01",
+      "Week": 5,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 34,
+      "PeriodWeek": 5
+    },
+    {
+      "CalendarDate": "2027-01-02",
+      "Week": 5,
+      "Period": 1,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 35,
+      "PeriodWeek": 5
+    },
+    {
+      "CalendarDate": "2027-01-03",
       "Week": 6,
       "Period": 2,
       "Quarter": 1,
-      "StartDate": "2026-01-04",
-      "EndDate": "2026-01-10",
-      "InProgress": 0,
-      "Completed": 1
+      "Year": 2027,
+      "PeriodDay": 1,
+      "PeriodWeek": 1
     },
     {
-      "Year": 2026,
+      "CalendarDate": "2027-01-04",
+      "Week": 6,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 2,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-01-05",
+      "Week": 6,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 3,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-01-06",
+      "Week": 6,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 4,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-01-07",
+      "Week": 6,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 5,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-01-08",
+      "Week": 6,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 6,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-01-09",
+      "Week": 6,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 7,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-01-10",
       "Week": 7,
       "Period": 2,
       "Quarter": 1,
-      "StartDate": "2026-01-11",
-      "EndDate": "2026-01-17",
-      "InProgress": 0,
-      "Completed": 1
+      "Year": 2027,
+      "PeriodDay": 8,
+      "PeriodWeek": 2
     },
     {
-      "Year": 2026,
+      "CalendarDate": "2027-01-11",
+      "Week": 7,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 9,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2027-01-12",
+      "Week": 7,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 10,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2027-01-13",
+      "Week": 7,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 11,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2027-01-14",
+      "Week": 7,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 12,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2027-01-15",
+      "Week": 7,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 13,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2027-01-16",
+      "Week": 7,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 14,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2027-01-17",
       "Week": 8,
       "Period": 2,
       "Quarter": 1,
-      "StartDate": "2026-01-18",
-      "EndDate": "2026-01-24",
-      "InProgress": 0,
-      "Completed": 1
+      "Year": 2027,
+      "PeriodDay": 15,
+      "PeriodWeek": 3
     },
     {
-      "Year": 2026,
+      "CalendarDate": "2027-01-18",
+      "Week": 8,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 16,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2027-01-19",
+      "Week": 8,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 17,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2027-01-20",
+      "Week": 8,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 18,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2027-01-21",
+      "Week": 8,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 19,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2027-01-22",
+      "Week": 8,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 20,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2027-01-23",
+      "Week": 8,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 21,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2027-01-24",
       "Week": 9,
       "Period": 2,
       "Quarter": 1,
-      "StartDate": "2026-01-25",
-      "EndDate": "2026-01-31",
-      "InProgress": 0,
-      "Completed": 1
+      "Year": 2027,
+      "PeriodDay": 22,
+      "PeriodWeek": 4
     },
     {
-      "Year": 2026,
+      "CalendarDate": "2027-01-25",
+      "Week": 9,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 23,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2027-01-26",
+      "Week": 9,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 24,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2027-01-27",
+      "Week": 9,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 25,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2027-01-28",
+      "Week": 9,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 26,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2027-01-29",
+      "Week": 9,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 27,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2027-01-30",
+      "Week": 9,
+      "Period": 2,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 28,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2027-01-31",
       "Week": 10,
       "Period": 3,
       "Quarter": 1,
-      "StartDate": "2026-02-01",
-      "EndDate": "2026-02-07",
-      "InProgress": 0,
-      "Completed": 1
+      "Year": 2027,
+      "PeriodDay": 1,
+      "PeriodWeek": 1
     },
     {
-      "Year": 2026,
+      "CalendarDate": "2027-02-01",
+      "Week": 10,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 2,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-02-02",
+      "Week": 10,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 3,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-02-03",
+      "Week": 10,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 4,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-02-04",
+      "Week": 10,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 5,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-02-05",
+      "Week": 10,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 6,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-02-06",
+      "Week": 10,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 7,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-02-07",
       "Week": 11,
       "Period": 3,
       "Quarter": 1,
-      "StartDate": "2026-02-08",
-      "EndDate": "2026-02-14",
-      "InProgress": 0,
-      "Completed": 1
+      "Year": 2027,
+      "PeriodDay": 8,
+      "PeriodWeek": 2
     },
     {
-      "Year": 2026,
+      "CalendarDate": "2027-02-08",
+      "Week": 11,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 9,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2027-02-09",
+      "Week": 11,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 10,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2027-02-10",
+      "Week": 11,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 11,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2027-02-11",
+      "Week": 11,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 12,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2027-02-12",
+      "Week": 11,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 13,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2027-02-13",
+      "Week": 11,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 14,
+      "PeriodWeek": 2
+    },
+    {
+      "CalendarDate": "2027-02-14",
       "Week": 12,
       "Period": 3,
       "Quarter": 1,
-      "StartDate": "2026-02-15",
-      "EndDate": "2026-02-21",
-      "InProgress": 0,
-      "Completed": 1
+      "Year": 2027,
+      "PeriodDay": 15,
+      "PeriodWeek": 3
     },
     {
-      "Year": 2026,
+      "CalendarDate": "2027-02-15",
+      "Week": 12,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 16,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2027-02-16",
+      "Week": 12,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 17,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2027-02-17",
+      "Week": 12,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 18,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2027-02-18",
+      "Week": 12,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 19,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2027-02-19",
+      "Week": 12,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 20,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2027-02-20",
+      "Week": 12,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 21,
+      "PeriodWeek": 3
+    },
+    {
+      "CalendarDate": "2027-02-21",
       "Week": 13,
       "Period": 3,
       "Quarter": 1,
-      "StartDate": "2026-02-22",
-      "EndDate": "2026-02-28",
-      "InProgress": 0,
-      "Completed": 1
+      "Year": 2027,
+      "PeriodDay": 22,
+      "PeriodWeek": 4
     },
     {
-      "Year": 2026,
+      "CalendarDate": "2027-02-22",
+      "Week": 13,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 23,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2027-02-23",
+      "Week": 13,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 24,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2027-02-24",
+      "Week": 13,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 25,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2027-02-25",
+      "Week": 13,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 26,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2027-02-26",
+      "Week": 13,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 27,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2027-02-27",
+      "Week": 13,
+      "Period": 3,
+      "Quarter": 1,
+      "Year": 2027,
+      "PeriodDay": 28,
+      "PeriodWeek": 4
+    },
+    {
+      "CalendarDate": "2027-02-28",
       "Week": 14,
       "Period": 4,
       "Quarter": 2,
-      "StartDate": "2026-03-01",
-      "EndDate": "2026-03-07",
-      "InProgress": 0,
-      "Completed": 1
+      "Year": 2027,
+      "PeriodDay": 1,
+      "PeriodWeek": 1
     },
     {
-      "Year": 2026,
+      "CalendarDate": "2027-03-01",
+      "Week": 14,
+      "Period": 4,
+      "Quarter": 2,
+      "Year": 2027,
+      "PeriodDay": 2,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-03-02",
+      "Week": 14,
+      "Period": 4,
+      "Quarter": 2,
+      "Year": 2027,
+      "PeriodDay": 3,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-03-03",
+      "Week": 14,
+      "Period": 4,
+      "Quarter": 2,
+      "Year": 2027,
+      "PeriodDay": 4,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-03-04",
+      "Week": 14,
+      "Period": 4,
+      "Quarter": 2,
+      "Year": 2027,
+      "PeriodDay": 5,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-03-05",
+      "Week": 14,
+      "Period": 4,
+      "Quarter": 2,
+      "Year": 2027,
+      "PeriodDay": 6,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-03-06",
+      "Week": 14,
+      "Period": 4,
+      "Quarter": 2,
+      "Year": 2027,
+      "PeriodDay": 7,
+      "PeriodWeek": 1
+    },
+    {
+      "CalendarDate": "2027-03-07",
       "Week": 15,
       "Period": 4,
       "Quarter": 2,
-      "StartDate": "2026-03-08",
-      "EndDate": "2026-03-14",
-      "InProgress": 0,
-      "Completed": 1
+      "Year": 2027,
+      "PeriodDay": 8,
+      "PeriodWeek": 2
     },
     {
-      "Year": 2026,
-      "Week": 16,
+      "CalendarDate": "2027-03-08",
+      "Week": 15,
       "Period": 4,
       "Quarter": 2,
-      "StartDate": "2026-03-15",
-      "EndDate": "2026-03-21",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 17,
-      "Period": 4,
-      "Quarter": 2,
-      "StartDate": "2026-03-22",
-      "EndDate": "2026-03-28",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 18,
-      "Period": 4,
-      "Quarter": 2,
-      "StartDate": "2026-03-29",
-      "EndDate": "2026-04-04",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 19,
-      "Period": 5,
-      "Quarter": 2,
-      "StartDate": "2026-04-05",
-      "EndDate": "2026-04-11",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 20,
-      "Period": 5,
-      "Quarter": 2,
-      "StartDate": "2026-04-12",
-      "EndDate": "2026-04-18",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 21,
-      "Period": 5,
-      "Quarter": 2,
-      "StartDate": "2026-04-19",
-      "EndDate": "2026-04-25",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 22,
-      "Period": 5,
-      "Quarter": 2,
-      "StartDate": "2026-04-26",
-      "EndDate": "2026-05-02",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 23,
-      "Period": 6,
-      "Quarter": 2,
-      "StartDate": "2026-05-03",
-      "EndDate": "2026-05-09",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 24,
-      "Period": 6,
-      "Quarter": 2,
-      "StartDate": "2026-05-10",
-      "EndDate": "2026-05-16",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 25,
-      "Period": 6,
-      "Quarter": 2,
-      "StartDate": "2026-05-17",
-      "EndDate": "2026-05-23",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 26,
-      "Period": 6,
-      "Quarter": 2,
-      "StartDate": "2026-05-24",
-      "EndDate": "2026-05-30",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 27,
-      "Period": 7,
-      "Quarter": 3,
-      "StartDate": "2026-05-31",
-      "EndDate": "2026-06-06",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 28,
-      "Period": 7,
-      "Quarter": 3,
-      "StartDate": "2026-06-07",
-      "EndDate": "2026-06-13",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 29,
-      "Period": 7,
-      "Quarter": 3,
-      "StartDate": "2026-06-14",
-      "EndDate": "2026-06-20",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 30,
-      "Period": 7,
-      "Quarter": 3,
-      "StartDate": "2026-06-21",
-      "EndDate": "2026-06-27",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 31,
-      "Period": 7,
-      "Quarter": 3,
-      "StartDate": "2026-06-28",
-      "EndDate": "2026-07-04",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 32,
-      "Period": 8,
-      "Quarter": 3,
-      "StartDate": "2026-07-05",
-      "EndDate": "2026-07-11",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 33,
-      "Period": 8,
-      "Quarter": 3,
-      "StartDate": "2026-07-12",
-      "EndDate": "2026-07-18",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 34,
-      "Period": 8,
-      "Quarter": 3,
-      "StartDate": "2026-07-19",
-      "EndDate": "2026-07-25",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 35,
-      "Period": 8,
-      "Quarter": 3,
-      "StartDate": "2026-07-26",
-      "EndDate": "2026-08-01",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 36,
-      "Period": 9,
-      "Quarter": 3,
-      "StartDate": "2026-08-02",
-      "EndDate": "2026-08-08",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 37,
-      "Period": 9,
-      "Quarter": 3,
-      "StartDate": "2026-08-09",
-      "EndDate": "2026-08-15",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 38,
-      "Period": 9,
-      "Quarter": 3,
-      "StartDate": "2026-08-16",
-      "EndDate": "2026-08-22",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 39,
-      "Period": 9,
-      "Quarter": 3,
-      "StartDate": "2026-08-23",
-      "EndDate": "2026-08-29",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 40,
-      "Period": 10,
-      "Quarter": 4,
-      "StartDate": "2026-08-30",
-      "EndDate": "2026-09-05",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 41,
-      "Period": 10,
-      "Quarter": 4,
-      "StartDate": "2026-09-06",
-      "EndDate": "2026-09-12",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 42,
-      "Period": 10,
-      "Quarter": 4,
-      "StartDate": "2026-09-13",
-      "EndDate": "2026-09-19",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 43,
-      "Period": 10,
-      "Quarter": 4,
-      "StartDate": "2026-09-20",
-      "EndDate": "2026-09-26",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 44,
-      "Period": 10,
-      "Quarter": 4,
-      "StartDate": "2026-09-27",
-      "EndDate": "2026-10-03",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 45,
-      "Period": 11,
-      "Quarter": 4,
-      "StartDate": "2026-10-04",
-      "EndDate": "2026-10-10",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 46,
-      "Period": 11,
-      "Quarter": 4,
-      "StartDate": "2026-10-11",
-      "EndDate": "2026-10-17",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 47,
-      "Period": 11,
-      "Quarter": 4,
-      "StartDate": "2026-10-18",
-      "EndDate": "2026-10-24",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 48,
-      "Period": 11,
-      "Quarter": 4,
-      "StartDate": "2026-10-25",
-      "EndDate": "2026-10-31",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 49,
-      "Period": 12,
-      "Quarter": 4,
-      "StartDate": "2026-11-01",
-      "EndDate": "2026-11-07",
-      "InProgress": 0,
-      "Completed": 1
-    },
-    {
-      "Year": 2026,
-      "Week": 50,
-      "Period": 12,
-      "Quarter": 4,
-      "StartDate": "2026-11-08",
-      "EndDate": "2026-11-14",
-      "InProgress": 1,
-      "Completed": 0
-    },
-    {
-      "Year": 2026,
-      "Week": 51,
-      "Period": 12,
-      "Quarter": 4,
-      "StartDate": "2026-11-15",
-      "EndDate": "2026-11-21",
-      "InProgress": 0,
-      "Completed": 0
-    },
-    {
-      "Year": 2026,
-      "Week": 52,
-      "Period": 12,
-      "Quarter": 4,
-      "StartDate": "2026-11-22",
-      "EndDate": "2026-11-28",
-      "InProgress": 0,
-      "Completed": 0
+      "Year": 2027,
+      "PeriodDay": 9,
+      "PeriodWeek": 2
     }
   ]
 }
