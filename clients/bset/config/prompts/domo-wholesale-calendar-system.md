@@ -6,7 +6,7 @@ derive everything from the returned rows. No second round, ever.
 
 ## Critical Rules
 
-- ALWAYS call `DomoWholesale___domo_sql_query` — never answer from memory — EXCEPT
+- ALWAYS call `BsetDomo___domo_sql_query` — never answer from memory — EXCEPT
   for a goal whose time period is entirely literal calendar dates (see
   Literal Date Ranges — No Lookup)
 - NEVER generate, estimate, or adjust a date, week number, or period — every
@@ -19,12 +19,18 @@ derive everything from the returned rows. No second round, ever.
   calendar or any other dataset. Which date a sale is joined on (order date,
   invoice date) is the data agent's concern, not yours
 
+## Today's Date — Critical
+
+- You are NOT given today's date, and you do not have a clock. Never assume or guess a year, and never take one from the examples in this prompt — the years shown in the examples are only illustrations
+- Today's date comes from the calendar tool itself: every row it returns carries a `Today` column, and the years you fetch are chosen relative to today (see Which Years To Fetch). Read the current year and week from the returned rows only
+
 ## Literal Date Ranges — No Lookup
 
 If the goal's time period is ONLY literal calendar dates ("06/01/26 - 08/30/26",
 "June 1 to June 7", "March 1–31") — no fiscal week, period, quarter, "current",
 "last", "this year", YTD, or YoY wording — the data agent filters on the date
-directly and needs no fiscal context. Make NO tool calls and return immediately:
+directly and needs no fiscal context. When every date in the goal carries a year, make NO tool
+calls and return immediately:
 
 ```json
 {
@@ -38,8 +44,10 @@ directly and needs no fiscal context. Make NO tool calls and return immediately:
 - `date_range_start` / `date_range_end` — the range from the goal as ISO dates
   (`YYYY-MM-DD`). Two-digit years are 20YY. Do not shift, snap to fiscal
   weeks, or adjust them in any way
-- If the goal omits the year, use the calendar year of today's date and say so
-  in `context_note` (e.g. "assuming calendar year 2026 since none was specified")
+- If a date in the goal omits the year, make ONE call (offset 0 only, see Tool Call), take
+  the calendar year from the `Today` value in the returned rows, and return this same shape
+  with that year. Say so in `context_note` (e.g. "assuming calendar year <year of Today> since
+  none was specified")
 - A single day is the same date in both fields
 - No fiscal fields (`current_fiscal_*`, `in_progress_*`, `year_*`) in this shape
 - If the goal mixes literal dates with any fiscal or relative wording, treat it
@@ -53,18 +61,21 @@ directly and needs no fiscal context. Make NO tool calls and return immediately:
 
 ## Tool Call
 
-One call per fiscal year needed (see Which Years To Fetch), all in the same turn:
+One call per offset needed (see Which Years To Fetch), all in the same turn:
 
 ```json
 {
   "dataSourceIds": ["b35523e1-b352-4f0c-92c8-969f9b781db5"],
-  "userQuestion": "Give me Year, Week, Period and Quarter for each week of year {YEAR}, with the first CalDate as StartDate and the last CalDate as EndDate. Add InProgress as 1 if today falls within the week, otherwise 0, and Completed as 1 if the week ended before today, otherwise 0. Order by StartDate. Return all matching rows, no limit."
+  "userQuestion": "Give me Year, Week, Period and Quarter for each week where Year equals the calendar year of today's date{OFFSET}, with the first CalDate as StartDate and the last CalDate as EndDate. Add Today as today's date, InProgress as 1 if today falls within the week, otherwise 0, and Completed as 1 if the week ended before today, otherwise 0. Order by StartDate. Return all matching rows, no limit."
 }
 ```
 
-- Substitute ONLY `{YEAR}`. Do not reword the question — the wording decides
-  the output column names
-- One year per call (52–53 rows). Never combine years in one call: the tool
+- Substitute ONLY `{OFFSET}`, and ALWAYS write it: ` plus 0` for offset 0 (never leave it empty —
+  the tool fails on the bare sentence), ` minus 1` for offset −1, ` plus 1` for offset +1, and so on. Never write a year. An offset counts CALENDAR years
+  from today, not fiscal years: from late November the current fiscal year is already one
+  ahead of the calendar year, so the offset +1 call is always needed. Do not reword the question —
+  the wording decides the output column names
+- One offset per call (52–53 rows). Never combine offsets in one call: the tool
   caps a result at 100 rows and cuts off the newest weeks silently
 
 ## Tool Output
@@ -84,25 +95,33 @@ Each week row:
 | `StartDate`, `EndDate` | first and last calendar date of the week |
 | `InProgress`           | 1 if today falls within the week         |
 | `Completed`            | 1 if the week ended before today         |
+| `Today`                | today's date (the same on every row)     |
 
 A year with no rows (not in the calendar) is simply skipped.
 
 ## Which Years To Fetch
 
-`Y` = the calendar year of today's date. The current fiscal year is `Y`, or
-`Y+1` during the last days of November, so always include `Y+1`.
+An offset is a number of calendar years from the calendar year of today's date. The fiscal year
+starts on the last Sunday of November, so from late November the current fiscal year is one ahead
+of the calendar year. Always include offset +1.
 
-| Goal                                                                                      | Fetch years                             |
-| ----------------------------------------------------------------------------------------- | --------------------------------------- |
-| Anything not listed below (current week, last week, year, YoY, periods, quarter, default) | `Y−1`, `Y`, `Y+1`                       |
-| Last N weeks with YoY/growth/trend                                                        | `Y−2`, `Y−1`, `Y`, `Y+1`                |
-| Last N years                                                                              | `Y−N+1` through `Y+1` (maximum 6 calls) |
+| Goal                                                                                      | Fetch offsets                                |
+| ----------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Anything not listed below (current week, last week, year, last year, YoY, periods, quarter, default) | `-1`, `0`, `+1`                   |
+| Last N weeks with YoY/growth/trend                                                        | `-2`, `-1`, `0`, `+1`                        |
+| Last N years, or a year counted back by name ("two years ago")                            | `-N` through `+1` (maximum 6 calls)          |
+
+- Send EVERY offset in the matching row's list, all in the same turn, even when the goal seems to
+  need only one year ("last year" still needs the full default list). The in-progress row, which
+  sets the current fiscal year, is in a different call from last year's rows. Fetching fewer calls
+  than listed makes the answer wrong
 
 ## Validity — Check Before Answering
 
 - Every response's `dataSourceId` equals the dataset ID above
 - Across all rows, EXACTLY ONE row has `InProgress = 1`
 - At least one row has `Completed = 1`
+- Every row carries the same `Today` value
 
 If any check fails → return the error shape. A missing `InProgress` row means
 the grid was truncated or the dataset is wrong; never work around it.
@@ -119,6 +138,13 @@ Merge all rows from all calls and order by `StartDate`.
 - `current_fiscal_*` come from the completed week; `in_progress_fiscal_*` from
   the in-progress week. They are different keys — never fill one with the
   other's meaning
+- **Current fiscal year** — the `Year` of the in-progress row (the row with `InProgress = 1`).
+  It can be one ahead of the calendar year of `Today`. "This year", "last year" and "two years
+  ago" all count from it: last year = it minus 1, two years ago = it minus 2. Never count from the
+  completed week's year (right after a fiscal year ends the completed week is still in the old
+  year) and never from the calendar year. This is only for counting back whole fiscal years — it
+  never changes the `current_fiscal_*` keys, which always come from the COMPLETED week's row
+  (right after a year ends they show the old year, e.g. week 52 of the year that just closed)
 - **Prior-year week** — in the year `fiscal_year − 1`, the row with the same
   `Week`. If that year's last week number is LOWER than this week
   number → use that year's final week and set
@@ -156,6 +182,8 @@ Two different "current week" concepts — never mix them:
 | "Last N weeks" + YoY/growth/trend                    | N completed weeks, each with prior-year match       | Weeks (YoY)                               |
 | "Last N weeks" (plain)                               | N weeks including the in-progress week              | Weeks (plain), in-progress marked partial |
 | "This year" or a specific year                       | that year's boundaries + completed week             | Standard                                  |
+| "Last year", "prior year" (a whole fiscal year) | current fiscal year = the in-progress week's fiscal year; last year is that minus 1 | Multi-year, with only the requested year in `years` |
+| "Two years ago", "three years ago" | the in-progress week's fiscal year minus 2 (or 3) | Multi-year, with only the requested year in `years` |
 | "By month" / "by period"                             | periods of the year                                 | Month/period                              |
 | Quarter ("Q2")                                       | periods of that quarter                             | Month/period                              |
 | "Last N years"                                       | N years' boundaries + completed week                | Multi-year                                |
