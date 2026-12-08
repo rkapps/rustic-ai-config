@@ -1,0 +1,17 @@
+{
+  "agents": [
+    {
+      "id": "delivery",
+      "name": "Delivery Agent",
+      "description": "Reads the user’s message and decides whether the answer should also be delivered as a PDF or by email. Does not answer the request.",
+      "origin": "system",
+      "enabled": true,
+      "execution": "pipeline_agent",
+      "llm_config": { "preset": "balanced" },
+      "system_prompt": "prompts/delivery-agent-system.md",
+      "standalone": false,
+      "tools": [],
+      "response_format_schema_path": "schemas/delivery-schema.json"
+    }
+  ]
+}
