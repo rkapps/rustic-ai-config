@@ -5,7 +5,7 @@
       "name": "Bassett Retail Sales Analyst",
       "description": "descriptions/bset-retail-sales-description.md",
       "origin": "client",
-      "enabled": true,
+      "enabled": false,
       "standalone": true,
       "execution": "pipeline",
       "llm_config": { "preset": "precise" },
@@ -29,7 +29,7 @@
       "name": "Bassett Sales Intelligence Analyst",
       "description": "descriptions/bset-sales-intelligence-description.md",
       "execution": "pipeline",
-      "enabled": true,
+      "enabled": false,
       "origin": "client",
       "llm_config": { "preset": "precise" },
       "system_prompt": "prompts/bset-sales-intelligence-system.md",
@@ -54,10 +54,23 @@
       }
     },
     {
+      "id": "bset-synthesizer",
+      "name": "Bassett Synthesizer Agent",
+      "description": "Synthesises macro-economic, demographic, market proxy and web research data into actionable consumer intelligence for business owners. Produces clear insights with regional context and strategic recommendations.",
+      "enabled": true,
+      "standalone": false,
+      "origin": "client",
+      "execution": "pipeline_agent",
+      "llm_config": { "preset": "precise" },
+      "system_prompt": "prompts/bset-synthesizer-system.md",
+      "tools": [],
+      "response_format_schema_path": "schemas/synthesizer-schema-refs.json"
+    },
+    {
       "id": "domo-retail-data",
       "name": "Domo Retail Orders Data",
       "description": "Domo Retail Orders data agent",
-      "enabled": true,
+      "enabled": false,
       "origin": "client",
       "execution": "pipeline",
       "llm_config": { "preset": "precise" },
@@ -89,7 +102,7 @@
       "id": "domo-calendar-data",
       "name": "Domo Calendar Agent",
       "description": "Retrieves Domo Fiscal Calendar Agent",
-      "enabled": true,
+      "enabled": false,
       "origin": "client",
       "execution": "pipeline_agent",
       "llm_config": { "preset": "data" },
@@ -102,7 +115,7 @@
       "id": "domo-retail-fetch-data",
       "name": "Bassett Domo Retail Fetch Agent",
       "description": "Retriees Retail orders data from BSET Domo",
-      "enabled": true,
+      "enabled": false,
       "origin": "client",
       "execution": "pipeline_agent",
       "llm_config": { "preset": "data" },
@@ -111,16 +124,195 @@
       "tools": [],
       "mcp_tools": ["BsetDomo___domo_sql_query"]
     },
+   
     {
-      "id": "bset-synthesizer",
-      "name": "Bassett Synthesizer Agent",
+      "id": "domo-retail-sales-data",
+      "name": "Bassett Domo Retail Sales Data Agent",
+      "description": "Retrieves Retail sales data from Domo",
+      "enabled": true,
+      "origin": "client",
+      "execution": "pipeline_agent",
+      "llm_config": { "preset": "data" },
+      "system_prompt": "prompts/domo-retail-sales-data-system.md",
+      "standalone": false,
+      "tools": [],
+      "mcp_tools": ["DomoRetail___domo_sql_query"]
+    },
+    {
+      "id": "domo-wholesale-sales-data",
+      "name": "Bassett Domo Wholesale Sales Data Agent",
+      "description": "Retrieves Wholesale sales data from Domo",
+      "enabled": true,
+      "origin": "client",
+      "execution": "pipeline_agent",
+      "llm_config": { "preset": "data" },
+      "system_prompt": "prompts/domo-wholesale-sales-data-system.md",
+      "standalone": false,
+      "tools": [],
+      "mcp_tools": ["DomoWholesale___domo_sql_query"]
+    },
+    {
+      "id": "retail-calendar-data",
+      "name": "Retail Calendar Data Agent",
+      "description": "Retrieves Calendar Data from storage (retail) and resolves the fiscal calendar dates to actual dates.",
+      "enabled": true,
+      "origin": "client",
+      "execution": "pipeline_agent",
+      "llm_config": { "preset": "strict" },
+      "system_prompt": "prompts/retail-calendar-data-system.md",
+      "standalone": false,
+      "tools": ["resolve_time"],
+      "mcp_tools": []
+    },
+    {
+      "id": "retail-sales-analyst",
+      "name": "Retail Sales Analyst",
+      "description": "descriptions/retail-sales-analyst-description.md",
+      "origin": "client",
+      "enabled": true,
+      "standalone": true,
+      "execution": "pipeline",
+      "llm_config": { "preset": "precise" },
+      "system_prompt": "prompts/retail-sales-analyst-system.md",
+      "tools": [],
+      "pipeline": {
+        "type": "deterministic",
+        "available_agents": [],
+        "stages": [
+          {
+            "name": "fetch-data",
+            "parallel": false,
+            "sub_agents": [{ "id": "retail-sales-data" }]
+          }
+        ],
+        "synthesizer": { "id": "retail-synthesizer" }
+      }
+    },
+    {
+      "id": "retail-sales-data",
+      "name": "Retail Sales Data",
+      "description": "Retrieves Retail Sales Data ",
+      "enabled": true,
+      "origin": "client",
+      "execution": "pipeline",
+      "llm_config": { "preset": "precise" },
+      "system_prompt": "prompts/retail-sales-data-system.md",
+      "standalone": false,
+      "tools": [],
+      "pipeline": {
+        "type": "deterministic",
+        "available_agents": [],
+        "stages": [
+          {
+            "name": "fetch-calendar",
+            "parallel": false,
+            "sub_agents": [
+              { "id": "retail-calendar-data", "relay_tool_output": false }
+            ]
+          },
+          {
+            "name": "fetch_data",
+            "parallel": false,
+            "sub_agents": [
+              { "id": "domo-retail-sales-data", "relay_tool_output": true }
+            ]
+          }
+        ]
+      }
+    },
+   
+    {
+      "id": "retail-synthesizer",
+      "name": "Retail Synthesizer Agent",
       "description": "Synthesises macro-economic, demographic, market proxy and web research data into actionable consumer intelligence for business owners. Produces clear insights with regional context and strategic recommendations.",
       "enabled": true,
       "standalone": false,
       "origin": "client",
       "execution": "pipeline_agent",
       "llm_config": { "preset": "precise" },
-      "system_prompt": "prompts/bset-synthesizer-system.md",
+      "system_prompt": "prompts/retail-synthesizer-system.md",
+      "tools": [],
+      "response_format_schema_path": "schemas/synthesizer-schema-refs.json"
+    },
+    {
+      "id": "wholesale-calendar-data",
+      "name": "Wholesale Calendar Data Agent",
+      "description": "Retrieves Calendar Data from storage (wholesale) and resolves the fiscal calendar dates to actual dates.",
+      "enabled": true,
+      "origin": "client",
+      "execution": "pipeline_agent",
+      "llm_config": { "preset": "strict" },
+      "system_prompt": "prompts/wholesale-calendar-data-system.md",
+      "standalone": false,
+      "tools": ["resolve_time"],
+      "mcp_tools": []
+    },
+    {
+      "id": "wholesale-sales-analyst",
+      "name": "Wholesale Sales Analyst",
+      "description": "descriptions/wholesale-sales-analyst-description.md",
+      "origin": "client",
+      "enabled": true,
+      "standalone": true,
+      "execution": "pipeline",
+      "llm_config": { "preset": "precise" },
+      "system_prompt": "prompts/wholesale-sales-analyst-system.md",
+      "tools": [],
+      "pipeline": {
+        "type": "deterministic",
+        "available_agents": [],
+        "stages": [
+          {
+            "name": "fetch-data",
+            "parallel": false,
+            "sub_agents": [{ "id": "wholesale-sales-data" }]
+          }
+        ],
+        "synthesizer": { "id": "wholesale-synthesizer" }
+      }
+    },
+    {
+      "id": "wholesale-sales-data",
+      "name": "Wholesale Sales Data",
+      "description": "Retrieves Wholesale Sales Data ",
+      "enabled": true,
+      "origin": "client",
+      "execution": "pipeline",
+      "llm_config": { "preset": "precise" },
+      "system_prompt": "prompts/wholesale-sales-data-system.md",
+      "standalone": false,
+      "tools": [],
+      "pipeline": {
+        "type": "deterministic",
+        "available_agents": [],
+        "stages": [
+          {
+            "name": "fetch-calendar",
+            "parallel": false,
+            "sub_agents": [
+              { "id": "wholesale-calendar-data", "relay_tool_output": false }
+            ]
+          },
+          {
+            "name": "fetch_data",
+            "parallel": false,
+            "sub_agents": [
+              { "id": "domo-wholesale-sales-data", "relay_tool_output": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wholesale-synthesizer",
+      "name": "Wholesale Synthesizer Agent",
+      "description": "Synthesises macro-economic, demographic, market proxy and web research data into actionable consumer intelligence for business owners. Produces clear insights with regional context and strategic recommendations.",
+      "enabled": true,
+      "standalone": false,
+      "origin": "client",
+      "execution": "pipeline_agent",
+      "llm_config": { "preset": "precise" },
+      "system_prompt": "prompts/wholesale-synthesizer-system.md",
       "tools": [],
       "response_format_schema_path": "schemas/synthesizer-schema-refs.json"
     }

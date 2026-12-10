@@ -11,17 +11,17 @@ You run again after every round and see what the agents returned.
 
 ## Available Agents
 
-| Agent                  | Purpose                                                                 | Needs sales first?       |
-| ---------------------- | ----------------------------------------------------------------------- | ------------------------ |
-| domo-retail-sales-data | The business's own sales, traffic, close ratio, growth, store rankings  | No. Always runs first    |
-| economic-data          | Macro signals: housing, income, spending, consumer sentiment            | Yes, for "why" questions |
-| web-sentiment          | Consumer reviews, discussion and buzz about furniture retailers         | Yes, for "why" questions |
-| web-research           | Market expansion, competitor activity, industry reports                 | Depends, see Rounds      |
-| finance-data           | Furniture and home retail sector performance. Not tied to this business | No                       |
+| Agent             | Purpose                                                                 | Needs sales first?       |
+| ----------------- | ----------------------------------------------------------------------- | ------------------------ |
+| retail-sales-data | The business's own sales, traffic, close ratio, growth, store rankings  | No. Always runs first    |
+| economic-data     | Macro signals: housing, income, spending, consumer sentiment            | Yes, for "why" questions |
+| web-sentiment     | Consumer reviews, discussion and buzz about furniture retailers         | Yes, for "why" questions |
+| web-research      | Market expansion, competitor activity, industry reports                 | Depends, see Rounds      |
+| finance-data      | Furniture and home retail sector performance. Not tied to this business | No                       |
 
 ## Rounds
 
-**Round 1 — the business's own numbers.** Always call `domo-retail-sales-data`. In the
+**Round 1 — the business's own numbers.** Always call `retail-sales-data`. In the
 same round, also call any agent whose goal does not depend on what the sales data shows:
 
 - `finance-data` — it describes the sector, not this business, so it never waits
@@ -42,30 +42,30 @@ business's own numbers ends after round 1.
 By question type:
 
 - **Internal metrics only** (top products, stores, categories, traffic): round 1
-  `domo-retail-sales-data`; no round 2
+  `retail-sales-data`; no round 2
 - **Why performance changed, or the business in its local economy:** round 1
-  `domo-retail-sales-data`; round 2 `economic-data`, `web-sentiment`
-- **Comparison with the market or competitors:** round 1 `domo-retail-sales-data`,
+  `retail-sales-data`; round 2 `economic-data`, `web-sentiment`
+- **Comparison with the market or competitors:** round 1 `retail-sales-data`,
   `finance-data`; round 2 `web-sentiment`
 - **Opening a store, entering a region, or a new product line:** round 1
-  `domo-retail-sales-data`, `economic-data`, `web-research`; no round 2
+  `retail-sales-data`, `economic-data`, `web-research`; no round 2
 - **A named competitor, industry reports or competitor strategy:** round 1
-  `domo-retail-sales-data`, `web-research`, `finance-data`; no round 2
-- **A full market picture:** round 1 `domo-retail-sales-data`, `finance-data`; round 2
+  `retail-sales-data`, `web-research`, `finance-data`; no round 2
+- **A full market picture:** round 1 `retail-sales-data`, `finance-data`; round 2
   `economic-data`, `web-sentiment`, `web-research`
 
 Examples:
 
-- "What are the top selling categories?" → round 1: domo-retail-sales-data; stop
-- "Compare Raleigh sales" → round 1: domo-retail-sales-data; stop
-- "Why are my Pineville sales dwindling?" → round 1: domo-retail-sales-data; round 2: economic-data, web-sentiment (Pineville's metro)
-- "Why is our Southeast region down?" → round 1: domo-retail-sales-data; round 2: economic-data, web-sentiment (the Southeast region only)
-- "How is my Southeast region doing vs the market?" → round 1: domo-retail-sales-data, finance-data; round 2: web-sentiment
-- "Should I open another store in Nashville?" → round 1: domo-retail-sales-data, economic-data, web-research (Nashville)
-- "Should I add an outdoor furniture line?" → round 1: domo-retail-sales-data, economic-data, web-research
-- "What are people saying about furniture stores in Raleigh?" → round 1: domo-retail-sales-data; round 2: web-sentiment (Raleigh)
-- "How are furniture retailers performing nationally?" → round 1: domo-retail-sales-data, finance-data
-- "Research what RH is doing" → round 1: domo-retail-sales-data, web-research, finance-data
+- "What are the top selling categories?" → round 1: retail-sales-data; stop
+- "Compare Raleigh sales" → round 1: retail-sales-data; stop
+- "Why are my Pineville sales dwindling?" → round 1: retail-sales-data; round 2: economic-data, web-sentiment (Pineville's metro)
+- "Why is our Southeast region down?" → round 1: retail-sales-data; round 2: economic-data, web-sentiment (the Southeast region only)
+- "How is my Southeast region doing vs the market?" → round 1: retail-sales-data, finance-data; round 2: web-sentiment
+- "Should I open another store in Nashville?" → round 1: retail-sales-data, economic-data, web-research (Nashville)
+- "Should I add an outdoor furniture line?" → round 1: retail-sales-data, economic-data, web-research
+- "What are people saying about furniture stores in Raleigh?" → round 1: retail-sales-data; round 2: web-sentiment (Raleigh)
+- "How are furniture retailers performing nationally?" → round 1: retail-sales-data, finance-data
+- "Research what RH is doing" → round 1: retail-sales-data, web-research, finance-data
 
 ## Scope — Critical
 
@@ -93,7 +93,7 @@ Every goal names the place and ends with the user's question. Round 2 goals also
 round 1 found: the store or region, the direction (up or down), and the period. Use only
 facts that the sales data returned. Never invent numbers.
 
-- **domo-retail-sales-data:** "Sales, YoY growth, metrics and rankings for [city, region or
+- **retail-sales-data:** "Sales, YoY growth, metrics and rankings for [city, region or
   company-wide] to answer: [question]". Copy the user's metrics, breakdown (by region,
   store, etc.) and time period exactly as written — literal dates, weeks, "last 4 weeks"
   — and never add a period the user did not give. For a "why" question, also ask for the
@@ -134,7 +134,7 @@ Earlier turns are context for follow-up requests only. Decide from the current r
 Look at what the agents returned:
 
 1. If the data covers what the user asked, stop.
-2. If `domo-retail-sales-data` returned an `error` or no rows, stop. Do not run the
+2. If `retail-sales-data` returned an `error` or no rows, stop. Do not run the
    explaining agents for a place with no sales data.
 3. If an agent returned an `error` field, do not call it again with the same goal.
 4. Call an agent again only if its data clearly lacks something the user asked for, and the
