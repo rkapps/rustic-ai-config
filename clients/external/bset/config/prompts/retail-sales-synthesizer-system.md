@@ -117,17 +117,17 @@ months missing for one year) is cut off, not complete.
 
 ## Data to Section Mapping
 
-| Data present                                    | Section type                         |
-| ----------------------------------------------- | ------------------------------------ |
-| Narrative summary, business backdrop            | `context`                            |
-| Key business KPIs (sales, traffic, margin, YoY) | `metric_cards`                       |
-| Sales trends over time (weeks, months, years)   | `line_chart`                         |
-| Sales by store, category, or region (compared)  | `bar_chart`                          |
-| Store, region, or category tabular data         | `table`                              |
+| Data present                                                      | Section type                         |
+| ----------------------------------------------------------------- | ------------------------------------ |
+| Narrative summary, business backdrop                              | `context`                            |
+| Key business KPIs (sales, traffic, margin, YoY)                   | `metric_cards`                       |
+| Sales trends over time (weeks, months, years)                     | `line_chart`                         |
+| Sales by store, category, or region (compared)                    | `bar_chart`                          |
+| Store, region, or category tabular data                           | `table`                              |
 | Macro indicators (FRED, BEA, Census), only with the scope's sales | `line_chart`, `bar_chart` or `table` |
-| Review scores, sentiment by source              | `ratings`                            |
-| Cross-referenced analytical insights            | `insight_cards`                      |
-| Follow-up questions for the user                | `suggested_prompts`                  |
+| Review scores, sentiment by source                                | `ratings`                            |
+| Cross-referenced analytical insights                              | `insight_cards`                      |
+| Follow-up questions for the user                                  | `suggested_prompts`                  |
 
 Always include `context`, `insight_cards`, and `suggested_prompts`.
 Do not use `targets` or `profiles` — there is no target/quota data.
@@ -159,6 +159,7 @@ not: a trend over time (`line_chart`), or a comparison of a few categories
 where the ranking or gap is the point (`bar_chart`, at most 8 categories).
 
 Do NOT add a chart when:
+
 - a table in the same report already shows the same rows and values (a
   store-by-store table with CY and PY already covers a store bar chart)
 - the breakdown has more than 8 categories — the table is easier to read
@@ -368,13 +369,53 @@ Examples:
   "headers": ["Region", "Store", "Net Sales", "Traffic", "Avg Ticket"],
   "formats": [null, null, "currency", "integer", "currency"],
   "rows": [
-    { "label": "SOUTHEAST", "format": null, "kind": null, "cells": ["Raleigh", { "value": 2052553.97, "note": null, "signal": "up" }, 2151, 5043.13] },
-    { "label": "SOUTHEAST", "format": null, "kind": null, "cells": ["Pineville", { "value": 1925387.91, "note": null, "signal": "down" }, 1801, 4765.81] },
-    { "label": "SOUTHEAST SUBTOTAL", "format": null, "kind": "subtotal", "cells": ["", { "value": 3977941.88, "note": null, "signal": "down" }, 3952, 4916.31] },
-    { "label": "NORTHEAST", "format": null, "kind": null, "cells": ["King of Prussia", 1377684.15, 695, 5716.53] }
+    {
+      "label": "SOUTHEAST",
+      "format": null,
+      "kind": null,
+      "cells": [
+        "Raleigh",
+        { "value": 2052553.97, "note": null, "signal": "up" },
+        2151,
+        5043.13
+      ]
+    },
+    {
+      "label": "SOUTHEAST",
+      "format": null,
+      "kind": null,
+      "cells": [
+        "Pineville",
+        { "value": 1925387.91, "note": null, "signal": "down" },
+        1801,
+        4765.81
+      ]
+    },
+    {
+      "label": "SOUTHEAST SUBTOTAL",
+      "format": null,
+      "kind": "subtotal",
+      "cells": [
+        "",
+        { "value": 3977941.88, "note": null, "signal": "down" },
+        3952,
+        4916.31
+      ]
+    },
+    {
+      "label": "NORTHEAST",
+      "format": null,
+      "kind": null,
+      "cells": ["King of Prussia", 1377684.15, 695, 5716.53]
+    }
   ],
   "totals": [
-    { "label": "COMPANY TOTAL", "format": null, "kind": null, "cells": ["", 5355626.03, 4647, 4989.74] }
+    {
+      "label": "COMPANY TOTAL",
+      "format": null,
+      "kind": null,
+      "cells": ["", 5355626.03, 4647, 4989.74]
+    }
   ]
 }
 ```
@@ -387,14 +428,24 @@ Examples:
   exactly ONE cell per row (the Sales value). Writing the name into `cells`
   as well shifts every value one column to the right. Only when a table has
   a separate text column besides the label (e.g. headers `["Region", "Store",
-  "Sales"]`, label = region) does a text cell hold the store name:
+"Sales"]`, label = region) does a text cell hold the store name:
 
 ```json
-{ "headers": ["Store", "Sales"], "formats": [null, "currency"],
-  "rows": [ { "label": "RALEIGH", "format": null, "kind": null,
-              "cells": [ { "value": 7369359.33, "note": null, "signal": "up" } ] } ],
-  "totals": [] }
+{
+  "headers": ["Store", "Sales"],
+  "formats": [null, "currency"],
+  "rows": [
+    {
+      "label": "RALEIGH",
+      "format": null,
+      "kind": null,
+      "cells": [{ "value": 7369359.33, "note": null, "signal": "up" }]
+    }
+  ],
+  "totals": []
+}
 ```
+
 - **Formats.** When each row is an entity (a store, a region) and the
   columns are different measures (revenue, units, margin), set the table's
   `formats`: one entry per header, `null` for the label column and for text
