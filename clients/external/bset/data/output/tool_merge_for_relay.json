@@ -1,0 +1,380 @@
+{
+  "retail-sales-data": {
+    "domo-retail-sales-data": {
+      "calls": [
+        {
+          "input": {
+            "dataSourceIds": [
+              "15dabf0f-7e84-4aba-8407-52db59ece80f"
+            ],
+            "userQuestion": "Return `Written Fiscal Year`, `District Manager Region`, SUM(Sales) as Sales, SUM(CASE WHEN Traffic <> 0 THEN Traffic END) as Traffic, COUNT(DISTINCT CASE WHEN TransCodeID = 0 AND `Store Name` NOT IN (SELECT `Store Name` FROM dataset WHERE `Year` = 2027 AND Date >= '2026-11-30' AND Date <= '2026-12-10' GROUP BY `Store Name` HAVING SUM(Sales) = 0 AND COALESCE(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) = 0) THEN `Order ID` END) as Order_Count, SUM(Sales) / COUNT(DISTINCT CASE WHEN TransCodeID = 0 AND `Store Name` NOT IN (SELECT `Store Name` FROM dataset WHERE `Year` = 2027 AND Date >= '2026-11-30' AND Date <= '2026-12-10' GROUP BY `Store Name` HAVING SUM(Sales) = 0 AND COALESCE(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) = 0) THEN `Order ID` END) as Average_Sale, COUNT(DISTINCT CASE WHEN TransCodeID = 0 AND `Store Name` NOT IN (SELECT `Store Name` FROM dataset WHERE `Year` = 2027 AND Date >= '2026-11-30' AND Date <= '2026-12-10' GROUP BY `Store Name` HAVING SUM(Sales) = 0 AND COALESCE(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) = 0) THEN `Order ID` END) / SUM(CASE WHEN Traffic <> 0 THEN Traffic END) as Close_Ratio grouped by `Written Fiscal Year`, `District Manager Region` where `Year` = 2027 and Date >= '2026-11-30' and Date <= '2026-12-10'."
+          },
+          "output": {
+            "dataSourceId": "15dabf0f-7e84-4aba-8407-52db59ece80f",
+            "executedSql": "SELECT Year AS `Written Fiscal Year`, `District Manager Region`, SUM(Sales) AS Sales, SUM(CASE WHEN Traffic <> 0 THEN Traffic END) AS Traffic, COUNT(DISTINCT CASE WHEN TransCodeID = 0 AND `Store Name` NOT IN (SELECT `Store Name` FROM `15dabf0f-7e84-4aba-8407-52db59ece80f` WHERE Year = 2027 AND Date >= '2026-11-30' AND Date <= '2026-12-10' GROUP BY `Store Name` HAVING SUM(Sales) = 0 AND COALESCE(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) = 0) THEN `Order ID` END) AS Order_Count, SUM(Sales) / COUNT(DISTINCT CASE WHEN TransCodeID = 0 AND `Store Name` NOT IN (SELECT `Store Name` FROM `15dabf0f-7e84-4aba-8407-52db59ece80f` WHERE Year = 2027 AND Date >= '2026-11-30' AND Date <= '2026-12-10' GROUP BY `Store Name` HAVING SUM(Sales) = 0 AND COALESCE(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) = 0) THEN `Order ID` END) AS Average_Sale, COUNT(DISTINCT CASE WHEN TransCodeID = 0 AND `Store Name` NOT IN (SELECT `Store Name` FROM `15dabf0f-7e84-4aba-8407-52db59ece80f` WHERE Year = 2027 AND Date >= '2026-11-30' AND Date <= '2026-12-10' GROUP BY `Store Name` HAVING SUM(Sales) = 0 AND COALESCE(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) = 0) THEN `Order ID` END) / SUM(CASE WHEN Traffic <> 0 THEN Traffic END) AS Close_Ratio FROM `15dabf0f-7e84-4aba-8407-52db59ece80f` WHERE Year = 2027 AND Date >= '2026-11-30' AND Date <= '2026-12-10' GROUP BY Year, `District Manager Region` ORDER BY Year, `District Manager Region`",
+            "rows": [
+              {
+                "Written Fiscal Year": 2027,
+                "District Manager Region": "CORPORATE",
+                "Sales": 0,
+                "Traffic": "",
+                "Order_Count": 0,
+                "Average_Sale": "",
+                "Close_Ratio": ""
+              },
+              {
+                "Written Fiscal Year": 2027,
+                "District Manager Region": "MIDWEST",
+                "Sales": 281790.08,
+                "Traffic": 284,
+                "Order_Count": 97,
+                "Average_Sale": 2905.0523711340206,
+                "Close_Ratio": 0.3415492957746479
+              },
+              {
+                "Written Fiscal Year": 2027,
+                "District Manager Region": "NORTHEAST",
+                "Sales": 812252.97,
+                "Traffic": 808,
+                "Order_Count": 338,
+                "Average_Sale": 2403.1152958579883,
+                "Close_Ratio": 0.4183168316831683
+              },
+              {
+                "Written Fiscal Year": 2027,
+                "District Manager Region": "SOUTHEAST",
+                "Sales": 1098077.37,
+                "Traffic": 1255,
+                "Order_Count": 385,
+                "Average_Sale": 2852.149012987013,
+                "Close_Ratio": 0.30677290836653387
+              },
+              {
+                "Written Fiscal Year": 2027,
+                "District Manager Region": "SOUTHWEST",
+                "Sales": 530346.11,
+                "Traffic": 511,
+                "Order_Count": 160,
+                "Average_Sale": 3314.6631875,
+                "Close_Ratio": 0.3131115459882583
+              },
+              {
+                "Written Fiscal Year": 2027,
+                "District Manager Region": "WEB STORE",
+                "Sales": 204106.04,
+                "Traffic": "",
+                "Order_Count": 212,
+                "Average_Sale": 962.7643396226416,
+                "Close_Ratio": ""
+              },
+              {
+                "Written Fiscal Year": 2027,
+                "District Manager Region": "WEST",
+                "Sales": 200477.37,
+                "Traffic": 381,
+                "Order_Count": 107,
+                "Average_Sale": 1873.6202803738315,
+                "Close_Ratio": 0.28083989501312334
+              }
+            ]
+          }
+        },
+        {
+          "input": {
+            "dataSourceIds": [
+              "15dabf0f-7e84-4aba-8407-52db59ece80f"
+            ],
+            "userQuestion": "Return `Written Fiscal Year`, `District Manager Region`, SUM(Sales) as Sales, SUM(CASE WHEN Traffic <> 0 THEN Traffic END) as Traffic, COUNT(DISTINCT CASE WHEN TransCodeID = 0 AND `Store Name` NOT IN (SELECT `Store Name` FROM dataset WHERE `Year` = 2026 AND Date >= '2025-12-01' AND Date <= '2025-12-11' GROUP BY `Store Name` HAVING SUM(Sales) = 0 AND COALESCE(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) = 0) THEN `Order ID` END) as Order_Count, SUM(Sales) / COUNT(DISTINCT CASE WHEN TransCodeID = 0 AND `Store Name` NOT IN (SELECT `Store Name` FROM dataset WHERE `Year` = 2026 AND Date >= '2025-12-01' AND Date <= '2025-12-11' GROUP BY `Store Name` HAVING SUM(Sales) = 0 AND COALESCE(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) = 0) THEN `Order ID` END) as Average_Sale, COUNT(DISTINCT CASE WHEN TransCodeID = 0 AND `Store Name` NOT IN (SELECT `Store Name` FROM dataset WHERE `Year` = 2026 AND Date >= '2025-12-01' AND Date <= '2025-12-11' GROUP BY `Store Name` HAVING SUM(Sales) = 0 AND COALESCE(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) = 0) THEN `Order ID` END) / SUM(CASE WHEN Traffic <> 0 THEN Traffic END) as Close_Ratio grouped by `Written Fiscal Year`, `District Manager Region` where `Year` = 2026 and Date >= '2025-12-01' and Date <= '2025-12-11'."
+          },
+          "output": {
+            "dataSourceId": "15dabf0f-7e84-4aba-8407-52db59ece80f",
+            "executedSql": "SELECT Year AS `Written Fiscal Year`, `District Manager Region`, SUM(Sales) AS Sales, SUM(CASE WHEN Traffic <> 0 THEN Traffic END) AS Traffic, COUNT(DISTINCT CASE WHEN TransCodeID = 0 AND `Store Name` NOT IN (SELECT `Store Name` FROM `15dabf0f-7e84-4aba-8407-52db59ece80f` WHERE Year = 2026 AND Date >= '2025-12-01' AND Date <= '2025-12-11' GROUP BY `Store Name` HAVING SUM(Sales) = 0 AND COALESCE(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) = 0) THEN `Order ID` END) AS Order_Count, SUM(Sales) / COUNT(DISTINCT CASE WHEN TransCodeID = 0 AND `Store Name` NOT IN (SELECT `Store Name` FROM `15dabf0f-7e84-4aba-8407-52db59ece80f` WHERE Year = 2026 AND Date >= '2025-12-01' AND Date <= '2025-12-11' GROUP BY `Store Name` HAVING SUM(Sales) = 0 AND COALESCE(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) = 0) THEN `Order ID` END) AS Average_Sale, COUNT(DISTINCT CASE WHEN TransCodeID = 0 AND `Store Name` NOT IN (SELECT `Store Name` FROM `15dabf0f-7e84-4aba-8407-52db59ece80f` WHERE Year = 2026 AND Date >= '2025-12-01' AND Date <= '2025-12-11' GROUP BY `Store Name` HAVING SUM(Sales) = 0 AND COALESCE(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) = 0) THEN `Order ID` END) / SUM(CASE WHEN Traffic <> 0 THEN Traffic END) AS Close_Ratio FROM `15dabf0f-7e84-4aba-8407-52db59ece80f` WHERE Year = 2026 AND Date >= '2025-12-01' AND Date <= '2025-12-11' GROUP BY Year, `District Manager Region`",
+            "rows": [
+              {
+                "Written Fiscal Year": 2026,
+                "District Manager Region": "SOUTHEAST",
+                "Sales": 909525.64,
+                "Traffic": 1269,
+                "Order_Count": 394,
+                "Average_Sale": 2308.4407106598983,
+                "Close_Ratio": 0.31048069345941687
+              },
+              {
+                "Written Fiscal Year": 2026,
+                "District Manager Region": "NORTHEAST",
+                "Sales": 864856.13,
+                "Traffic": 910,
+                "Order_Count": 390,
+                "Average_Sale": 2217.5798205128203,
+                "Close_Ratio": 0.42857142857142855
+              },
+              {
+                "Written Fiscal Year": 2026,
+                "District Manager Region": "MIDWEST",
+                "Sales": 310532.8,
+                "Traffic": 258,
+                "Order_Count": 99,
+                "Average_Sale": 3136.6949494949495,
+                "Close_Ratio": 0.38372093023255816
+              },
+              {
+                "Written Fiscal Year": 2026,
+                "District Manager Region": "SOUTHWEST",
+                "Sales": 493674.3,
+                "Traffic": 659,
+                "Order_Count": 201,
+                "Average_Sale": 2456.0910447761194,
+                "Close_Ratio": 0.30500758725341426
+              },
+              {
+                "Written Fiscal Year": 2026,
+                "District Manager Region": "WEST",
+                "Sales": 350089.07,
+                "Traffic": 432,
+                "Order_Count": 137,
+                "Average_Sale": 2555.3946715328466,
+                "Close_Ratio": 0.31712962962962965
+              },
+              {
+                "Written Fiscal Year": 2026,
+                "District Manager Region": "WEB STORE",
+                "Sales": 250993.5,
+                "Traffic": "",
+                "Order_Count": 247,
+                "Average_Sale": 1016.168016194332,
+                "Close_Ratio": ""
+              }
+            ]
+          }
+        },
+        {
+          "input": {
+            "dataSourceIds": [
+              "15dabf0f-7e84-4aba-8407-52db59ece80f"
+            ],
+            "userQuestion": "Return COUNT(DISTINCT CASE WHEN TransCodeID = 0 AND `Store Name` NOT IN (SELECT `Store Name` FROM dataset WHERE `Year` = 2027 AND Date >= '2026-11-30' AND Date <= '2026-12-10' GROUP BY `Store Name` HAVING SUM(Sales) = 0 AND COALESCE(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) = 0) THEN `Order ID` END) as Total_Order_Count, SUM(CASE WHEN Traffic <> 0 THEN Traffic ELSE 0 END) as Total_Traffic, COUNT(DISTINCT CASE WHEN TransCodeID = 0 AND `Store Name` NOT IN (SELECT `Store Name` FROM dataset WHERE `Year` = 2027 AND Date >= '2026-11-30' AND Date <= '2026-12-10' GROUP BY `Store Name` HAVING SUM(Sales) = 0 AND COALESCE(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) = 0) THEN `Order ID` END) / NULLIF(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) as Total_Close_Ratio where `Year` = 2027 and Date >= '2026-11-30' and Date <= '2026-12-10'."
+          },
+          "output": {
+            "dataSourceId": "15dabf0f-7e84-4aba-8407-52db59ece80f",
+            "executedSql": "SELECT COUNT(DISTINCT CASE WHEN t.TransCodeID = 0 AND t.`Store Name` NOT IN (SELECT s.`Store Name` FROM `15dabf0f-7e84-4aba-8407-52db59ece80f` s JOIN Calendar() AS cal2 ON s.Date = cal2.DAY WHERE s.Year = 2027 AND cal2.DAY BETWEEN DATE('2026-11-30') AND DATE('2026-12-10') GROUP BY s.`Store Name` HAVING SUM(s.Sales) = 0 AND COALESCE(SUM(CASE WHEN s.Traffic <> 0 THEN s.Traffic END), 0) = 0) THEN t.`Order ID` END) AS Total_Order_Count, SUM(CASE WHEN t.Traffic <> 0 THEN t.Traffic ELSE 0 END) AS Total_Traffic, COUNT(DISTINCT CASE WHEN t.TransCodeID = 0 AND t.`Store Name` NOT IN (SELECT s2.`Store Name` FROM `15dabf0f-7e84-4aba-8407-52db59ece80f` s2 JOIN Calendar() AS cal3 ON s2.Date = cal3.DAY WHERE s2.Year = 2027 AND cal3.DAY BETWEEN DATE('2026-11-30') AND DATE('2026-12-10') GROUP BY s2.`Store Name` HAVING SUM(s2.Sales) = 0 AND COALESCE(SUM(CASE WHEN s2.Traffic <> 0 THEN s2.Traffic END), 0) = 0) THEN t.`Order ID` END) / NULLIF(SUM(CASE WHEN t.Traffic <> 0 THEN t.Traffic END), 0) AS Total_Close_Ratio FROM `15dabf0f-7e84-4aba-8407-52db59ece80f` t JOIN Calendar() AS cal ON t.Date = cal.DAY WHERE t.Year = 2027 AND cal.DAY BETWEEN DATE('2026-11-30') AND DATE('2026-12-10')",
+            "rows": [
+              {
+                "Total_Order_Count": 1299,
+                "Total_Traffic": 3239,
+                "Total_Close_Ratio": 0.40104970669959866
+              }
+            ]
+          }
+        },
+        {
+          "input": {
+            "dataSourceIds": [
+              "15dabf0f-7e84-4aba-8407-52db59ece80f"
+            ],
+            "userQuestion": "Return COUNT(DISTINCT CASE WHEN TransCodeID = 0 AND `Store Name` NOT IN (SELECT `Store Name` FROM dataset WHERE `Year` = 2026 AND Date >= '2025-12-01' AND Date <= '2025-12-11' GROUP BY `Store Name` HAVING SUM(Sales) = 0 AND COALESCE(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) = 0) THEN `Order ID` END) as Total_Order_Count, SUM(CASE WHEN Traffic <> 0 THEN Traffic ELSE 0 END) as Total_Traffic, COUNT(DISTINCT CASE WHEN TransCodeID = 0 AND `Store Name` NOT IN (SELECT `Store Name` FROM dataset WHERE `Year` = 2026 AND Date >= '2025-12-01' AND Date <= '2025-12-11' GROUP BY `Store Name` HAVING SUM(Sales) = 0 AND COALESCE(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) = 0) THEN `Order ID` END) / NULLIF(SUM(CASE WHEN Traffic <> 0 THEN Traffic END), 0) as Total_Close_Ratio where `Year` = 2026 and Date >= '2025-12-01' and Date <= '2025-12-11'."
+          },
+          "output": {
+            "dataSourceId": "15dabf0f-7e84-4aba-8407-52db59ece80f",
+            "executedSql": "SELECT COUNT(DISTINCT CASE WHEN t.TransCodeID = 0 AND t.`Store Name` NOT IN (SELECT s.`Store Name` FROM `15dabf0f-7e84-4aba-8407-52db59ece80f` AS s JOIN Calendar() AS cal2 ON s.Date = cal2.DAY WHERE s.Year = 2026 AND cal2.DAY BETWEEN DATE('2025-12-01') AND DATE('2025-12-11') GROUP BY s.`Store Name` HAVING SUM(s.Sales) = 0 AND COALESCE(SUM(CASE WHEN s.Traffic <> 0 THEN s.Traffic END), 0) = 0) THEN t.`Order ID` END) AS Total_Order_Count, SUM(CASE WHEN t.Traffic <> 0 THEN t.Traffic ELSE 0 END) AS Total_Traffic, COUNT(DISTINCT CASE WHEN t.TransCodeID = 0 AND t.`Store Name` NOT IN (SELECT s2.`Store Name` FROM `15dabf0f-7e84-4aba-8407-52db59ece80f` AS s2 JOIN Calendar() AS cal3 ON s2.Date = cal3.DAY WHERE s2.Year = 2026 AND cal3.DAY BETWEEN DATE('2025-12-01') AND DATE('2025-12-11') GROUP BY s2.`Store Name` HAVING SUM(s2.Sales) = 0 AND COALESCE(SUM(CASE WHEN s2.Traffic <> 0 THEN s2.Traffic END), 0) = 0) THEN t.`Order ID` END) / NULLIF(SUM(CASE WHEN t.Traffic <> 0 THEN t.Traffic END), 0) AS Total_Close_Ratio FROM `15dabf0f-7e84-4aba-8407-52db59ece80f` AS t JOIN Calendar() AS cal ON t.Date = cal.DAY WHERE t.Year = 2026 AND cal.DAY BETWEEN DATE('2025-12-01') AND DATE('2025-12-11')",
+            "rows": [
+              {
+                "Total_Order_Count": 1468,
+                "Total_Traffic": 3528,
+                "Total_Close_Ratio": 0.4160997732426304
+              }
+            ]
+          }
+        },
+        {
+          "input": {
+            "dataSourceIds": [
+              "15dabf0f-7e84-4aba-8407-52db59ece80f"
+            ],
+            "userQuestion": "Return `Written Fiscal Period`, `Written Fiscal Year`, SUM(Sales) as Sales, MIN(Date) as Period_Start, MAX(Date) as Period_End grouped by `Written Fiscal Period`, `Written Fiscal Year` where `Year` in (2025, 2026, 2027) and `Period` <= 12."
+          },
+          "output": {
+            "dataSourceId": "15dabf0f-7e84-4aba-8407-52db59ece80f",
+            "executedSql": "SELECT Period AS `Written Fiscal Period`, Year AS `Written Fiscal Year`, SUM(Sales) AS Sales, MIN(Date) AS Period_Start, MAX(Date) AS Period_End FROM `15dabf0f-7e84-4aba-8407-52db59ece80f` WHERE Year IN (2025, 2026, 2027) AND Period <= 12 GROUP BY Period, Year ORDER BY Year ASC, Period ASC",
+            "rows": [
+              {
+                "Written Fiscal Period": 1,
+                "Written Fiscal Year": 2025,
+                "Sales": 14584100.69,
+                "Period_Start": "2024-12-02",
+                "Period_End": "2025-01-05"
+              },
+              {
+                "Written Fiscal Period": 2,
+                "Written Fiscal Year": 2025,
+                "Sales": 16483351.95,
+                "Period_Start": "2025-01-06",
+                "Period_End": "2025-02-02"
+              },
+              {
+                "Written Fiscal Period": 3,
+                "Written Fiscal Year": 2025,
+                "Sales": 18831942.05,
+                "Period_Start": "2025-02-03",
+                "Period_End": "2025-03-02"
+              },
+              {
+                "Written Fiscal Period": 4,
+                "Written Fiscal Year": 2025,
+                "Sales": 18151911.93,
+                "Period_Start": "2025-03-03",
+                "Period_End": "2025-04-06"
+              },
+              {
+                "Written Fiscal Period": 5,
+                "Written Fiscal Year": 2025,
+                "Sales": 11071754.52,
+                "Period_Start": "2025-04-07",
+                "Period_End": "2025-05-04"
+              },
+              {
+                "Written Fiscal Period": 6,
+                "Written Fiscal Year": 2025,
+                "Sales": 19881441.75,
+                "Period_Start": "2025-05-05",
+                "Period_End": "2025-06-01"
+              },
+              {
+                "Written Fiscal Period": 7,
+                "Written Fiscal Year": 2025,
+                "Sales": 16834562.94,
+                "Period_Start": "2025-06-02",
+                "Period_End": "2025-07-06"
+              },
+              {
+                "Written Fiscal Period": 8,
+                "Written Fiscal Year": 2025,
+                "Sales": 13050420.35,
+                "Period_Start": "2025-07-07",
+                "Period_End": "2025-08-03"
+              },
+              {
+                "Written Fiscal Period": 9,
+                "Written Fiscal Year": 2025,
+                "Sales": 18695306.07,
+                "Period_Start": "2025-08-04",
+                "Period_End": "2025-08-31"
+              },
+              {
+                "Written Fiscal Period": 10,
+                "Written Fiscal Year": 2025,
+                "Sales": 22052135.38,
+                "Period_Start": "2025-09-01",
+                "Period_End": "2025-10-05"
+              },
+              {
+                "Written Fiscal Period": 11,
+                "Written Fiscal Year": 2025,
+                "Sales": 15443409.55,
+                "Period_Start": "2025-10-06",
+                "Period_End": "2025-11-02"
+              },
+              {
+                "Written Fiscal Period": 12,
+                "Written Fiscal Year": 2025,
+                "Sales": 20575830.05,
+                "Period_Start": "2025-11-03",
+                "Period_End": "2025-11-30"
+              },
+              {
+                "Written Fiscal Period": 1,
+                "Written Fiscal Year": 2026,
+                "Sales": 14536012.08,
+                "Period_Start": "2025-12-01",
+                "Period_End": "2026-01-04"
+              },
+              {
+                "Written Fiscal Period": 2,
+                "Written Fiscal Year": 2026,
+                "Sales": 15305587.29,
+                "Period_Start": "2026-01-05",
+                "Period_End": "2026-02-01"
+              },
+              {
+                "Written Fiscal Period": 3,
+                "Written Fiscal Year": 2026,
+                "Sales": 20012424.76,
+                "Period_Start": "2026-02-02",
+                "Period_End": "2026-03-01"
+              },
+              {
+                "Written Fiscal Period": 4,
+                "Written Fiscal Year": 2026,
+                "Sales": 17311846.93,
+                "Period_Start": "2026-03-02",
+                "Period_End": "2026-04-05"
+              },
+              {
+                "Written Fiscal Period": 5,
+                "Written Fiscal Year": 2026,
+                "Sales": 15387734.27,
+                "Period_Start": "2026-04-06",
+                "Period_End": "2026-05-03"
+              },
+              {
+                "Written Fiscal Period": 6,
+                "Written Fiscal Year": 2026,
+                "Sales": 21039519.99,
+                "Period_Start": "2026-05-04",
+                "Period_End": "2026-05-31"
+              },
+              {
+                "Written Fiscal Period": 7,
+                "Written Fiscal Year": 2026,
+                "Sales": 19329552.26,
+                "Period_Start": "2026-06-01",
+                "Period_End": "2026-07-05"
+              },
+              {
+                "Written Fiscal Period": 8,
+                "Written Fiscal Year": 2026,
+                "Sales": 14121200.83,
+                "Period_Start": "2026-07-06",
+                "Period_End": "2026-08-02"
+              },
+              {
+                "Written Fiscal Period": 9,
+                "Written Fiscal Year": 2026,
+                "Sales": 17285910,
+                "Period_Start": "2026-08-03",
+                "Period_End": "2026-08-30"
+              },
+              {
+                "Written Fiscal Period": 10,
+                "Written Fiscal Year": 2026,
+                "Sales": 23081757.12,
+                "Period_Start": "2026-08-31",
+                "Period_End": "2026-10-04"
+              },
+              {
+                "Written Fiscal Period": 11,
+                "Written Fiscal Year": 2026,
+                "Sales": 13750856.53,
+                "Period_Start": "2026-10-05",
+                "Period_End": "2026-11-01"
+              },
+              {
+                "Written Fiscal Period": 12,
+                "Written Fiscal Year": 2026,
+                "Sales": 19664458.1,
+                "Period_Start": "2026-11-02",
+                "Period_End": "2026-11-29"
+              },
+              {
+                "Written Fiscal Period": 1,
+                "Written Fiscal Year": 2027,
+                "Sales": 3127049.94,
+                "Period_Start": "2026-11-30",
+                "Period_End": "2026-12-10"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
