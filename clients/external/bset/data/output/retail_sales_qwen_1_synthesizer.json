@@ -1,0 +1,187 @@
+{
+  "title": "FY2027 YTD — Worst Performing Region",
+  "sections": [
+    {
+      "type": "context",
+      "title": "FY2027 YTD (Nov 30 – Dec 11, 2026) — Region Performance",
+      "group": "overview",
+      "content": "For **FY2027 YTD** (Nov 30, 2026 – Dec 11, 2026, compared to Dec 1 – Dec 12, 2025), **WEST** is the worst-performing region at **-45.92%**, dropping from **$386,986.07** to **$209,292.37**. The company overall is down **-8.14%** to **$3,268,219.79**. The data returned is region-level sales only; store-level traffic, close ratio, and average ticket were not retrieved, so the specific driver of WEST's decline (foot traffic, conversion, ticket size, or a store closure) cannot be confirmed from this dataset."
+    },
+    {
+      "type": "metric_cards",
+      "title": "Key Figures — FY2027 YTD",
+      "group": "snapshot",
+      "data": [
+        {
+          "label": "Company Net Sales",
+          "value": 3268219.79,
+          "format": "currency",
+          "change": -8.14,
+          "signal": "down",
+          "benchmark": "$3.56M FY2026"
+        },
+        {
+          "label": "WEST Net Sales",
+          "value": 209292.37,
+          "format": "currency",
+          "change": -45.92,
+          "signal": "down",
+          "benchmark": "$386.99K FY2026"
+        },
+        {
+          "label": "SOUTHEAST Net Sales",
+          "value": 1178939.17,
+          "format": "currency",
+          "change": 17.93,
+          "signal": "up",
+          "benchmark": "$999.73K FY2026"
+        },
+        {
+          "label": "NORTHEAST Net Sales",
+          "value": 835724.4,
+          "format": "currency",
+          "change": -19.02,
+          "signal": "down",
+          "benchmark": "$1.03M FY2026"
+        },
+        {
+          "label": "WEB STORE Net Sales",
+          "value": 209131.92,
+          "format": "currency",
+          "change": -24.05,
+          "signal": "down",
+          "benchmark": "$275.37K FY2026"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Region Sales — FY2027 YTD vs FY2026",
+      "group": "bset",
+      "headers": ["Region", "FY2027 Sales", "FY2026 Sales", "YoY %"],
+      "formats": [null, "currency", "currency", "percent_change"],
+      "rows": [
+        {
+          "label": "SOUTHEAST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 1178939.17, "note": null, "signal": "up" },
+            999727.69,
+            { "value": 17.93, "note": null, "signal": "up" }
+          ]
+        },
+        {
+          "label": "NORTHEAST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 835724.4, "note": null, "signal": "down" },
+            1032047.98,
+            { "value": -19.02, "note": null, "signal": "down" }
+          ]
+        },
+        {
+          "label": "SOUTHWEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 543166.33, "note": null, "signal": "up" },
+            534924.8,
+            { "value": 1.54, "note": null, "signal": "up" }
+          ]
+        },
+        {
+          "label": "MIDWEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 291965.58, "note": null, "signal": "down" },
+            328825.8,
+            { "value": -11.21, "note": null, "signal": "down" }
+          ]
+        },
+        {
+          "label": "WEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 209292.37, "note": null, "signal": "down" },
+            386986.07,
+            { "value": -45.92, "note": null, "signal": "down" }
+          ]
+        },
+        {
+          "label": "WEB STORE",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 209131.92, "note": null, "signal": "down" },
+            275368.5,
+            { "value": -24.05, "note": null, "signal": "down" }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "label": "COMPANY TOTAL",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 3268219.79, "note": null, "signal": "down" },
+            3557880.84,
+            { "value": -8.14, "note": null, "signal": "down" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insight_cards",
+      "title": "Insights",
+      "group": "insights",
+      "data": [
+        {
+          "title": "WEST's 46% Collapse Is the Primary Drag",
+          "signal": "down",
+          "evidence": "WEST fell **45.92%** to **$209,292.37**, a **$177,693.70** drop from **$386,986.07** — the steepest decline of any region and the single largest contributor to the company's **-$289,661.05** net decline. Without store-level traffic and close-ratio data, the cause (foot traffic loss, conversion drop, or a store event) cannot be isolated from this dataset.",
+          "source": "Domo retail sales data, FY2027 YTD vs FY2026"
+        },
+        {
+          "title": "NORTHEAST Lost the Most Dollars in Absolute Terms",
+          "signal": "down",
+          "evidence": "NORTHEAST declined **19.02%**, shedding **$196,323.58** — the largest absolute dollar loss of any region, exceeding WEST's **$177,693.70** drop. Together, WEST and NORTHEAST lost **$374,017.28**, more than the company's net decline, meaning SOUTHEAST and SOUTHWEST growth partially offset the damage.",
+          "source": "Domo retail sales data, FY2027 YTD vs FY2026"
+        },
+        {
+          "title": "SOUTHEAST Is the Only Double-Digit Gainer",
+          "signal": "up",
+          "evidence": "SOUTHEAST grew **17.93%** to **$1,178,939.17**, gaining **$179,211.48** and becoming the only region above **$1M** in FY2027 YTD. It is the sole region with double-digit growth, suggesting region-specific demand or execution strength rather than a broad market tailwind.",
+          "source": "Domo retail sales data, FY2027 YTD vs FY2026"
+        },
+        {
+          "title": "Digital Channel Is Also Under Pressure",
+          "signal": "down",
+          "evidence": "WEB STORE is down **24.05%** to **$209,131.92**, a **$66,236.58** decline, indicating the weakness is not confined to physical stores. The simultaneous drop in WEST (**-45.92%**) and WEB STORE (**-24.05%**) suggests a possible shared demand or pricing issue rather than a single-store problem.",
+          "source": "Domo retail sales data, FY2027 YTD vs FY2026"
+        },
+        {
+          "title": "Growth Is Concentrated in Two Regions",
+          "signal": "neutral",
+          "evidence": "Only SOUTHEAST (**+17.93%**) and SOUTHWEST (**+1.54%**) grew, while four of six regions declined. The company's **-8.14%** net result is a story of two regions dragging (WEST, NORTHEAST) partially offset by SOUTHEAST's strength — a pattern that points to region-specific causes rather than a uniform demand shift.",
+          "source": "Domo retail sales data, FY2027 YTD vs FY2026"
+        }
+      ]
+    },
+    {
+      "type": "suggested_prompts",
+      "title": "Follow-Up Questions",
+      "group": "prompts",
+      "prompts": [
+        "Break down WEST region sales by store for FY2027 YTD vs FY2026 to identify which store(s) drove the 45.92% decline",
+        "Show traffic, close ratio, and average ticket for WEST region stores in FY2027 YTD vs FY2026 to diagnose the cause of the sales drop",
+        "Compare NORTHEAST store-level performance for FY2027 YTD to see if the 19.02% decline is broad-based or concentrated in one or two stores",
+        "Pull consumer sentiment and housing starts data for the months of Nov 2026 – Dec 2026 to check for a macro demand signal behind the company-wide 8.14% decline"
+      ]
+    }
+  ]
+}

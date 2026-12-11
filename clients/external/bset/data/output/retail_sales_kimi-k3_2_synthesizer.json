@@ -1,0 +1,449 @@
+{
+  "title": "FY2027 YTD (Nov 30 – Dec 11, 2026) — Worst Performing Region",
+  "sections": [
+    {
+      "type": "context",
+      "title": "FY2027 YTD (Nov 30 – Dec 11, 2026) vs FY2026 (Dec 1 – Dec 12, 2025) — Worst Region: WEST",
+      "group": "overview",
+      "content": "For **FY2027 year to date (Nov 30 – Dec 11, 2026)** against the same days of **FY2026 (Dec 1 – Dec 12, 2025)**, **WEST is the worst performing region, down 45.92% (−$177.69K) to $209.29K**; **NORTHEAST fell the most in dollars (−$197.90K, −19.18%)**, and WEB STORE, the online channel, dropped 24.96%. The WEST decline is concentrated in **TUCSON (−$115.25K, 64.86% of the region's drop)**, where 13 orders averaged **$850.74** against 17 averaging **$7,429.71** last year, and every region driver — traffic (−16.91%), orders (−26.85%), close ratio (27.05% vs 30.72%) and average sale (−26.07%) — moved down together. This is a short window (**12 days, 109 WEST orders**), so single large orders can move the result; the store table below is limited to WEST stores."
+    },
+    {
+      "type": "metric_cards",
+      "title": "Company Snapshot — FY2027 YTD vs FY2026",
+      "group": "snapshot",
+      "data": [
+        {
+          "label": "Net Sales",
+          "value": 3283177.27,
+          "format": "currency",
+          "change": -7.72,
+          "signal": "down",
+          "benchmark": "$3.56M PY"
+        },
+        {
+          "label": "Traffic",
+          "value": 3434,
+          "format": "integer",
+          "change": -10.83,
+          "signal": "down",
+          "benchmark": "3,851 PY"
+        },
+        {
+          "label": "Orders",
+          "value": 1390,
+          "format": "integer",
+          "change": -14.14,
+          "signal": "down",
+          "benchmark": "1,619 PY"
+        },
+        {
+          "label": "Close Ratio",
+          "value": 40.48,
+          "format": "percent",
+          "change": -3.72,
+          "signal": "down",
+          "benchmark": "42.04% PY"
+        },
+        {
+          "label": "Average Sale",
+          "value": 2362.0,
+          "format": "currency",
+          "change": 7.48,
+          "signal": "up",
+          "benchmark": "$2,197.58 PY"
+        },
+        {
+          "label": "WEST Sales",
+          "value": 209292.37,
+          "format": "currency",
+          "change": -45.92,
+          "signal": "down",
+          "benchmark": "$386.99K PY"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Sales by Region — FY2027 YTD (Nov 30 – Dec 11, 2026) vs FY2026 (Dec 1 – Dec 12, 2025)",
+      "group": "bset",
+      "headers": [
+        "Region",
+        "Sales FY2027",
+        "Sales FY2026",
+        "YoY %",
+        "Orders FY2027",
+        "Orders FY2026",
+        "Traffic FY2027",
+        "Traffic FY2026",
+        "Close Ratio FY2027",
+        "Close Ratio FY2026",
+        "Avg Sale FY2027",
+        "Avg Sale FY2026"
+      ],
+      "formats": [
+        null,
+        "currency",
+        "currency",
+        "percent_change",
+        "integer",
+        "integer",
+        "integer",
+        "integer",
+        "percent",
+        "percent",
+        "currency",
+        "currency"
+      ],
+      "rows": [
+        {
+          "label": "SOUTHEAST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 1194671.67, "note": null, "signal": "up" },
+            999727.69,
+            { "value": 19.5, "note": null, "signal": "up" },
+            413,
+            426,
+            1327,
+            1374,
+            31.12,
+            31.0,
+            2892.67,
+            2346.78
+          ]
+        },
+        {
+          "label": "NORTHEAST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 834145.4, "note": null, "signal": "down" },
+            1032047.98,
+            { "value": -19.18, "note": null, "signal": "down" },
+            356,
+            450,
+            855,
+            997,
+            41.64,
+            45.14,
+            2343.11,
+            2293.44
+          ]
+        },
+        {
+          "label": "SOUTHWEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 546301.33, "note": null, "signal": "up" },
+            534924.8,
+            { "value": 2.13, "note": null, "signal": "up" },
+            170,
+            219,
+            549,
+            714,
+            30.97,
+            30.67,
+            3213.54,
+            2442.58
+          ]
+        },
+        {
+          "label": "MIDWEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 292140.58, "note": null, "signal": "down" },
+            328825.8,
+            { "value": -11.16, "note": null, "signal": "down" },
+            110,
+            107,
+            300,
+            281,
+            36.67,
+            38.08,
+            2655.82,
+            3073.14
+          ]
+        },
+        {
+          "label": "WEB STORE",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 206625.92, "note": null, "signal": "down" },
+            275368.5,
+            { "value": -24.96, "note": null, "signal": "down" },
+            232,
+            268,
+            "—",
+            "—",
+            "—",
+            "—",
+            890.63,
+            1027.49
+          ]
+        },
+        {
+          "label": "WEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 209292.37, "note": null, "signal": "down" },
+            386986.07,
+            { "value": -45.92, "note": null, "signal": "down" },
+            109,
+            149,
+            403,
+            485,
+            27.05,
+            30.72,
+            1920.11,
+            2597.22
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "label": "COMPANY TOTAL",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 3283177.27, "note": null, "signal": "down" },
+            3557880.84,
+            { "value": -7.72, "note": null, "signal": "down" },
+            1390,
+            1619,
+            3434,
+            3851,
+            40.48,
+            42.04,
+            2362.0,
+            2197.58
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "WEST Stores — FY2027 YTD vs FY2026",
+      "group": "bset",
+      "headers": [
+        "Store",
+        "Sales FY2027",
+        "Sales FY2026",
+        "YoY %",
+        "$ Change",
+        "Orders FY2027",
+        "Orders FY2026",
+        "Traffic FY2027",
+        "Traffic FY2026",
+        "Avg Sale FY2027",
+        "Avg Sale FY2026"
+      ],
+      "formats": [
+        null,
+        "currency",
+        "currency",
+        "percent_change",
+        "currency",
+        "integer",
+        "integer",
+        "integer",
+        "integer",
+        "currency",
+        "currency"
+      ],
+      "rows": [
+        {
+          "label": "SCOTTSDALE",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 85608.18, "note": null, "signal": "down" },
+            113726.53,
+            { "value": -24.72, "note": null, "signal": "down" },
+            -28118.35,
+            29,
+            39,
+            118,
+            93,
+            2952.01,
+            2916.06
+          ]
+        },
+        {
+          "label": "IRVINE",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 39089.0, "note": null, "signal": "down" },
+            89894.51,
+            { "value": -56.52, "note": null, "signal": "down" },
+            -50805.51,
+            32,
+            36,
+            137,
+            187,
+            1221.53,
+            2497.07
+          ]
+        },
+        {
+          "label": "CHANDLER",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 35472.5, "note": null, "signal": "up" },
+            7407.1,
+            { "value": 378.9, "note": null, "signal": "up" },
+            28065.4,
+            12,
+            17,
+            40,
+            63,
+            2956.04,
+            435.71
+          ]
+        },
+        {
+          "label": "EL PASO",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 22639.45, "note": null, "signal": "down" },
+            30922.99,
+            { "value": -26.79, "note": null, "signal": "down" },
+            -8283.54,
+            9,
+            19,
+            37,
+            48,
+            2515.49,
+            1627.53
+          ]
+        },
+        {
+          "label": "LAS VEGAS",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 19182.6, "note": null, "signal": "down" },
+            20367.95,
+            { "value": -5.82, "note": null, "signal": "down" },
+            -1185.35,
+            13,
+            21,
+            51,
+            65,
+            1475.58,
+            969.9
+          ]
+        },
+        {
+          "label": "TUCSON",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 11059.64, "note": null, "signal": "down" },
+            126304.99,
+            { "value": -91.24, "note": null, "signal": "down" },
+            -115245.35,
+            13,
+            17,
+            20,
+            29,
+            850.74,
+            7429.71
+          ]
+        },
+        {
+          "label": "ZCLOSED - WOODLAND HILLS (Closed)",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": -3759.0, "note": null, "signal": "down" },
+            -1638.0,
+            "—",
+            -2121.0,
+            1,
+            0,
+            "—",
+            "—",
+            -3759.0,
+            "—"
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "label": "WEST TOTAL",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 209292.37, "note": null, "signal": "down" },
+            386986.07,
+            { "value": -45.92, "note": null, "signal": "down" },
+            -177693.7,
+            109,
+            149,
+            403,
+            485,
+            1920.11,
+            2597.22
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insight_cards",
+      "title": "What Is Behind the Numbers",
+      "group": "insights",
+      "data": [
+        {
+          "title": "SOUTHEAST is now the largest region, up 19.50%",
+          "signal": "up",
+          "evidence": "SOUTHEAST sales reached **$1.19M** versus **$999.73K** last year, a gain of **$194.94K (+19.50%)**. Orders slipped from 426 to 413, but average sale rose **23.26%** to **$2,892.67**, so the growth is coming from larger tickets rather than more transactions.",
+          "source": "Domo retail sales data, FY2027 YTD vs FY2026"
+        },
+        {
+          "title": "CHANDLER is the one bright spot inside WEST",
+          "signal": "up",
+          "evidence": "CHANDLER sales rose to **$35.47K** from **$7.41K**, up **$28.07K (+378.90%)** — the only WEST store above last year. Its 12 orders averaged **$2,956.04** against 17 orders averaging **$435.71** last year, a much richer ticket on lower traffic (40 vs 63).",
+          "source": "Domo retail sales data, FY2027 YTD vs FY2026"
+        },
+        {
+          "title": "TUCSON accounts for nearly two-thirds of the WEST decline",
+          "signal": "down",
+          "evidence": "TUCSON fell **$115.25K (−91.24%)** to **$11.06K**, which is **64.86%** of the region's $177.69K decline; without it, WEST would be down **$62.45K (−23.96%)**. The drop is an average-sale collapse — 13 orders averaging **$850.74** versus 17 averaging **$7,429.71** — with traffic only modestly lower (20 vs 29).",
+          "source": "Domo retail sales data, FY2027 YTD vs FY2026"
+        },
+        {
+          "title": "Every WEST driver moved down together",
+          "signal": "down",
+          "evidence": "WEST traffic fell **16.91%** (403 vs 485), orders fell **26.85%** (109 vs 149), close ratio slipped to **27.05%** from **30.72%**, and average sale dropped **26.07%** to **$1,920.11**. Company-wide, close ratio also softened (**40.48%** vs **42.04%**), but WEST's combined decline is far deeper than the company's **−7.72%** sales change.",
+          "source": "Domo retail sales data, FY2027 YTD vs FY2026"
+        },
+        {
+          "title": "NORTHEAST fell the most in dollars",
+          "signal": "down",
+          "evidence": "NORTHEAST sales declined **$197.90K (−19.18%)** to **$834.15K**, the largest dollar drop of any region. Orders fell from 450 to 356 and traffic from 997 to 855, with close ratio down to **41.64%** from **45.14%** — fewer shoppers converting rather than smaller tickets (average sale **$2,343.11** vs **$2,293.44**).",
+          "source": "Domo retail sales data, FY2027 YTD vs FY2026"
+        }
+      ]
+    },
+    {
+      "type": "suggested_prompts",
+      "title": "Suggested Follow-Ups",
+      "group": "prompts",
+      "prompts": [
+        "Show weekly sales for TUCSON across FY2026 and the FY2027 year to date",
+        "Which retail categories drove TUCSON's sales decline in the FY2027 year to date?",
+        "Rank NORTHEAST stores by sales change versus last year for the FY2027 year to date",
+        "Show SOUTHEAST average sale by store for the FY2027 year to date versus last year",
+        "How do WEB STORE orders and average sale compare by fiscal period between FY2026 and FY2027?"
+      ]
+    }
+  ]
+}

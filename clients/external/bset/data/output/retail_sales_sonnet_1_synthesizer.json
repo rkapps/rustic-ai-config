@@ -1,0 +1,736 @@
+{
+  "title": "FY2027 YTD (Nov 30 – Dec 11, 2026) — Worst Performing Region",
+  "sections": [
+    {
+      "type": "context",
+      "title": "FY2027 YTD (Nov 30 – Dec 11, 2026) vs FY2026 (Dec 1 – Dec 12, 2025)",
+      "group": "overview",
+      "content": "FY2027 year to date (Nov 30 – Dec 11, 2026, partial period) against the same days of FY2026 (Dec 1 – Dec 12, 2025): **WEST is down the most in percent (-45.92%)**, from $386.99K to $209.29K (-$177.69K), while **NORTHEAST fell the most in dollars (-$198.24K, -19.21%)**. WEST orders fell from 149 to 109 (-26.85%), traffic from 485 to 403 (-16.91%), close ratio from 30.72% to 27.05% and average sale from $2,597.22 to $1,920.11. **TUCSON** is 64.86% of the WEST decline ($126.30K to $11.06K); without it WEST is down 23.96%, and BEDROOM and STATIONARY UPHOLSTERY FABRIC are the largest category drops. The window is 12 days with 109 WEST orders, so single large orders can move the result. Store and category tables are limited to WEST, CORPORATE is excluded, and blank-category rows with no sales or units are not shown."
+    },
+    {
+      "type": "metric_cards",
+      "title": "Company Snapshot — FY2027 YTD vs FY2026",
+      "group": "snapshot",
+      "data": [
+        {
+          "label": "Company Net Sales",
+          "value": 3301757.27,
+          "format": "currency",
+          "change": -7.2,
+          "signal": "down",
+          "benchmark": "$3.56M PY"
+        },
+        {
+          "label": "Traffic",
+          "value": 3434,
+          "format": "integer",
+          "change": -10.83,
+          "signal": "down",
+          "benchmark": "3,851 PY"
+        },
+        {
+          "label": "Orders",
+          "value": 1394,
+          "format": "integer",
+          "change": -13.9,
+          "signal": "down",
+          "benchmark": "1,619 PY"
+        },
+        {
+          "label": "Close Ratio",
+          "value": 40.5940594059406,
+          "format": "percent",
+          "change": null,
+          "signal": "down",
+          "benchmark": "42.04% PY"
+        },
+        {
+          "label": "Average Sale",
+          "value": 2368.55,
+          "format": "currency",
+          "change": 7.78,
+          "signal": "up",
+          "benchmark": "$2,197.58 PY"
+        },
+        {
+          "label": "WEST Net Sales",
+          "value": 209292.37,
+          "format": "currency",
+          "change": -45.92,
+          "signal": "down",
+          "benchmark": "$386.99K PY"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Sales by Region — FY2027 YTD vs FY2026",
+      "group": "bset",
+      "headers": [
+        "Region",
+        "Sales FY2027",
+        "Sales FY2026",
+        "YoY %",
+        "$ Change",
+        "Orders FY2027",
+        "Orders FY2026",
+        "Traffic FY2027",
+        "Traffic FY2026",
+        "Close Ratio FY2027",
+        "Close Ratio FY2026"
+      ],
+      "formats": [
+        null,
+        "currency",
+        "currency",
+        "percent_change",
+        "currency",
+        "integer",
+        "integer",
+        "integer",
+        "integer",
+        "percent",
+        "percent"
+      ],
+      "rows": [
+        {
+          "label": "SOUTHEAST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 1200568.67, "note": null, "signal": "up" },
+            999727.69,
+            { "value": 20.09, "note": null, "signal": "up" },
+            200840.98,
+            415,
+            426,
+            1327,
+            1374,
+            31.2735,
+            31.0044
+          ]
+        },
+        {
+          "label": "NORTHEAST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 833809.4, "note": null, "signal": "down" },
+            1032047.98,
+            { "value": -19.21, "note": null, "signal": "down" },
+            -198238.58,
+            356,
+            450,
+            855,
+            997,
+            41.6374,
+            45.1354
+          ]
+        },
+        {
+          "label": "SOUTHWEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 547299.33, "note": null, "signal": "up" },
+            534924.8,
+            { "value": 2.31, "note": null, "signal": "up" },
+            12374.53,
+            171,
+            219,
+            549,
+            714,
+            31.1475,
+            30.6723
+          ]
+        },
+        {
+          "label": "MIDWEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 303962.58, "note": null, "signal": "down" },
+            328825.8,
+            { "value": -7.56, "note": null, "signal": "down" },
+            -24863.22,
+            111,
+            107,
+            300,
+            281,
+            37.0,
+            38.0783
+          ]
+        },
+        {
+          "label": "WEST",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 209292.37, "note": null, "signal": "down" },
+            386986.07,
+            { "value": -45.92, "note": null, "signal": "down" },
+            -177693.7,
+            109,
+            149,
+            403,
+            485,
+            27.0471,
+            30.7216
+          ]
+        },
+        {
+          "label": "WEB STORE",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 206824.92, "note": null, "signal": "down" },
+            275368.5,
+            { "value": -24.89, "note": null, "signal": "down" },
+            -68543.58,
+            232,
+            268,
+            "—",
+            "—",
+            "—",
+            "—"
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "label": "COMPANY TOTAL",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 3301757.27, "note": null, "signal": "down" },
+            3557880.84,
+            { "value": -7.2, "note": null, "signal": "down" },
+            -256123.57,
+            1394,
+            1619,
+            3434,
+            3851,
+            40.5940594059406,
+            42.041028304336536
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "WEST Stores — FY2027 YTD vs FY2026 (ranked by $ change)",
+      "group": "bset",
+      "headers": [
+        "Store",
+        "Sales FY2027",
+        "Sales FY2026",
+        "YoY %",
+        "$ Change",
+        "Share of WEST Change",
+        "Orders FY2027",
+        "Orders FY2026"
+      ],
+      "formats": [
+        null,
+        "currency",
+        "currency",
+        "percent_change",
+        "currency",
+        "percent",
+        "integer",
+        "integer"
+      ],
+      "rows": [
+        {
+          "label": "TUCSON",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 11059.64, "note": null, "signal": "down" },
+            126304.99,
+            { "value": -91.24, "note": null, "signal": "down" },
+            -115245.35,
+            64.86,
+            13,
+            17
+          ]
+        },
+        {
+          "label": "IRVINE",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 39089, "note": null, "signal": "down" },
+            89894.51,
+            { "value": -56.52, "note": null, "signal": "down" },
+            -50805.51,
+            28.59,
+            32,
+            36
+          ]
+        },
+        {
+          "label": "SCOTTSDALE",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 85608.18, "note": null, "signal": "down" },
+            113726.53,
+            { "value": -24.73, "note": null, "signal": "down" },
+            -28118.35,
+            15.82,
+            29,
+            39
+          ]
+        },
+        {
+          "label": "EL PASO",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 22639.45, "note": null, "signal": "down" },
+            30922.99,
+            { "value": -26.79, "note": null, "signal": "down" },
+            -8283.54,
+            4.66,
+            9,
+            19
+          ]
+        },
+        {
+          "label": "ZCLOSED - WOODLAND HILLS (Closed)",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": -3759, "note": null, "signal": "down" },
+            -1638,
+            { "value": "—", "note": null, "signal": "down" },
+            -2121,
+            1.19,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "LAS VEGAS",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 19182.6, "note": null, "signal": "down" },
+            20367.95,
+            { "value": -5.82, "note": null, "signal": "down" },
+            -1185.35,
+            0.67,
+            13,
+            21
+          ]
+        },
+        {
+          "label": "CHANDLER",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 35472.5, "note": null, "signal": "up" },
+            7407.1,
+            { "value": 378.9, "note": null, "signal": "up" },
+            28065.4,
+            -15.79,
+            12,
+            17
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "label": "WEST TOTAL",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 209292.37, "note": null, "signal": "down" },
+            386986.07,
+            { "value": -45.92, "note": null, "signal": "down" },
+            -177693.7,
+            100,
+            109,
+            149
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "WEST Categories — FY2027 YTD vs FY2026 (ranked by $ change)",
+      "group": "bset",
+      "headers": [
+        "Category",
+        "Sales FY2027",
+        "Sales FY2026",
+        "YoY %",
+        "$ Change",
+        "Units FY2027",
+        "Units FY2026"
+      ],
+      "formats": [
+        null,
+        "currency",
+        "currency",
+        "percent_change",
+        "currency",
+        "integer",
+        "integer"
+      ],
+      "rows": [
+        {
+          "label": "BEDROOM",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 29156, "note": null, "signal": "down" },
+            86394,
+            { "value": -66.25, "note": null, "signal": "down" },
+            -57238,
+            15,
+            66
+          ]
+        },
+        {
+          "label": "STATIONARY UPHOLSTERY FABRIC",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 44978, "note": null, "signal": "down" },
+            87692.21,
+            { "value": -48.71, "note": null, "signal": "down" },
+            -42714.21,
+            41,
+            102
+          ]
+        },
+        {
+          "label": "DOMESTIC DINING CHAIRS",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 9330, "note": null, "signal": "down" },
+            23272,
+            { "value": -59.91, "note": null, "signal": "down" },
+            -13942,
+            14,
+            37
+          ]
+        },
+        {
+          "label": "ACCENT CHAIRS",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 18352, "note": null, "signal": "down" },
+            31767.27,
+            { "value": -42.23, "note": null, "signal": "down" },
+            -13415.27,
+            13,
+            20
+          ]
+        },
+        {
+          "label": "FORMAL DINING",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 1386.01, "note": null, "signal": "down" },
+            14447.2,
+            { "value": -90.41, "note": null, "signal": "down" },
+            -13061.19,
+            2,
+            22
+          ]
+        },
+        {
+          "label": "MOTION UPHOLSTERY RECLINERS",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": -867.23, "note": null, "signal": "down" },
+            10795,
+            { "value": -108.03, "note": null, "signal": "down" },
+            -11662.23,
+            0,
+            5
+          ]
+        },
+        {
+          "label": "DOMESTIC DINING",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 7978.24, "note": null, "signal": "down" },
+            19229.51,
+            { "value": -58.51, "note": null, "signal": "down" },
+            -11251.27,
+            3,
+            7
+          ]
+        },
+        {
+          "label": "OCCASIONAL & ACCENT FURNITURE",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 10696, "note": null, "signal": "down" },
+            21782.23,
+            { "value": -50.9, "note": null, "signal": "down" },
+            -11086.23,
+            9,
+            23
+          ]
+        },
+        {
+          "label": "OUTDOOR LIVING",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": "—", "note": null, "signal": "down" },
+            7364.95,
+            { "value": "—", "note": null, "signal": "down" },
+            -7364.95,
+            "—",
+            11
+          ]
+        },
+        {
+          "label": "OUTDOOR DINING",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": "—", "note": null, "signal": "down" },
+            5226,
+            { "value": "—", "note": null, "signal": "down" },
+            -5226,
+            "—",
+            7
+          ]
+        },
+        {
+          "label": "CUSTOM BEDS UPH",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 0, "note": null, "signal": "down" },
+            5086,
+            { "value": -100, "note": null, "signal": "down" },
+            -5086,
+            -2,
+            4
+          ]
+        },
+        {
+          "label": "HOME ENT/OFFICE/STORAGE",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 0.1, "note": null, "signal": "down" },
+            3608,
+            { "value": -100, "note": null, "signal": "down" },
+            -3607.9,
+            0,
+            3
+          ]
+        },
+        {
+          "label": "FURNITURE PROTECTION - NONINVT",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 6882, "note": null, "signal": "down" },
+            9632,
+            { "value": -28.55, "note": null, "signal": "down" },
+            -2750,
+            28,
+            39
+          ]
+        },
+        {
+          "label": "ACCESSORIES",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 20410.55, "note": null, "signal": "down" },
+            22244.69,
+            { "value": -8.25, "note": null, "signal": "down" },
+            -1834.14,
+            40,
+            117
+          ]
+        },
+        {
+          "label": "OUTDOOR OCCASIONAL",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 0, "note": null, "signal": "down" },
+            1019.01,
+            { "value": -100, "note": null, "signal": "down" },
+            -1019.01,
+            0,
+            1
+          ]
+        },
+        {
+          "label": "DELIVERY FEE",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 220, "note": null, "signal": "down" },
+            693,
+            { "value": -68.25, "note": null, "signal": "down" },
+            -473,
+            7,
+            2
+          ]
+        },
+        {
+          "label": "WARRANTY",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 0, "note": null, "signal": "neutral" },
+            0,
+            { "value": "—", "note": null, "signal": "neutral" },
+            0,
+            47,
+            133
+          ]
+        },
+        {
+          "label": "SERVICE",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 311.4, "note": null, "signal": "up" },
+            -414,
+            { "value": "—", "note": null, "signal": "up" },
+            725.4,
+            16,
+            13
+          ]
+        },
+        {
+          "label": "CUSTOM OTTOMANS/BENCHES",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 6030, "note": null, "signal": "up" },
+            5035,
+            { "value": 19.76, "note": null, "signal": "up" },
+            995,
+            7,
+            5
+          ]
+        },
+        {
+          "label": "STATIONARY UPHOLSTERY LEATHER",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 22661.28, "note": null, "signal": "up" },
+            20385,
+            { "value": 11.17, "note": null, "signal": "up" },
+            2276.28,
+            8,
+            6
+          ]
+        },
+        {
+          "label": "BEDDING",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 4189.3, "note": null, "signal": "up" },
+            "—",
+            { "value": "—", "note": null, "signal": "up" },
+            4189.3,
+            3,
+            "—"
+          ]
+        },
+        {
+          "label": "MOTION UPHOLSTERY",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 27578.72, "note": null, "signal": "up" },
+            11727,
+            { "value": 135.17, "note": null, "signal": "up" },
+            15851.72,
+            8,
+            13
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "label": "WEST TOTAL",
+          "format": null,
+          "kind": null,
+          "cells": [
+            { "value": 209292.37, "note": null, "signal": "down" },
+            386986.07,
+            { "value": -45.92, "note": null, "signal": "down" },
+            -177693.7,
+            259,
+            636
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insight_cards",
+      "title": "Why WEST Is the Worst Region",
+      "group": "insights",
+      "data": [
+        {
+          "title": "WEST is down the most in percent; NORTHEAST in dollars",
+          "signal": "down",
+          "evidence": "WEST fell **-45.92%** (**-$177.69K**) to $209.29K, while NORTHEAST lost **-$198.24K** (**-19.21%**) to $833.81K. WEST has lost nearly half its sales in the same days, while NORTHEAST has the larger dollar gap.",
+          "source": "domo-retail-sales-data (region rows, FY2027 vs FY2026)"
+        },
+        {
+          "title": "TUCSON is most of the WEST decline",
+          "signal": "down",
+          "evidence": "TUCSON fell from **$126.30K** to **$11.06K** (**-$115.25K**), **64.86%** of the WEST change, with 13 orders averaging **$850.74** against 17 averaging **$7,429.71**. Without TUCSON, WEST is down **-23.96%** (-$62.45K), and IRVINE (-$50.81K) and SCOTTSDALE (-$28.12K) are the next largest drops.",
+          "source": "domo-retail-sales-data (store rows, WEST)"
+        },
+        {
+          "title": "WEST lost orders, traffic and close ratio",
+          "signal": "down",
+          "evidence": "Orders fell **-26.85%** (149 to 109), traffic **-16.91%** (485 to 403) and close ratio went from **30.72%** to **27.05%**, with average sale down **-26.07%** to $1,920.11. Fewer visitors were converting, and the orders that did close were smaller; the company close ratio also slipped from 42.04% to 40.59%.",
+          "source": "domo-retail-sales-data (region rows, company totals)"
+        },
+        {
+          "title": "BEDROOM and STATIONARY UPHOLSTERY FABRIC led the category drop",
+          "signal": "down",
+          "evidence": "BEDROOM fell **-$57.24K** (**32.21%** of the WEST change) and STATIONARY UPHOLSTERY FABRIC **-$42.71K** (**24.04%**), together **56.25%**. MOTION UPHOLSTERY rose **+$15.85K** and STATIONARY UPHOLSTERY LEATHER **+$2.28K**; the data does not link these categories to TUCSON.",
+          "source": "domo-retail-sales-data (category rows, WEST)"
+        },
+        {
+          "title": "SOUTHEAST shows the opposite result",
+          "signal": "up",
+          "evidence": "SOUTHEAST grew **+20.09%** (**+$200.84K**) to $1.20M on 415 orders against 426, so higher order value drove the gain. Its stores are worth comparing with WEST's.",
+          "source": "domo-retail-sales-data (region rows)"
+        }
+      ]
+    },
+    {
+      "type": "suggested_prompts",
+      "title": "Follow-up Questions",
+      "group": "prompts",
+      "prompts": [
+        "Why did TUCSON drop from $126.30K to $11.06K in FY2027 YTD?",
+        "How did IRVINE's traffic, orders and close ratio change versus FY2026?",
+        "What is driving SOUTHEAST's +20.09% gain, store by store?",
+        "Why is NORTHEAST down $198.24K, and which stores account for it?",
+        "Which BEDROOM sales in WEST were lost in FY2027 YTD versus FY2026?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "reasoning": "Why question, company-wide scope. No calendar yet, so round 1 resolves the YTD period with the user's question word for word.",
+    "agents": [
+      {
+        "id": "retail-calendar-data",
+        "goal": "ytd what is my worst performing region and why"
+      }
+    ],
+    "execution": "sequential",
+    "stop": false
+  },
+  {
+    "reasoning": "Why question, company-wide. The calendar resolved the YTD period with its prior-year comparison, so round 2 is one sales call with the standard company WHY BUNDLE.",
+    "agents": [
+      {
+        "id": "domo-retail-sales-data",
+        "goal": "WHY BUNDLE company: ytd what is my worst performing region and why\n\nCalendar input:\n{\"retail-calendar-data\":{\"calls\":[{\"input\":{\"calendar_type\":\"retail\",\"unit\":\"year\",\"anchor\":\"current\",\"to_date\":true},\"output\":{\"calendar\":\"retail\",\"schema_version\":1,\"today\":\"2026-12-11\",\"completed_through\":\"2026-12-06\",\"is_partial\":true,\"items\":[{\"period\":{\"unit\":\"year\",\"year\":2027,\"start\":\"2026-11-30\",\"end\":\"2026-12-11\",\"to_date\":true},\"comparison\":{\"unit\":\"year\",\"year\":2026,\"start\":\"2025-12-01\",\"end\":\"2025-12-12\"}}]}}]}}"
+      }
+    ],
+    "execution": "sequential",
+    "stop": false
+  },
+  {
+    "reasoning": "Why question, company-wide, YTD. Round 2 returned region and store sales, traffic and close ratio for both years. WEST is furthest below last year at about -46% (209K vs 387K), with lower traffic, units and orders. Get WEST category sales to explain why.",
+    "agents": [
+      {
+        "id": "domo-retail-sales-data",
+        "goal": "CATEGORY region WEST: ytd what is my worst performing region and why\n\nCalendar input:\n{\"retail-calendar-data\":{\"calls\":[{\"input\":{\"calendar_type\":\"retail\",\"unit\":\"year\",\"anchor\":\"current\",\"to_date\":true},\"output\":{\"calendar\":\"retail\",\"schema_version\":1,\"today\":\"2026-12-11\",\"completed_through\":\"2026-12-06\",\"is_partial\":true,\"items\":[{\"period\":{\"unit\":\"year\",\"year\":2027,\"start\":\"2026-11-30\",\"end\":\"2026-12-11\",\"to_date\":true},\"comparison\":{\"unit\":\"year\",\"year\":2026,\"start\":\"2025-12-01\",\"end\":\"2025-12-12\"}}]}}]}}"
+      }
+    ],
+    "execution": "sequential",
+    "stop": false
+  },
+  {
+    "reasoning": "Why question, company-wide, YTD (current fiscal year to date, partial period) with prior-year comparison. Round 1 gathered the calendar. Round 2 gathered the WHY BUNDLE: sales, units, traffic, orders and close ratio by region and by store, for this year and last year. Round 3 gathered category sales for WEST, the worst region. WEST sales were $209K vs $387K last year (about -46%), the largest drop of any region. Traffic fell from 485 to 403, orders from 149 to 109, and units from 636 to 259. In WEST, Bedroom dropped from $86K to $29K, Stationary Upholstery Fabric from $88K to $45K, and Formal Dining and Domestic Dining also fell, while Motion Upholstery rose from $12K to $28K. Store drivers in WEST: Tucson fell from $126K to $11K, Irvine from $90K to $39K, and Scottsdale from $114K to $86K, while Chandler rose from $7K to $35K. Other regions: MIDWEST was down about 8% and NORTHEAST about 19%, while SOUTHEAST rose about 20% and SOUTHWEST about 2%. WEB STORE was down about 25%. Company-wide orders fell from 1,619 to 1,394, traffic from 3,851 to 3,434, and close ratio from 42.0% to 40.6%. The period is partial, and the Corporate region and the closed Woodland Hills store show no meaningful sales. No data was missing.",
+    "agents": [],
+    "execution": "sequential",
+    "stop": true
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "reasoning": "Why question, company-wide. Resolve the YTD period and the last 12 periods first.",
+    "agents": [
+      {
+        "id": "retail-calendar-data",
+        "goal": "ytd what is my worst performing region and why. Also the last 12 periods."
+      }
+    ],
+    "execution": "sequential",
+    "stop": false
+  },
+  {
+    "reasoning": "Round 1 resolved the YTD period (fiscal 2027 to date, with prior-year comparison) and the last 12 periods, which signals a company-wide why/worst question. Next is the single round 2 sales call with the standard company why bundle; the worst region's category drill-down can follow in round 3 once the data names it.",
+    "agents": [
+      {
+        "id": "domo-retail-sales-data",
+        "goal": "WHY BUNDLE company: ytd what is my worst performing region and why\n\nCalendar input:\n{\"retail-calendar-data\":{\"calls\":[{\"input\":{\"anchor\":\"current\",\"calendar_type\":\"retail\",\"to_date\":true,\"unit\":\"year\"},\"output\":{\"calendar\":\"retail\",\"schema_version\":1,\"today\":\"2026-12-11\",\"completed_through\":\"2026-12-06\",\"is_partial\":true,\"items\":[{\"period\":{\"unit\":\"year\",\"year\":2027,\"start\":\"2026-11-30\",\"end\":\"2026-12-11\",\"to_date\":true},\"comparison\":{\"unit\":\"year\",\"year\":2026,\"start\":\"2025-12-01\",\"end\":\"2025-12-12\"}}]}},{\"input\":{\"anchor\":\"last_completed\",\"calendar_type\":\"retail\",\"count\":12,\"unit\":\"period\"},\"output\":{\"calendar\":\"retail\",\"schema_version\":1,\"today\":\"2026-12-11\",\"completed_through\":\"2026-12-06\",\"is_partial\":false,\"items\":[{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":12,\"start\":\"2026-11-02\",\"end\":\"2026-11-29\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":11,\"start\":\"2026-10-05\",\"end\":\"2026-11-01\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":10,\"start\":\"2026-08-31\",\"end\":\"2026-10-04\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":9,\"start\":\"2026-08-03\",\"end\":\"2026-08-30\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":8,\"start\":\"2026-07-06\",\"end\":\"2026-08-02\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":7,\"start\":\"2026-06-01\",\"end\":\"2026-07-05\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":6,\"start\":\"2026-05-04\",\"end\":\"2026-05-31\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":5,\"start\":\"2026-04-06\",\"end\":\"2026-05-03\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":4,\"start\":\"2026-03-02\",\"end\":\"2026-04-05\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":3,\"start\":\"2026-02-02\",\"end\":\"2026-03-01\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":2,\"start\":\"2026-01-05\",\"end\":\"2026-02-01\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":1,\"start\":\"2025-12-01\",\"end\":\"2026-01-04\"},\"comparison\":null}]}}]}}"
+      }
+    ],
+    "execution": "sequential",
+    "stop": false
+  },
+  {
+    "reasoning": "Round 2 returned the full company why bundle: region and store sales, units, traffic, orders and close ratio for the current period and the prior-year period, plus the last-12-period trend. WEST is the region furthest below last year (about 209K vs 387K, down roughly 46%, the steepest decline of any region), so the final step is the category drill-down for WEST to explain its drop.",
+    "agents": [
+      {
+        "id": "domo-retail-sales-data",
+        "goal": "CATEGORY region WEST: why are sales down versus last year in the current period\n\nCalendar input:\nCurrent period: Fiscal Year 2027, Period 1 to date, 2026-11-30 through 2026-12-11.\nPrior-year comparison period: Fiscal Year 2026, Period 1 to date, 2025-12-01 through 2025-12-12.\nLast 12 periods: Fiscal Year 2026, Periods 1 through 12, 2025-12-01 through 2026-11-29."
+      }
+    ],
+    "execution": "sequential",
+    "stop": false
+  },
+  {
+    "reasoning": "Why question, company-wide: round 2's WHY BUNDLE identified WEST as the region furthest below last year, and this round 3 drill-down returned WEST category sales for the current period and the prior-year comparison. WEST sales total roughly $1.05M vs $1.25M last year (down ~16%), driven by steep declines in Formal Dining (-86%), Domestic Dining Chairs (-67%), Occasional & Accent Furniture (-60%), Custom Beds Upholstered (-50%), Home Ent/Office/Storage (-48%) and Stationary Upholstery Fabric (-18%), partly offset by strong Motion Upholstery (+81%) and Stationary Upholstery Leather (+24%). All requested data has been gathered; no agent errors.",
+    "agents": [],
+    "execution": "sequential",
+    "stop": true
+  }
+]

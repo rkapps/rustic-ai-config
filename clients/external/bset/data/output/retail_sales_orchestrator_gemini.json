@@ -1,0 +1,30 @@
+[
+  {
+    "reasoning": "We need the retail calendar dates for YTD and its prior-year comparison before querying retail sales data by region.",
+    "agents": [
+      {
+        "id": "retail-calendar-data",
+        "goal": "Resolve year-to-date (YTD) with prior year comparison on the retail calendar."
+      }
+    ],
+    "execution": "sequential",
+    "stop": false
+  },
+  {
+    "reasoning": "We have the retail calendar dates for YTD (2026-11-30 to 2026-12-11, completed through 2026-12-06) and prior year comparison (2025-12-01 to 2025-12-12). Next, we need to query domo-retail-sales-data for regional YTD sales performance vs prior year and the underlying drivers for the worst performing region.",
+    "agents": [
+      {
+        "id": "domo-retail-sales-data",
+        "goal": "Using retail calendar YTD period 2026-11-30 to 2026-12-11 (completed through 2026-12-06) compared to prior year 2025-12-01 to 2025-12-12, retrieve sales performance by region (including net sales, YoY variance and %, units, transactions, AUR, UPT, and gross margin if available) to identify the worst performing region, and provide a breakdown of that worst performing region by key drivers such as category, store/channel, or KPIs to explain why it is underperforming."
+      }
+    ],
+    "execution": "sequential",
+    "stop": false
+  },
+  {
+    "reasoning": "Gathered retail calendar YTD (2026-11-30 to 2026-12-11, completed through 2026-12-06) and prior-year comparison (2025-12-01 to 2025-12-12) dates, along with regional and store-level YTD sales, units, traffic, and order counts for FY2027 and FY2026. The data identifies WEST as the worst performing region (-45.9% YoY sales) and provides full store-level and KPI drivers (traffic, orders, conversion, AOV, UPT) to explain why. Product category breakdown was not queried, though store and KPI drivers are complete.",
+    "agents": [],
+    "execution": "sequential",
+    "stop": true
+  }
+]

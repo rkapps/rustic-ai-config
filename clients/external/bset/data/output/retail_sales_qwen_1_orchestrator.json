@@ -1,0 +1,32 @@
+[
+  {
+    "reasoning": "The user asks for YTD worst performing region and why. I need to first resolve 'ytd' into actual fiscal dates via the calendar agent, then query sales data by region. Starting with the calendar resolution.",
+    "agents": [
+      {
+        "id": "retail-calendar-data",
+        "goal": "Resolve 'ytd' (year-to-date) for the current fiscal year. I need the start and end dates for the YTD period in the written/retail fiscal calendar."
+      }
+    ],
+    "execution": "sequential",
+    "stop": false
+  },
+
+  {
+    "reasoning": "Calendar agent returned the fiscal year 2027 (partial, through 2026-12-11) with a comparison to fiscal year 2026 (2025-12-01 to 2025-12-12). No specific breakdown was requested, so the default region breakdown applies. I need to fire two parallel queries (current + comparison) to the domo-retail-sales-data agent.",
+    "agents": [
+      {
+        "id": "domo-retail-sales-data",
+        "goal": "Calendar input:\n{\"calls\": [{\"input\": {\"calendar_type\": \"retail\", \"unit\": \"year\", \"anchor\": \"current\", \"to_date\": true}, \"output\": {\"calendar\": \"retail\", \"schema_version\": 1, \"today\": \"2026-12-11\", \"completed_through\": \"2026-12-06\", \"is_partial\": true, \"items\": [{\"period\": {\"unit\": \"year\", \"year\": 2027, \"start\": \"2026-11-30\", \"end\": \"2026-12-11\", \"to_date\": true}, \"comparison\": {\"unit\": \"year\", \"year\": 2026, \"start\": \"2025-12-01\", \"end\": \"2025-12-12\"}}]}}]}\n\nQuestion: Sales for the current fiscal year with year-over-year comparison.\n\nFire both queries in parallel in the same iteration:\n\nQuery 1 (current period):\nReturn `Written Fiscal Year`, SUM(Sales) as Sales\n grouped by `District Manager Region`\n where `Year` = 2027 and `Date` >= '2026-11-30' and `Date` <= '2026-12-11'.\n\nQuery 2 (comparison period):\nReturn `Written Fiscal Year`, SUM(Sales) as Sales\n grouped by `District Manager Region`\n where `Year` = 2026 and `Date` >= '2025-12-01' and `Date` <= '2025-12-12'."
+      }
+    ],
+    "execution": "parallel",
+    "stop": false
+  },
+
+  {
+    "reasoning": "Both queries completed successfully: FY2027 sales by region (2026-11-30 to 2026-12-11) and FY2026 comparison sales by region (2025-12-01 to 2025-12-12). All data requested by the calendar input has been gathered. No further queries are needed.",
+    "agents": [],
+    "execution": "parallel",
+    "stop": true
+  }
+]

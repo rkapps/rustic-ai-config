@@ -1,0 +1,44 @@
+[
+  {
+    "reasoning": "Why question, company-wide. Resolve the YTD period and the last 12 periods.",
+    "agents": [
+      {
+        "id": "retail-calendar-data",
+        "goal": "ytd what is my worst performing region and why. Also the last 12 periods."
+      }
+    ],
+    "execution": "sequential",
+    "stop": false
+  },
+
+  {
+    "reasoning": "Calendar resolved for YTD (FY2027 to-date) and the last 12 periods. This is a why question, company-wide. Next: one sales call with the WHY BUNDLE company to get sales, traffic, close ratio, average sale by region and store, plus prior-year comparison.",
+    "agents": [
+      {
+        "id": "domo-retail-sales-data",
+        "goal": "WHY BUNDLE company: ytd what is my worst performing region and why\n\nCalendar input:\n{\"retail-calendar-data\":{\"calls\":[{\"input\":{\"calendar_type\":\"retail\",\"unit\":\"year\",\"anchor\":\"current\",\"to_date\":true},\"output\":{\"calendar\":\"retail\",\"schema_version\":1,\"today\":\"2026-12-11\",\"completed_through\":\"2026-12-06\",\"is_partial\":true,\"items\":[{\"period\":{\"unit\":\"year\",\"year\":2027,\"start\":\"2026-11-30\",\"end\":\"2026-12-11\",\"to_date\":true},\"comparison\":{\"unit\":\"year\",\"year\":2026,\"start\":\"2025-12-01\",\"end\":\"2025-12-12\"}}]}},{\"input\":{\"calendar_type\":\"retail\",\"unit\":\"period\",\"anchor\":\"last_completed\",\"count\":12},\"output\":{\"calendar\":\"retail\",\"schema_version\":1,\"today\":\"2026-12-11\",\"completed_through\":\"2026-12-06\",\"is_partial\":false,\"items\":[{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":12,\"start\":\"2026-11-02\",\"end\":\"2026-11-29\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":11,\"start\":\"2026-10-05\",\"end\":\"2026-11-01\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":10,\"start\":\"2026-08-31\",\"end\":\"2026-10-04\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":9,\"start\":\"2026-08-03\",\"end\":\"2026-08-30\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":8,\"start\":\"2026-07-06\",\"end\":\"2026-08-02\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":7,\"start\":\"2026-06-01\",\"end\":\"2026-07-05\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":6,\"start\":\"2026-05-04\",\"end\":\"2026-05-31\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":5,\"start\":\"2026-04-06\",\"end\":\"2026-05-03\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":4,\"start\":\"2026-03-02\",\"end\":\"2026-04-05\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":3,\"start\":\"2026-02-02\",\"end\":\"2026-03-01\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":2,\"start\":\"2026-01-05\",\"end\":\"2026-02-01\"},\"comparison\":null},{\"period\":{\"unit\":\"period\",\"year\":2026,\"period\":1,\"start\":\"2025-12-01\",\"end\":\"2026-01-04\"},\"comparison\":null}]}}]}}"
+      }
+    ],
+    "execution": "sequential",
+    "stop": false
+  },
+
+  {
+    "reasoning": "Company-wide 'why' question. Round 2 (WHY BUNDLE company) returned region, store, totals, and 12-period trend data. WEST is the worst region, down ~46% YoY (386,986 → 209,292), driven by Tucson (-91%), Chandler (+378% but from a tiny base), and Scottsdale (-25%). Round 3: drill into WEST category sales to explain the decline.",
+    "agents": [
+      {
+        "id": "domo-retail-sales-data",
+        "goal": "CATEGORY region WEST: why is company-wide sales performance down year over year\n\nCalendar input:\nFiscal Year 2027, current period: 2026-11-30 to 2026-12-11. Prior-year comparison: Fiscal Year 2026, 2025-12-01 to 2025-12-12. Last 12 periods: Fiscal Year 2026, Periods 1-12 (2025-12-01 to 2026-11-29)."
+      }
+    ],
+    "execution": "sequential",
+    "stop": false
+  },
+
+  {
+    "reasoning": "Why question, company-wide: West region identified as worst performer; round 2 gathered company-wide WHY BUNDLE data; round 3 gathered West region category sales with prior-year comparison. West's decline is driven by sharp drops in Formal Dining (-$47K), Occasional & Accent Furniture (-$34K), Accessories (-$23K), Domestic Dining (-$21K), Custom Beds Uph (-$17K), and Bedroom (-$13K), partially offset by a large increase in Motion Upholstery (+$75K). All data needed for the report has been gathered; stopping after round 3.",
+    "agents": [],
+    "execution": "sequential",
+    "stop": true
+  }
+]
