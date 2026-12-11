@@ -66,6 +66,19 @@
       "tools": [],
       "response_format_schema_path": "schemas/synthesizer-schema-refs.json"
     },
+     {
+      "id": "calendar-data",
+      "name": "Calendar Data Agent",
+      "description": "Retrieves Calendar Data from storage (retail or wholesale) and resolves the fiscal calendar dates to actual dates.",
+      "enabled": true,
+      "origin": "client",
+      "execution": "pipeline_agent",
+      "llm_config": { "preset": "strict" },
+      "system_prompt": "prompts/calendar-data-system.md",
+      "standalone": false,
+      "tools": ["resolve_time"],
+      "mcp_tools": []
+    },
     {
       "id": "domo-retail-data",
       "name": "Domo Retail Orders Data",
@@ -151,19 +164,7 @@
       "tools": [],
       "mcp_tools": ["DomoWholesale___domo_sql_query"]
     },
-    {
-      "id": "retail-calendar-data",
-      "name": "Retail Calendar Data Agent",
-      "description": "Retrieves Calendar Data from storage (retail) and resolves the fiscal calendar dates to actual dates.",
-      "enabled": true,
-      "origin": "client",
-      "execution": "pipeline_agent",
-      "llm_config": { "preset": "strict" },
-      "system_prompt": "prompts/retail-calendar-data-system.md",
-      "standalone": false,
-      "tools": ["resolve_time"],
-      "mcp_tools": []
-    },
+   
     {
       "id": "retail-sales-analyst",
       "name": "Retail Sales Analyst",
@@ -174,53 +175,44 @@
       "execution": "pipeline",
       "llm_config": { "preset": "precise" },
       "system_prompt": "prompts/retail-sales-analyst-system.md",
+      "response_format_schema_path": "schemas/retail-decision-schema.json",
       "tools": [],
       "pipeline": {
-        "type": "deterministic",
-        "available_agents": [],
-        "stages": [
-          {
-            "name": "fetch-data",
-            "parallel": false,
-            "sub_agents": [{ "id": "retail-sales-data" }]
-          }
+        "type": "dynamic",
+        "available_agents": [
+          { "id": "calendar-data", "relay_tool_output": true },
+          { "id": "domo-retail-sales-data", "relay_tool_output": true }
         ],
+        "stages": [],
         "synthesizer": { "id": "retail-synthesizer" }
       }
     },
-    {
-      "id": "retail-sales-data",
-      "name": "Retail Sales Data",
-      "description": "Retrieves Retail Sales Data ",
+     {
+      "id": "retail-sales-intelligence-analyst",
+      "name": "Retail Sales Intelligence Analyst",
+      "description": "descriptions/retail-sales-intelligence-description.md",
+      "execution": "pipeline",
       "enabled": true,
       "origin": "client",
-      "execution": "pipeline",
       "llm_config": { "preset": "precise" },
-      "system_prompt": "prompts/retail-sales-data-system.md",
-      "standalone": false,
+      "system_prompt": "prompts/retail-sales-intelligence-system.md",
+      "response_format_schema_path": "schemas/retail-decision-schema.json",
+      "standalone": true,
       "tools": [],
       "pipeline": {
-        "type": "deterministic",
-        "available_agents": [],
-        "stages": [
-          {
-            "name": "fetch-calendar",
-            "parallel": false,
-            "sub_agents": [
-              { "id": "retail-calendar-data", "relay_tool_output": false }
-            ]
-          },
-          {
-            "name": "fetch_data",
-            "parallel": false,
-            "sub_agents": [
-              { "id": "domo-retail-sales-data", "relay_tool_output": true }
-            ]
-          }
-        ]
+        "type": "dynamic",
+        "available_agents": [
+          { "id": "calendar-data", "relay_tool_output": true },
+          { "id": "domo-retail-sales-data", "relay_tool_output": true }
+        ],
+        "stages": [],
+        "synthesizer": { "id": "retail-synthesizer" }
+      },
+      "conversation": {
+        "default_strategy": "stateless",
+        "allowed_strategies": ["stateless", "stateful"]
       }
     },
-   
     {
       "id": "retail-synthesizer",
       "name": "Retail Synthesizer Agent",
@@ -235,19 +227,6 @@
       "response_format_schema_path": "schemas/synthesizer-schema-refs.json"
     },
     {
-      "id": "wholesale-calendar-data",
-      "name": "Wholesale Calendar Data Agent",
-      "description": "Retrieves Calendar Data from storage (wholesale) and resolves the fiscal calendar dates to actual dates.",
-      "enabled": true,
-      "origin": "client",
-      "execution": "pipeline_agent",
-      "llm_config": { "preset": "strict" },
-      "system_prompt": "prompts/wholesale-calendar-data-system.md",
-      "standalone": false,
-      "tools": ["resolve_time"],
-      "mcp_tools": []
-    },
-    {
       "id": "wholesale-sales-analyst",
       "name": "Wholesale Sales Analyst",
       "description": "descriptions/wholesale-sales-analyst-description.md",
@@ -258,51 +237,17 @@
       "llm_config": { "preset": "precise" },
       "system_prompt": "prompts/wholesale-sales-analyst-system.md",
       "tools": [],
-      "pipeline": {
-        "type": "deterministic",
-        "available_agents": [],
-        "stages": [
-          {
-            "name": "fetch-data",
-            "parallel": false,
-            "sub_agents": [{ "id": "wholesale-sales-data" }]
-          }
+       "pipeline": {
+        "type": "dynamic",
+        "available_agents": [
+          { "id": "calendar-data", "relay_tool_output": true },
+          { "id": "domo-wholesale-sales-data", "relay_tool_output": true }
         ],
+        "stages": [],
         "synthesizer": { "id": "wholesale-synthesizer" }
       }
     },
-    {
-      "id": "wholesale-sales-data",
-      "name": "Wholesale Sales Data",
-      "description": "Retrieves Wholesale Sales Data ",
-      "enabled": true,
-      "origin": "client",
-      "execution": "pipeline",
-      "llm_config": { "preset": "precise" },
-      "system_prompt": "prompts/wholesale-sales-data-system.md",
-      "standalone": false,
-      "tools": [],
-      "pipeline": {
-        "type": "deterministic",
-        "available_agents": [],
-        "stages": [
-          {
-            "name": "fetch-calendar",
-            "parallel": false,
-            "sub_agents": [
-              { "id": "wholesale-calendar-data", "relay_tool_output": false }
-            ]
-          },
-          {
-            "name": "fetch_data",
-            "parallel": false,
-            "sub_agents": [
-              { "id": "domo-wholesale-sales-data", "relay_tool_output": true }
-            ]
-          }
-        ]
-      }
-    },
+   
     {
       "id": "wholesale-synthesizer",
       "name": "Wholesale Synthesizer Agent",
