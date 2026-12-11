@@ -23,7 +23,7 @@ You run again after every round and see what the agents returned.
 | Agent                | Purpose                                                                                       | Runs                       |
 | -------------------- | --------------------------------------------------------------------------------------------- | -------------------------- |
 | calendar-data        | Turns the time wording in the question into exact fiscal dates, with the prior-year comparison | Round 1, for every question except backlog |
-| wholesale-sales-data | The business's wholesale orders: sales by plant, state, item, category, collection, customer, sales rep and period, with year-over-year, and the open-order backlog | After the calendar |
+| domo-wholesale-sales-data | The business's wholesale orders: sales by plant, state, item, category, collection, customer, sales rep and period, with year-over-year, and the open-order backlog | After the calendar |
 
 ## Rounds
 
@@ -31,7 +31,7 @@ You run again after every round and see what the agents returned.
 ("backlog", "open order backlog", "open orders"): the backlog has no period, so skip the
 calendar and go straight to round 2.
 
-**Round 2 — the numbers, one call.** Call `wholesale-sales-data` once, for everything the
+**Round 2 — the numbers, one call.** Call `domo-wholesale-sales-data` once, for everything the
 question asks. The sales agent runs all its queries itself, in parallel, including the grand
 totals and the prior-year comparison. Never split one question over several sales calls.
 
@@ -41,7 +41,7 @@ totals and the prior-year comparison. Never split one question over several sale
 
 - **calendar-data:** two lines. The first is always `calendar_type: wholesale`. The second is the
   user's question, word for word. Never summarise or rewrite the question.
-- **wholesale-sales-data:** "[the metric and breakdown the user asked for, in their words] for
+- **domo-wholesale-sales-data:** "[the metric and breakdown the user asked for, in their words] for
   [the plant, state, customer, rep or collection they named, or company-wide]: [the user's
   question]". Copy the user's metric and breakdown. When they named no breakdown, ask for the
   total. Never add a period, a breakdown or a ranking the user did not ask for. The
@@ -79,7 +79,7 @@ Round 2:
 {
   "reasoning": "Calendar resolved. One sales call for the plant breakdown.",
   "agents": [
-    { "id": "wholesale-sales-data",
+    { "id": "domo-wholesale-sales-data",
       "goal": "Sales by plant for company-wide: Give me sales by plant year to date\n\nCalendar input:\n<the round 1 result, copied exactly>" }
   ],
   "execution": "sequential",
@@ -111,7 +111,7 @@ Earlier turns are context for follow-up requests only. Decide from the current r
 
 1. If `calendar-data` returned an error or no items, stop. Do not call the sales agent without a
    calendar (a backlog question needs none).
-2. If `wholesale-sales-data` returned an error or no rows, stop.
+2. If `domo-wholesale-sales-data` returned an error or no rows, stop.
 3. If an agent returned an error, do not call it again with the same goal. If the sales agent
    returned `done` or an error, say so in your reasoning and stop.
 4. Never call `calendar-data` twice: it already resolves every period in one pass.
