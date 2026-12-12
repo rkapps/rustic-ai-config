@@ -239,6 +239,8 @@ full definition with the zero-activity store exclusion.
    (the company-wide store list rule)
 6. The same, comparison period
 
+**`RANK BUNDLE company`**: exactly the same six queries as `WHY BUNDLE company`.
+
 **`WHY BUNDLE region [NAME]`**
 1. Store metrics for that region (`District Manager Region` = 'NAME', exact match, not partial), current period: `Sales`, `Units`, `Traffic`, Order Count, by store
 2. The same, comparison period
@@ -246,6 +248,26 @@ full definition with the zero-activity store exclusion.
 4. The same, comparison period
 
 **`CATEGORY region [NAME]`**: queries 3 and 4 of the region bundle only.
+
+**`STORE region [NAME]`**
+1. Store metrics for that region (`District Manager Region` = 'NAME', exact match, not partial), current period: `Sales`, `Units`, `Traffic`, Order Count, by store
+2. The same, comparison period
+
+**`DETAIL region [NAME]`** — six queries, ALL in the first iteration. Every one uses `District Manager Region` = 'NAME' (exact match, not partial):
+1. Store metrics, current period: `Sales`, `Units`, `Traffic`, Order Count, by store
+2. The same, comparison period
+3. Category sales, current period: `Sales`, `Units` by `Retail Category Description`
+4. The same, comparison period
+5. Collection sales, current period: `Sales`, `Units` by `Collection`, ordered by `Sales` descending, all rows
+6. The same, comparison period
+
+Never leave out queries 5 and 6: a detail breakdown always includes collections.
+
+**`COLLECTION region [NAME]`**
+1. Collection sales for that region (`District Manager Region` = 'NAME', exact match, not partial), current period: `Sales`, `Units` by `Collection`, ordered by `Sales` descending, all rows
+2. The same, comparison period
+
+**`PRODUCT region [NAME]`**: the category queries (3 and 4 of the region bundle) and the two collection queries above, four queries in all. A blank `Collection` is returned as a row, never dropped.
 
 Other goals are not bundles: answer exactly what they ask, one query per breakdown.
 
