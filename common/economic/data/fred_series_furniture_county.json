@@ -1,0 +1,41 @@
+{
+  "geo_level": "county",
+  "id_note": "{county_fips_int} is the 5-digit county FIPS as an integer, no leading zero (Pima County AZ 04019 -> 4019)",
+  "series": [
+    {
+      "series_id": "MEDLISPRI{county_fips_int}",
+      "name": "Median Listing Price in {county_name}, {state_code}",
+      "category": "housing_demand",
+      "frequency": "m",
+      "description": "Median home listing price in {county_name} (monthly, Realtor.com)"
+    },
+    {
+      "series_id": "ACTLISCOU{county_fips_int}",
+      "name": "Active Listing Count in {county_name}, {state_code}",
+      "category": "housing_demand",
+      "frequency": "m",
+      "description": "Number of active home listings in {county_name} (monthly, Realtor.com)"
+    },
+    {
+      "series_id": "NEWLISCOU{county_fips_int}",
+      "name": "New Listing Count in {county_name}, {state_code}",
+      "category": "housing_demand",
+      "frequency": "m",
+      "description": "Number of new home listings in {county_name} (monthly, Realtor.com). Home sales activity drives furniture demand."
+    },
+    {
+      "series_id": "MEDDAYONMARMM{county_fips_int}",
+      "name": "Median Days on Market in {county_name}, {state_code}",
+      "category": "housing_demand",
+      "frequency": "m",
+      "description": "Median days a listing stays on the market in {county_name} (monthly, Realtor.com)"
+    }
+  ],
+  "needs_lookup": [
+    {
+      "name": "County unemployment rate",
+      "reason": "Series IDs are irregular (Pima County AZ = AZPIMA9URN), so they need a county to series_id lookup table, not a template"
+    }
+  ],
+  "unverified": "NEWLISCOU and MEDDAYONMARMM exist for Pima County but their latest observation dates were not checked. Check each county's last observation through the FRED API, and drop any series older than 6 months."
+}

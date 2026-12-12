@@ -1,4 +1,5 @@
 {
+  "geo_level": "national",
   "fred_series": [
     {
       "series_id": "RSFHFS",
@@ -78,18 +79,18 @@
       "description": "Furnishings and durable household equipment spending"
     },
     {
+      "series_id": "DFFFRC1A027NBEA",
+      "name": "Furniture and Furnishings Spending",
+      "category": "consumer_spending",
+      "frequency": "a",
+      "description": "Furniture and furnishings consumer spending (annual)"
+    },
+    {
       "series_id": "RSBMGESD",
       "name": "Building Materials, Garden Equipment and Supplies Dealers Sales",
       "category": "consumer_spending",
       "frequency": "m",
       "description": "Monthly sales at building materials, garden equipment and supplies dealers"
-    },
-    {
-      "series_id": "DFFFRC1A027NBEA",
-      "name": "Furniture and Furnishings Spending (annual)",
-      "category": "consumer_spending",
-      "frequency": "a",
-      "description": "Annual consumer spending on furniture and furnishings"
     }
   ]
 }

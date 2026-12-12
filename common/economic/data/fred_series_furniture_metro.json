@@ -1,0 +1,27 @@
+{
+  "geo_level": "metro",
+  "id_note": "SMU + {series_state_fips} + {cbsa_code} + 42000000 + 01. series_state_fips is the state of the metro's principal city, NOT the store's state (Washington metro = 11, Philadelphia = 42). Resolved per store in bassett-stores-v2.json as metro_series_id.",
+  "series": [
+    {
+      "series_id": "SMU{series_state_fips}{cbsa_code}4200000001",
+      "name": "Retail Trade Employment in {metro_name}",
+      "category": "consumer_spending",
+      "frequency": "m",
+      "description": "All employees in retail trade in {metro_name} (monthly, thousands, not seasonally adjusted). Furniture-retailer detail is not published for metros, so total retail is the local proxy."
+    },
+    {
+      "series_id": "{metro_unemployment_code}",
+      "name": "Unemployment Rate in {metro_name}",
+      "category": "consumer_health",
+      "frequency": "m",
+      "description": "Unemployment rate in {metro_name} (monthly). IDs are a 4-letter abbreviation + 3 digits + UR (smoothed seasonally adjusted) or URN (not seasonally adjusted). The first digit is an arbitrary disambiguator (AUST448, DALL148, PHOE004), so the ID cannot be built; it is looked up per store."
+    }
+  ],
+  "unverified": "Only Tucson (SMU04460604200000001) is confirmed. Metros marked metro_confidence 'check' are published by BLS as metropolitan divisions, with a different area code. Confirm each series_id and its latest observation through the FRED API, and fall back to the state series if missing or older than 6 months.",
+  "needs_lookup": [
+    {
+      "name": "Metro unemployment rate",
+      "reason": "Not derivable from state FIPS. See bassett-stores-v2.json metro_unemployment_series_id; stores marked lookup_needed still need the ID from FRED."
+    }
+  ]
+}

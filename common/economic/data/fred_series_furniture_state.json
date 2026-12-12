@@ -14,6 +14,41 @@
       "category": "consumer_spending",
       "frequency": "m",
       "description": "Year-over-year percent change in retail sales at furniture and home furnishings stores in {state_name} (monthly, Census experimental state estimate)"
+    },
+    {
+      "series_id": "SMU{state_fips}000004244900001",
+      "name": "Furniture, Electronics and Appliance Retail Employment in {state_name}",
+      "category": "furniture_industry",
+      "frequency": "m",
+      "description": "All employees at furniture, home furnishings, electronics and appliance retailers in {state_name} (monthly, thousands, not seasonally adjusted). Fallback when the furniture-only series 4244910001 is not published for the state."
+    },
+    {
+      "series_id": "{state_code}UR",
+      "name": "Unemployment Rate in {state_name}",
+      "category": "consumer_health",
+      "frequency": "m",
+      "description": "Unemployment rate in {state_name} (monthly, seasonally adjusted)"
+    },
+    {
+      "series_id": "{state_code}BPPRIV",
+      "name": "Building Permits in {state_name}",
+      "category": "housing",
+      "frequency": "m",
+      "description": "New private housing units authorized by building permits in {state_name} (monthly, not seasonally adjusted)"
+    },
+    {
+      "series_id": "{state_code}STHPI",
+      "name": "House Price Index in {state_name}",
+      "category": "housing",
+      "frequency": "q",
+      "description": "All-transactions house price index for {state_name} (quarterly)"
+    },
+    {
+      "series_id": "SMS{state_fips}000004200000001",
+      "name": "Retail Trade Employment in {state_name}",
+      "category": "consumer_spending",
+      "frequency": "m",
+      "description": "All employees in retail trade in {state_name} (monthly, thousands, seasonally adjusted)"
     }
   ]
 }

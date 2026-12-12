@@ -1,0 +1,359 @@
+[
+ {
+  "id": "01",
+  "state_code": "AL",
+  "state_name": "Alabama",
+  "state_fips": "01",
+  "geoid": "01000"
+ },
+ {
+  "id": "02",
+  "state_code": "AK",
+  "state_name": "Alaska",
+  "state_fips": "02",
+  "geoid": "02000"
+ },
+ {
+  "id": "04",
+  "state_code": "AZ",
+  "state_name": "Arizona",
+  "state_fips": "04",
+  "geoid": "04000"
+ },
+ {
+  "id": "05",
+  "state_code": "AR",
+  "state_name": "Arkansas",
+  "state_fips": "05",
+  "geoid": "05000"
+ },
+ {
+  "id": "06",
+  "state_code": "CA",
+  "state_name": "California",
+  "state_fips": "06",
+  "geoid": "06000"
+ },
+ {
+  "id": "08",
+  "state_code": "CO",
+  "state_name": "Colorado",
+  "state_fips": "08",
+  "geoid": "08000"
+ },
+ {
+  "id": "09",
+  "state_code": "CT",
+  "state_name": "Connecticut",
+  "state_fips": "09",
+  "geoid": "09000"
+ },
+ {
+  "id": "10",
+  "state_code": "DE",
+  "state_name": "Delaware",
+  "state_fips": "10",
+  "geoid": "10000"
+ },
+ {
+  "id": "11",
+  "state_code": "DC",
+  "state_name": "District of Columbia",
+  "state_fips": "11",
+  "geoid": "11000"
+ },
+ {
+  "id": "12",
+  "state_code": "FL",
+  "state_name": "Florida",
+  "state_fips": "12",
+  "geoid": "12000"
+ },
+ {
+  "id": "13",
+  "state_code": "GA",
+  "state_name": "Georgia",
+  "state_fips": "13",
+  "geoid": "13000"
+ },
+ {
+  "id": "15",
+  "state_code": "HI",
+  "state_name": "Hawaii",
+  "state_fips": "15",
+  "geoid": "15000"
+ },
+ {
+  "id": "16",
+  "state_code": "ID",
+  "state_name": "Idaho",
+  "state_fips": "16",
+  "geoid": "16000"
+ },
+ {
+  "id": "17",
+  "state_code": "IL",
+  "state_name": "Illinois",
+  "state_fips": "17",
+  "geoid": "17000"
+ },
+ {
+  "id": "18",
+  "state_code": "IN",
+  "state_name": "Indiana",
+  "state_fips": "18",
+  "geoid": "18000"
+ },
+ {
+  "id": "19",
+  "state_code": "IA",
+  "state_name": "Iowa",
+  "state_fips": "19",
+  "geoid": "19000"
+ },
+ {
+  "id": "20",
+  "state_code": "KS",
+  "state_name": "Kansas",
+  "state_fips": "20",
+  "geoid": "20000"
+ },
+ {
+  "id": "21",
+  "state_code": "KY",
+  "state_name": "Kentucky",
+  "state_fips": "21",
+  "geoid": "21000"
+ },
+ {
+  "id": "22",
+  "state_code": "LA",
+  "state_name": "Louisiana",
+  "state_fips": "22",
+  "geoid": "22000"
+ },
+ {
+  "id": "23",
+  "state_code": "ME",
+  "state_name": "Maine",
+  "state_fips": "23",
+  "geoid": "23000"
+ },
+ {
+  "id": "24",
+  "state_code": "MD",
+  "state_name": "Maryland",
+  "state_fips": "24",
+  "geoid": "24000"
+ },
+ {
+  "id": "25",
+  "state_code": "MA",
+  "state_name": "Massachusetts",
+  "state_fips": "25",
+  "geoid": "25000"
+ },
+ {
+  "id": "26",
+  "state_code": "MI",
+  "state_name": "Michigan",
+  "state_fips": "26",
+  "geoid": "26000"
+ },
+ {
+  "id": "27",
+  "state_code": "MN",
+  "state_name": "Minnesota",
+  "state_fips": "27",
+  "geoid": "27000"
+ },
+ {
+  "id": "28",
+  "state_code": "MS",
+  "state_name": "Mississippi",
+  "state_fips": "28",
+  "geoid": "28000"
+ },
+ {
+  "id": "29",
+  "state_code": "MO",
+  "state_name": "Missouri",
+  "state_fips": "29",
+  "geoid": "29000"
+ },
+ {
+  "id": "30",
+  "state_code": "MT",
+  "state_name": "Montana",
+  "state_fips": "30",
+  "geoid": "30000"
+ },
+ {
+  "id": "31",
+  "state_code": "NE",
+  "state_name": "Nebraska",
+  "state_fips": "31",
+  "geoid": "31000"
+ },
+ {
+  "id": "32",
+  "state_code": "NV",
+  "state_name": "Nevada",
+  "state_fips": "32",
+  "geoid": "32000"
+ },
+ {
+  "id": "33",
+  "state_code": "NH",
+  "state_name": "New Hampshire",
+  "state_fips": "33",
+  "geoid": "33000"
+ },
+ {
+  "id": "34",
+  "state_code": "NJ",
+  "state_name": "New Jersey",
+  "state_fips": "34",
+  "geoid": "34000"
+ },
+ {
+  "id": "35",
+  "state_code": "NM",
+  "state_name": "New Mexico",
+  "state_fips": "35",
+  "geoid": "35000"
+ },
+ {
+  "id": "36",
+  "state_code": "NY",
+  "state_name": "New York",
+  "state_fips": "36",
+  "geoid": "36000"
+ },
+ {
+  "id": "37",
+  "state_code": "NC",
+  "state_name": "North Carolina",
+  "state_fips": "37",
+  "geoid": "37000"
+ },
+ {
+  "id": "38",
+  "state_code": "ND",
+  "state_name": "North Dakota",
+  "state_fips": "38",
+  "geoid": "38000"
+ },
+ {
+  "id": "39",
+  "state_code": "OH",
+  "state_name": "Ohio",
+  "state_fips": "39",
+  "geoid": "39000"
+ },
+ {
+  "id": "40",
+  "state_code": "OK",
+  "state_name": "Oklahoma",
+  "state_fips": "40",
+  "geoid": "40000"
+ },
+ {
+  "id": "41",
+  "state_code": "OR",
+  "state_name": "Oregon",
+  "state_fips": "41",
+  "geoid": "41000"
+ },
+ {
+  "id": "42",
+  "state_code": "PA",
+  "state_name": "Pennsylvania",
+  "state_fips": "42",
+  "geoid": "42000"
+ },
+ {
+  "id": "44",
+  "state_code": "RI",
+  "state_name": "Rhode Island",
+  "state_fips": "44",
+  "geoid": "44000"
+ },
+ {
+  "id": "45",
+  "state_code": "SC",
+  "state_name": "South Carolina",
+  "state_fips": "45",
+  "geoid": "45000"
+ },
+ {
+  "id": "46",
+  "state_code": "SD",
+  "state_name": "South Dakota",
+  "state_fips": "46",
+  "geoid": "46000"
+ },
+ {
+  "id": "47",
+  "state_code": "TN",
+  "state_name": "Tennessee",
+  "state_fips": "47",
+  "geoid": "47000"
+ },
+ {
+  "id": "48",
+  "state_code": "TX",
+  "state_name": "Texas",
+  "state_fips": "48",
+  "geoid": "48000"
+ },
+ {
+  "id": "49",
+  "state_code": "UT",
+  "state_name": "Utah",
+  "state_fips": "49",
+  "geoid": "49000"
+ },
+ {
+  "id": "50",
+  "state_code": "VT",
+  "state_name": "Vermont",
+  "state_fips": "50",
+  "geoid": "50000"
+ },
+ {
+  "id": "51",
+  "state_code": "VA",
+  "state_name": "Virginia",
+  "state_fips": "51",
+  "geoid": "51000"
+ },
+ {
+  "id": "53",
+  "state_code": "WA",
+  "state_name": "Washington",
+  "state_fips": "53",
+  "geoid": "53000"
+ },
+ {
+  "id": "54",
+  "state_code": "WV",
+  "state_name": "West Virginia",
+  "state_fips": "54",
+  "geoid": "54000"
+ },
+ {
+  "id": "55",
+  "state_code": "WI",
+  "state_name": "Wisconsin",
+  "state_fips": "55",
+  "geoid": "55000"
+ },
+ {
+  "id": "56",
+  "state_code": "WY",
+  "state_name": "Wyoming",
+  "state_fips": "56",
+  "geoid": "56000"
+ }
+]

@@ -1,0 +1,117 @@
+{
+  "geo_level": "national",
+  "fred_series": [
+    {
+      "series_id": "CPIAUCSL",
+      "name": "Consumer Price Index",
+      "category": "consumer_health",
+      "frequency": "m",
+      "description": "Consumer price index for all urban consumers, US city average (monthly)"
+    },
+    {
+      "series_id": "CUSR0000SAF11",
+      "name": "CPI Food at Home",
+      "category": "consumer_health",
+      "frequency": "m",
+      "description": "CPI for food at home, grocery price inflation (monthly, seasonally adjusted)"
+    },
+    {
+      "series_id": "DSPIC96",
+      "name": "Real Disposable Personal Income",
+      "category": "consumer_health",
+      "frequency": "m",
+      "description": "Real disposable personal income (monthly)"
+    },
+    {
+      "series_id": "PCE",
+      "name": "Personal Consumption Expenditures",
+      "category": "consumer_health",
+      "frequency": "m",
+      "description": "Total personal consumption expenditures (monthly)"
+    },
+    {
+      "series_id": "PCEDG",
+      "name": "Durable Goods Spending",
+      "category": "consumer_spending",
+      "frequency": "m",
+      "description": "Personal consumption expenditures on durable goods (monthly)"
+    },
+    {
+      "series_id": "PSAVERT",
+      "name": "Personal Saving Rate",
+      "category": "consumer_health",
+      "frequency": "m",
+      "description": "Personal saving as a percent of disposable personal income (monthly)"
+    },
+    {
+      "series_id": "UMCSENT",
+      "name": "Consumer Sentiment",
+      "category": "consumer_health",
+      "frequency": "m",
+      "description": "University of Michigan consumer sentiment index (monthly)"
+    },
+    {
+      "series_id": "UNRATE",
+      "name": "Unemployment Rate",
+      "category": "consumer_health",
+      "frequency": "m",
+      "description": "US unemployment rate (monthly)"
+    },
+    {
+      "series_id": "RSAFS",
+      "name": "Retail Sales",
+      "category": "consumer_spending",
+      "frequency": "m",
+      "description": "Advance retail sales, retail trade and food services (monthly)"
+    },
+    {
+      "series_id": "RSFSXMV",
+      "name": "Retail Sales Excluding Motor Vehicles",
+      "category": "consumer_spending",
+      "frequency": "m",
+      "description": "Advance retail sales, retail trade and food services excluding motor vehicle and parts dealers (monthly)"
+    },
+    {
+      "series_id": "HOUST",
+      "name": "Housing Starts",
+      "category": "housing",
+      "frequency": "m",
+      "description": "Housing starts, new residential construction (monthly)"
+    },
+    {
+      "series_id": "PERMIT",
+      "name": "Building Permits",
+      "category": "housing",
+      "frequency": "m",
+      "description": "Building permits issued for new housing units (monthly)"
+    },
+    {
+      "series_id": "HPIPONM226S",
+      "name": "House Price Index",
+      "category": "housing",
+      "frequency": "m",
+      "description": "Purchase-only house price index for the US, a gauge of housing wealth and demand (monthly)"
+    },
+    {
+      "series_id": "EXHOSLUSM495S",
+      "name": "Existing Home Sales",
+      "category": "housing",
+      "frequency": "m",
+      "description": "Existing home sales, a driver of furniture demand (monthly)"
+    },
+    {
+      "series_id": "MORTGAGE30US",
+      "name": "30-Year Mortgage Rate",
+      "category": "housing",
+      "frequency": "w",
+      "description": "Average 30-year fixed mortgage rate (weekly)"
+    },
+    {
+      "series_id": "RHORUSQ156N",
+      "name": "Homeownership Rate",
+      "category": "housing",
+      "frequency": "q",
+      "description": "Homeownership rate (quarterly)"
+    }
+  ]
+}
