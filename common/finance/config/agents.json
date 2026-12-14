@@ -79,7 +79,7 @@
       "description": "Returns a list of tickers based on the user prompt",
       "enabled": true,
       "origin": "system",
-      "llm_config": { "preset": "balanced" },
+      "llm_config": { "preset": "strict" },
       "execution": "pipeline_agent",
       "system_prompt": "prompts/finance-ticker-resolver-system.md",
       "standalone": false,
