@@ -49,6 +49,41 @@
       "category": "consumer_spending",
       "frequency": "m",
       "description": "All employees in retail trade in {state_name} (monthly, thousands, seasonally adjusted)"
+    },
+    {
+      "series_id": "{state_code}OTOT",
+      "name": "Total Personal Income in {state_name}",
+      "category": "consumer_health",
+      "frequency": "q",
+      "description": "Total personal income in {state_name} (quarterly, millions of dollars, seasonally adjusted annual rate)"
+    },
+    {
+      "series_id": "{state_code}NQGSP",
+      "name": "Gross Domestic Product in {state_name}",
+      "category": "consumer_health",
+      "frequency": "q",
+      "description": "All-industry GDP of {state_name} (quarterly, millions of dollars, seasonally adjusted annual rate)"
+    },
+    {
+      "series_id": "{state_code}RETAILNQGSP",
+      "name": "Retail Trade GDP in {state_name}",
+      "category": "consumer_spending",
+      "frequency": "q",
+      "description": "GDP (value added) of retail trade in {state_name} (quarterly, millions of dollars, seasonally adjusted annual rate)"
+    },
+    {
+      "series_id": "SMU{state_fips}000003133700001",
+      "name": "Furniture Manufacturing Employment in {state_name}",
+      "category": "furniture_industry",
+      "frequency": "m",
+      "description": "All employees in furniture and related product manufacturing in {state_name} (monthly, thousands, not seasonally adjusted). Not published for every state."
+    },
+    {
+      "series_id": "{state_code}FURNMANNGSP",
+      "name": "Furniture Manufacturing GDP in {state_name}",
+      "category": "furniture_industry",
+      "frequency": "a",
+      "description": "GDP (value added) of furniture and related product manufacturing in {state_name} (annual, millions of dollars). Not published for every state."
     }
   ]
 }

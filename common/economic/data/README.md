@@ -8,23 +8,19 @@ Reference data for the economic ("why") agent, shared by all clients. These file
 
 ### FRED series
 
-| File | Level | Contents |
-| --- | --- | --- |
-| `general-fred-series.json` | National | 16 general economy series: prices, income, spending, sentiment, housing, mortgage rate |
-| `furniture-fred-series.json` | National | 12 furniture-industry series: store sales, inventories, employment, PPI, production, spending |
-| `furniture-state-fred-series.json` | State | 7 series as templates, expanded for each state |
-| `furniture-county-fred-series.json` | County | 4 housing series as templates, expanded for each county |
-| `furniture-metro-fred-series.json` | Metro (MSA) | Retail trade jobs (template) and unemployment (lookup) |
+- `general-fred-series.json`: national, 16 general economy series.
+- `furniture-fred-series.json`: national, 12 furniture-industry series.
+- `furniture-state-fred-series.json`: state, 12 templates.
+- `furniture-county-fred-series.json`: county, 4 housing templates.
+- `furniture-metro-fred-series.json`: metro, retail trade jobs (template) and unemployment (lookup).
 
 Older files kept for reference: `common-fred-series.json` (previous general list) and `common-state-fred-series.json` (its four series are also in the furniture state file).
 
 ### Geography
 
-| File | Contents |
-| --- | --- |
-| `geo_states.json` | 51 states: `id`, `state_code`, `state_name`, `state_fips`, `geoid` |
-| `geo_counties.json` | 3,143 counties: `id`, `county_fips`, `county_name`, `state_code`, `state_fips` |
-| `geo_regions.json` | Census-style regions (northeast, midwest, south, west) and `national`, each with a `state_fips` list |
+- `geo_states.json`: 51 states (`id`, `state_code`, `state_name`, `state_fips`, `geoid`).
+- `geo_counties.json`: 3,143 counties (`id`, `county_fips`, `county_name`, `state_code`, `state_fips`).
+- `geo_regions.json`: Census-style regions and `national`, each with a `state_fips` list.
 
 ## Series templates
 
