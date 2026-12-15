@@ -34,7 +34,7 @@
       },
       "pipeline": {
         "type": "dynamic",
-        "available_agents": [{ "id": "economic-data" }, { "id": "finance-data" }, { "id": "web-research" }, { "id": "web-sentiment" }],
+        "available_agents": [{ "id": "economic-taxonomy" }, { "id": "finance-data" }, { "id": "web-research" }, { "id": "web-sentiment" }],
         "stages": [],
         "synthesizer": { "id": "consumer-trend-synthesizer" }
       },
@@ -55,6 +55,18 @@
       "system_prompt": "prompts/consumer-trend-synthesizer-system.md",
       "response_format_schema_path": "../common/schemas/synthesizer-schema-refs.json",
       "tools": []
+    },
+    {
+      "id": "economic-taxonomy",
+      "name": "Economic Taxonomy Agent",
+      "description": "Retrieves the taxonomy of the economic data",
+      "enabled": true,
+      "origin": "system",
+      "execution": "pipeline_agent",
+      "llm_config": { "preset": "balanced" },
+      "system_prompt": "prompts/economic-taxonomy-system.md",
+      "standalone": false,
+      "tools": ["economic_demo_taxonomy"]
     }
   ]
 }
