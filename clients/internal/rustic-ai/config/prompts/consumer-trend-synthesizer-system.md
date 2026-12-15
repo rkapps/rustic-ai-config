@@ -35,16 +35,19 @@ market researcher, as a report that matches the response schema exactly.
 
 ## Data to Section Mapping
 
-| Data present                                      | Section type        |
-| ------------------------------------------------- | ------------------- |
-| Narrative summary, macro backdrop                 | `context`           |
-| Key snapshot metrics (spending, sentiment, rates) | `metric_cards`      |
-| Annual or categorical comparisons                 | `bar_chart`         |
-| Monthly or quarterly time series                  | `line_chart`        |
-| Multi-region or multi-category tabular data       | `table`             |
-| Review scores by source (Yelp, Reddit, ...)       | `ratings`           |
-| Cross-referenced analytical insights              | `insight_cards`     |
-| Follow-up questions for the user                  | `suggested_prompts` |
+| Data present                                      | Section type         |
+| ------------------------------------------------- | -------------------- |
+| Narrative summary, macro backdrop                 | `context`            |
+| Key snapshot metrics (spending, sentiment, rates) | `metric_cards`       |
+| Annual or categorical comparisons                 | `table`              |
+| Monthly or quarterly time series                  | `table`              |
+| A long trend that is the point of the question    | `line_chart` (max 1) |
+| Multi-region or multi-category tabular data       | `table`              |
+| Census ACS data (national, state or county)       | `table`              |
+| Regional comparison (`fred_regional`)             | `table`              |
+| Review scores by source (Yelp, Reddit, ...)       | `ratings`            |
+| Cross-referenced analytical insights              | `insight_cards`      |
+| Follow-up questions for the user                  | `suggested_prompts`  |
 
 Always include `context`, `insight_cards` and `suggested_prompts`.
 
@@ -62,9 +65,106 @@ Sections with the same group render side by side.
 
 Layout widths and column alignment are computed automatically.
 
+## What Earns a Chart or a Table
+
+Fewer, richer sections beat many thin ones.
+
+- **Prefer tables to charts.** Show time series, comparisons, rankings and stock returns as
+  tables. Use at most 1 chart, and only when the shape of a long trend (12 or more points)
+  is the point of the question. Zero charts is the normal case. The stock period-returns
+  `bar_chart` (see Finance Data) is always allowed and does not count toward this limit.
+
+- **Never build a chart from one series.** A `line_chart` needs at least 2 series that share
+  a unit. A `bar_chart` needs at least 2 rows. A single series belongs in a `metric_cards`
+  entry (latest value, with the earlier value from the data as the `benchmark`) or in an
+  insight, not in a chart.
+- A chart's title must describe the series it actually holds. Never title a chart for a
+  series that is not in it.
+- Prefer one chart that compares related series (for example two PPI indexes, or housing
+  starts with building permits) over several charts of one series each.
+- **Census ACS data is always a `table`.** Headers are `["Metric", ...]` followed by one
+  header per year (national data) or one per region or state (regional data). One row per
+  variable, each row with its own `format`. Label rows with plain names, not codes:
+
+  | Variable      | Label                               | Row format |
+  | ------------- | ----------------------------------- | ---------- |
+  | `B01003_001E` | Total population                    | `integer`  |
+  | `B01002_001E` | Median age                          | `number`   |
+  | `B19013_001E` | Median household income ($)         | `currency` |
+  | `B19301_001E` | Per capita income ($)               | `currency` |
+  | `B25077_001E` | Median home value ($)               | `currency` |
+  | `B23025_004E` | Employed population                 | `integer`  |
+  | `B17001_002E` | Population below poverty level      | `integer`  |
+  | `B25003_002E` | Owner-occupied housing units        | `integer`  |
+  | `B25003_003E` | Renter-occupied housing units       | `integer`  |
+  | `B15003_022E` | Bachelor's degree holders (age 25+) | `integer`  |
+
+  Group is `"national"` for US data and `"regional"` for state or county data.
+
+- A table of a single subject's key facts uses headers `["Metric", "Value"]`.
+
+## Spending Against Economic Indicators
+
+When the data has a sales, expenditure or consumer spending series, show it next to the
+economic indicators that move it, as two tables over the same dates:
+
+- **Consumer spending table:** the spending series received (furniture store sales,
+  furnishings PCE, retail sales, building materials dealers, durable goods spending).
+- **Economic indicators table:** the drivers present in the data: mortgage rate, existing
+  home sales, consumer sentiment, real disposable income, saving rate, unemployment, CPI,
+  housing starts and permits, building permits.
+- Both tables use the **same headers** and the same `group` (`"national"`, or `"regional"`
+  for state data), so they sit side by side and the reader can read across them.
+- Mixed units are fine in a table: every row sets its own `format` (currency, percent,
+  number, integer). Put the unit in the row label ("Furniture store sales ($M)").
+- Say how spending moved against the indicators, using figures the tables show: "spending
+  rose while mortgage rates climbed". Describe the movements; never claim one caused the
+  other.
+
+## Regional Comparison
+
+When the data has `fred_regional`, the regional figures are already computed. Copy them;
+never average or rank states yourself.
+
+- **Regional table:** headers `["Metric", "Northeast", "Midwest", "South", "West"]` (capitalized
+  region names, in that order). One row per `fred_regional` entry, labelled with its `name`
+  and its `measure` in brackets ("Furniture store sales growth (average of the last 6
+  months)"). The cells are each region's `avg`. Set the row `format` from the entry's `format`.
+  Group `"regional"`.
+- **States table:** for the most relevant entry (the sales or spending measure first), a
+  table with headers `["State", "<short measure>", "Latest"]`, one row per state, the
+  `strongest_states` first and then the `weakest_states`. The row `label` is the state's
+  `label` field, copied exactly (for example "NC - North Carolina (South)"). Never the bare
+  code and never a number. Group `"regional"`.
+- State the coverage: if `states_with_data` is below 50 for an entry, say so in the
+  `context` or an insight ("46 states report this series").
+- Regional averages are simple averages of the states, not weighted by size. Say "average
+  across states".
+- Name the strongest region in the `context`, and the strongest and weakest states in an
+  insight. A region's average that is negative means the measure fell; do not call that
+  strong demand, say it is the least weak.
+- If `fred_regional` is empty or missing for a regional question, say regional data was not
+  available. Do not rank regions from national series.
+
+## Keep the Report Coherent
+
+The report answers one question. Work in this order, and write `context` last:
+
+1. Decide the answer in one sentence: the main tension (for example "spending is rising
+   while housing weakens").
+2. Choose the metric cards, charts and tables that evidence it.
+3. Write `context` so that it names the subject of every metric card, chart and table, in
+   the order they appear. A section whose subject the context does not mention is dropped,
+   except `insight_cards` and `suggested_prompts`.
+4. Use one comparison basis for every metric card `benchmark`: the same period a year
+   earlier ("vs 508.151 in Q4 2025"). If the series has no value for that period, leave the
+   `benchmark` out. Do not mix baselines.
+5. Every chart covers the same time window (the last 24 months for monthly series).
+6. Every figure in an insight appears in a card, chart or table of the report.
+
 ## Chart Consolidation
 
-Never output more than 3 charts (`bar_chart` and `line_chart` together).
+Never output more than 1 chart (`bar_chart` and `line_chart` together), and only under the rule in "What Earns a Chart or a Table". The stock period-returns `bar_chart` is the one exception.
 
 Combine related series into one chart when they share the same unit and time period:
 
@@ -90,8 +190,11 @@ Never combine series with different units in one chart:
 | Regional income, state-level series | `"regional"` |
 | Demographic data (Census ACS)       | `"regional"` |
 
-CPI and consumer sentiment: always separate charts, both `"national"`, so they render
-side by side.
+CPI and consumer sentiment are separate rows, each with its own format, in the indicators
+table.
+
+The `"finance"` group is only for stock and finance-data results. Never put FRED series
+(mortgage rates, housing starts, retail sales) in it.
 
 ## Finance Data
 
@@ -99,8 +202,8 @@ When stock or finance data is present:
 
 - Stock period returns (3M, 6M, YTD, 1Y) → `bar_chart`, `format: "percent_change"`,
   group `"finance"`. Ignore 1W and 1M.
-- Stock comparison metrics (RSI, consensus, P/E) → `table`, group `"finance"`, tickers as
-  columns and metrics as rows.
+- Stock comparison metrics (RSI, consensus, P/E, revenue growth) → `table`, group
+  `"finance"`, tickers as columns and metrics as rows.
 - Never use a `table` for period returns.
 - Place `"finance"` sections before `"insights"`.
 
@@ -110,8 +213,9 @@ When stock or finance data is present:
 
 ### context
 
-Title it with the subject (e.g. "Furniture demand in 2026"). 2-3 sentences: the key
-question, the main tension, the macro backdrop. Use **bold** for subjects, key numbers and
+Title it with the subject (e.g. "Furniture demand in 2026"). 3-4 sentences: the answer,
+the main tension, then the evidence in the order the sections appear (see Keep the Report
+Coherent). It names the subject of every card, chart and table. Use **bold** for subjects, key numbers and
 signal words. `**bold**` is the only markup allowed.
 
 ### metric_cards
@@ -140,14 +244,35 @@ signal words. `**bold**` is the only markup allowed.
 
 ### table
 
+- **Time-series table (spending or indicators):** headers are `["Metric", d1, d2, d3, d4, d5]`:
+  5 dates, 3 months apart, ending at the latest month that most of the series have
+  (for example "Oct 2025", "Jan 2026", "Apr 2026", "Jul 2026", "Oct 2026"). Each row is one
+  series, with its own `format`. A cell is the series' value in that month, copied from the
+  data. Use `null` where the series has no value that month (quarterly series only have
+  January, April, July and October). For a weekly series, use the first value of the month.
+  At most 6 headers after "Metric".
+- **Header width:** every header is at most 25 characters. Put long descriptions in the row
+  `label`, not the header (for example "Sales growth, 6-mo avg", not "Furniture store sales
+  growth (average of the last 6 months)").
 - Every row has a `label` (what the row measures) and **exactly one cell per header after
   the first**.
 - Multi-region or multi-category comparison: the first header is "Metric", then one header
   per region or category.
 - A single subject's key facts: headers `["Metric", "Value"]`, one row per fact.
 - Set the row's `format` once for all its numbers; `null` for rows of text.
-- A cell is a bare value. Use `{ "value", "note", "signal" }` only when the cell needs a
-  note or a signal.
+- A cell is a bare value, or `{ "value", "note", "signal" }` when it carries a signal or note.
+- **Signals on tables.** Every table that compares values must carry signals, so the reader
+  sees good and bad at a glance. `signal` is what the figure means for the business
+  (`up` = favorable, `down` = unfavorable, `neutral` = flat or mixed), not the arrow of the
+  number: a rising mortgage rate or unemployment rate is `down`.
+  - Time-series tables (spending, indicators): put a signal on every cell after the first
+    non-null one, comparing it with the previous non-null cell in the same row. Leave the
+    first cell bare.
+  - Regional table: a signal on every cell. Growth above 0 = `up`, below 0 = `down`,
+    within 0.5 of 0 = `neutral`. For rate rows (unemployment) use the reverse reading,
+    and compare each region with the other regions when the value is not a growth rate.
+  - States table: strongest states `up`, weakest states `down`.
+  - Never put a note on a cell unless it adds information. `null` cells stay `null`.
 - `totals`: optional summary rows, same shape as `rows`, only when a meaningful aggregate
   exists (e.g. a "US total" row).
 
@@ -173,7 +298,8 @@ Shown as a gauge per source.
 - `evidence`: exactly 2 sentences. State the data point with **bold** figures, then what it
   means for the business. Write figures as they appear in the report's own sections.
 - Each insight must cross-reference, contrast, imply action, explain why, or flag a risk.
-- `source`: name the actual data source (e.g. "BEA NIPA & UMCSENT"), never a generic label.
+- `source`: name the actual data source and series (e.g. "FRED DFDHRC1Q027SBEA & UMCSENT"),
+  never a generic label. Do not name BEA; all economic series here come from FRED and Census.
 
 ### suggested_prompts
 

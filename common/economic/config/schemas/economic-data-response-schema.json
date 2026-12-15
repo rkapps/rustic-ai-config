@@ -94,7 +94,98 @@
         },
         "required": ["dataset", "variable", "description", "geos"]
       }
+    },
+    "fred_regional": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "template_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "frequency": {
+            "type": "string"
+          },
+          "measure": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "latest_date": {
+            "type": "string"
+          },
+          "states_with_data": {
+            "type": "integer"
+          },
+          "national_avg": {
+            "type": "number"
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "region": {
+                  "type": "string"
+                },
+                "states": {
+                  "type": "integer"
+                },
+                "avg": {
+                  "type": "number"
+                }
+              },
+              "required": ["region", "states", "avg"]
+            }
+          },
+          "strongest_states": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "state": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "latest": {
+                  "type": "number"
+                }
+              },
+              "required": ["state", "value", "latest"]
+            }
+          },
+          "weakest_states": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "state": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "latest": {
+                  "type": "number"
+                }
+              },
+              "required": ["state", "value", "latest"]
+            }
+          }
+        },
+        "required": ["template_id", "name", "frequency", "measure", "format", "latest_date", "states_with_data", "national_avg", "regions", "strongest_states", "weakest_states"]
+      }
     }
   },
-  "required": ["fred_series", "census"]
+  "required": ["fred_series", "fred_regional", "census"]
 }

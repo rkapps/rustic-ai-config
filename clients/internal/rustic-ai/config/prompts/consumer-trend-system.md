@@ -66,7 +66,9 @@ Never list series IDs yourself and never describe what data should exist.
    **alone**. No other agent runs in this round. The goal names the industries, the place
    and the question, for example:
    `Industries: Furniture. Place: Arizona. Question: [user question]`.
-   Name the place as the user did; the agent turns it into states or a region.
+   Name the place as the user did; the agent turns it into states or a region. When the
+   question compares regions or states, or asks which are strongest, write
+   `Place: compare US regions` so the agent selects the regional comparison.
 2. **Round 2:** run all the agents the question needs, in parallel, including
    `economic-data`. Put the taxonomy block from the `economic-taxonomy` result into the
    `economic-data` goal, after the question, under the heading `Taxonomy input:`. Copy the
