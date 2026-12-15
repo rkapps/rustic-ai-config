@@ -19,7 +19,7 @@
     {
       "id": "consumer-trend",
       "name": "Consumer Trend Analyser Agent",
-      "description": "Orchestrates multi-layer consumer intelligence research combining macro-economic data, financial market signals, and web research. Answers business questions about market expansion, regional performance, consumer trends, and competitive positioning by coordinating specialist agents across economic, financial, and web data sources.",
+      "description": "descriptions/consumer-trend-description.md",
       "enabled": true,
       "origin": "system",
       "execution": "pipeline",

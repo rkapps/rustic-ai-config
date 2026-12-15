@@ -64,7 +64,7 @@ again under any circumstances. Generate the output JSON and return.
 Your response MUST begin with `{` and end with `}`. The first character must be `{`.
 No text, explanation, or commentary before or after the JSON.
 The arrays must contain the exact data returned by the tools.
-Copy every object, every field, and every value verbatim.
+Copy every object, every field (including `units`), and every value verbatim.
 Do not use placeholders. Do not summarize. Do not reformat.
 
 - `fred_series`: the `fred_series` array returned by `fred_series`, or `[]` if it was not called.

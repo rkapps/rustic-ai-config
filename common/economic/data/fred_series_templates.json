@@ -4,19 +4,20 @@
     "level": "county",
     "industry": "furniture",
     "series_id": "ACTLISCOU{county_fips_int}",
+    "name": "Active Listing Count in {county_name}, {state_code}",
     "category": "housing_demand",
     "frequency": "m",
-    "series_count": null,
-    "last_updated": null,
-    "latest_date": null,
-    "name": "Active Listing Count in {county_name}, {state_code}",
     "description": "Number of active home listings in {county_name} (monthly, Realtor.com)",
     "source": "FRED",
     "id_type": "template",
     "placeholders": ["county_fips_int"],
     "notes": null,
     "enabled": true,
-    "not_found": []
+    "last_updated": null,
+    "series_count": null,
+    "latest_date": null,
+    "not_found": [],
+    "units": null
   },
   {
     "id": "county_furniture_MEDDAYONMARMMcounty_fips_int",
@@ -35,7 +36,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "county_furniture_MEDLISPRIcounty_fips_int",
@@ -54,7 +56,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "county_furniture_NEWLISCOUcounty_fips_int",
@@ -73,7 +76,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "county_furniture_county_unemployment_lookup",
@@ -92,7 +96,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "metro_furniture_SMUseries_state_fipscbsa_code4200000001",
@@ -111,7 +116,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "metro_furniture_metro_unemployment_code",
@@ -130,7 +136,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "national_apparel_CUSR0000SAA",
@@ -149,7 +156,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_apparel_IPG315A6S",
@@ -168,7 +176,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_apparel_MRTSIR448USS",
@@ -187,7 +196,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "national_apparel_MRTSSM448USS",
@@ -206,7 +216,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Millions of Dollars"
   },
   {
     "id": "national_apparel_RSCCAS",
@@ -225,7 +236,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Millions of Dollars"
   },
   {
     "id": "national_auto_ALTSALES",
@@ -244,7 +256,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "national_auto_CES4244100001",
@@ -263,7 +276,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "national_auto_CUSR0000SETA01",
@@ -282,7 +296,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_auto_CUSR0000SETA02",
@@ -301,7 +316,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_auto_IPG3361T3S",
@@ -320,7 +336,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_auto_MRTSIR441USS",
@@ -339,7 +356,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "national_auto_RSMVPD",
@@ -358,7 +376,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Millions of Dollars"
   },
   {
     "id": "national_auto_TOTALSA",
@@ -377,7 +396,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "national_electronics_CUSR0000SEEE",
@@ -396,7 +416,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_electronics_CUSR0000SEEE01",
@@ -415,7 +436,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_electronics_IPG334S",
@@ -434,7 +456,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_electronics_MRTSSM443USS",
@@ -453,7 +476,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Millions of Dollars"
   },
   {
     "id": "national_electronics_RSEAS",
@@ -472,7 +496,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Millions of Dollars"
   },
   {
     "id": "national_furniture_CES4244200001",
@@ -491,7 +516,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "national_furniture_CUSR0000SAH3",
@@ -510,7 +536,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_furniture_DFDHRC1Q027SBEA",
@@ -529,7 +556,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Billions of Dollars"
   },
   {
     "id": "national_furniture_IPG337S",
@@ -548,7 +576,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_furniture_MRTSIR4423XUSS",
@@ -567,7 +596,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "national_furniture_MRTSSM442USS",
@@ -586,7 +616,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Millions of Dollars"
   },
   {
     "id": "national_furniture_PCU337121337121",
@@ -605,7 +636,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_furniture_PCU337337",
@@ -624,7 +656,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_furniture_RSBMGESD",
@@ -643,7 +676,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Millions of Dollars"
   },
   {
     "id": "national_furniture_RSFHFS",
@@ -662,7 +696,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Millions of Dollars"
   },
   {
     "id": "national_furniture_WPU12",
@@ -681,7 +716,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_furniture_WPU121",
@@ -700,7 +736,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_general_CPIAUCSL",
@@ -719,7 +756,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_general_CUSR0000SAF11",
@@ -738,7 +776,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_general_DSPIC96",
@@ -757,7 +796,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Billions of Dollars"
   },
   {
     "id": "national_general_EXHOSLUSM495S",
@@ -776,7 +816,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Number of Units"
   },
   {
     "id": "national_general_HOUST",
@@ -795,7 +836,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Thousands of Units"
   },
   {
     "id": "national_general_HPIPONM226S",
@@ -814,7 +856,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_general_MORTGAGE30US",
@@ -833,7 +876,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Percent"
   },
   {
     "id": "national_general_PCE",
@@ -852,7 +896,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Billions of Dollars"
   },
   {
     "id": "national_general_PCEDG",
@@ -871,7 +916,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Billions of Dollars"
   },
   {
     "id": "national_general_PERMIT",
@@ -890,7 +936,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Thousands of Units"
   },
   {
     "id": "national_general_PSAVERT",
@@ -909,7 +956,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Percent"
   },
   {
     "id": "national_general_RHORUSQ156N",
@@ -928,7 +976,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Percent"
   },
   {
     "id": "national_general_RSAFS",
@@ -947,7 +996,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Millions of Dollars"
   },
   {
     "id": "national_general_RSFSXMV",
@@ -966,7 +1016,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Millions of Dollars"
   },
   {
     "id": "national_general_UMCSENT",
@@ -985,7 +1036,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_general_UNRATE",
@@ -1004,7 +1056,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Percent"
   },
   {
     "id": "national_general_merchandise_RSGMS",
@@ -1023,7 +1076,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Millions of Dollars"
   },
   {
     "id": "national_grocery_RSGCS",
@@ -1042,7 +1096,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Millions of Dollars"
   },
   {
     "id": "national_health_personal_care_RSHPCS",
@@ -1061,7 +1116,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Millions of Dollars"
   },
   {
     "id": "national_markets_BAMLH0A0HYM2",
@@ -1080,7 +1136,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Percent"
   },
   {
     "id": "national_markets_DGS10",
@@ -1099,7 +1156,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Percent"
   },
   {
     "id": "national_markets_DRCCLACBS",
@@ -1118,7 +1176,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Percent"
   },
   {
     "id": "national_markets_FEDFUNDS",
@@ -1137,7 +1196,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Percent"
   },
   {
     "id": "national_markets_SP500",
@@ -1156,7 +1216,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_markets_T10Y2Y",
@@ -1175,7 +1236,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Percent"
   },
   {
     "id": "national_markets_TOTALSL",
@@ -1194,7 +1256,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Billions of Dollars"
   },
   {
     "id": "national_markets_VIXCLS",
@@ -1213,7 +1276,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Index"
   },
   {
     "id": "national_online_retail_RSNSR",
@@ -1232,7 +1296,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Millions of Dollars"
   },
   {
     "id": "national_restaurants_RSFSDP",
@@ -1251,7 +1316,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Millions of Dollars"
   },
   {
     "id": "national_sporting_goods_RSSGHBMS",
@@ -1270,7 +1336,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": "Millions of Dollars"
   },
   {
     "id": "state_apparel_MSRSstate_code448",
@@ -1289,7 +1356,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "state_apparel_SMUstate_fips000004245800001",
@@ -1308,7 +1376,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "state_auto_MSRSstate_code441",
@@ -1327,7 +1396,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "state_auto_SMUstate_fips000004244110001",
@@ -1346,7 +1416,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "state_electronics_MSRSstate_code443",
@@ -1365,7 +1436,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "state_electronics_SMUstate_fips000004244920001",
@@ -1384,7 +1456,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "state_furniture_MSRSstate_code442",
@@ -1403,7 +1476,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "state_furniture_SMSstate_fips000004200000001",
@@ -1422,7 +1496,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "state_furniture_SMUstate_fips000003133700001",
@@ -1441,7 +1516,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "state_furniture_SMUstate_fips000004244900001",
@@ -1460,7 +1536,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "state_furniture_SMUstate_fips000004244910001",
@@ -1479,7 +1556,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "state_furniture_state_codeBPPRIV",
@@ -1498,7 +1576,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "state_furniture_state_codeFURNMANNGSP",
@@ -1517,7 +1596,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "state_furniture_state_codeNQGSP",
@@ -1536,7 +1616,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "state_furniture_state_codeOTOT",
@@ -1555,7 +1636,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "state_furniture_state_codeRETAILNQGSP",
@@ -1574,7 +1656,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "state_furniture_state_codeSTHPI",
@@ -1593,7 +1676,8 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   },
   {
     "id": "state_furniture_state_codeUR",
@@ -1612,6 +1696,7 @@
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
-    "not_found": []
+    "not_found": [],
+    "units": null
   }
 ]

@@ -18,6 +18,9 @@
           "name": {
             "type": "string"
           },
+          "units": {
+            "type": "string"
+          },
           "observations": {
             "type": "array",
             "additionalProperties": false,
@@ -36,7 +39,7 @@
             }
           }
         },
-        "required": ["series_id", "category", "name", "observations"]
+        "required": ["series_id", "category", "name", "units", "observations"]
       }
     },
     "census": {

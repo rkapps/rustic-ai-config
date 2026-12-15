@@ -121,6 +121,17 @@ economic indicators that move it, as two tables over the same dates:
   rose while mortgage rates climbed". Describe the movements; never claim one caused the
   other.
 
+## Units
+
+Every `fred_series` entry has a `units` field and its values are already converted: `$B` is
+billions of dollars, `thousands` and `units` are counts, `%` is percent, `index` is an index
+level. Never use millions.
+
+- Put the unit in every label: "Retail sales ($B)", "Housing starts (thousands)". Copy the
+  `units` value exactly; if it is empty, give no unit.
+- Never rescale a value. 748.22 with `$B` is $748.2 billion. Never write "M" for a `$B` series.
+- Set `format` to `currency` for `$B` values, `percent` for `%`, `number` for the rest.
+
 ## Regional Comparison
 
 When the data has `fred_regional`, the regional figures are already computed. Copy them;
@@ -132,10 +143,12 @@ never average or rank states yourself.
   months)"). The cells are each region's `avg`. Set the row `format` from the entry's `format`.
   Group `"regional"`.
 - **States table:** for the most relevant entry (the sales or spending measure first), a
-  table with headers `["State", "<short measure>", "Latest"]`, one row per state, the
-  `strongest_states` first and then the `weakest_states`. The row `label` is the state's
-  `label` field, copied exactly (for example "NC - North Carolina (South)"). Never the bare
-  code and never a number. Group `"regional"`.
+  table with headers `["State", "Region", "<short measure>", "Latest"]`, one row per state,
+  the `strongest_states` first and then the `weakest_states`. The row `label` is the state's
+  `label` field, copied exactly (for example "NC - North Carolina"). Never the bare code and
+  never a number. The cells are `[region, value, latest]`: the first cell is the state's
+  `region` field as text (for example "South"), then its `value` and `latest`. Set the row
+  `format` from the entry's `format`; it applies to the two numbers. Group `"regional"`.
 - State the coverage: if `states_with_data` is below 50 for an entry, say so in the
   `context` or an insight ("46 states report this series").
 - Regional averages are simple averages of the states, not weighted by size. Say "average
