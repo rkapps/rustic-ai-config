@@ -9,32 +9,6 @@
       "execution": "pipeline",
       "llm_config": { "preset": "precise" },
       "system_prompt": "prompts/finance-analyser-system.md",
-      "standalone": true,
-      "tools": [],
-      "delivery": {
-        "agent": { "id": "delivery" },
-        "allowed": ["pdf", "email"]
-      },
-      "pipeline": {
-        "type": "deterministic",
-        "available_agents": [],
-        "stages": [{ "name": "fetch-data", "parallel": false, "sub_agents": [{ "id": "finance-data", "relay_tool_output": true }] }],
-        "synthesizer": { "id": "finance-synthesizer-report" }
-      },
-      "conversation": {
-        "default_strategy": "stateful",
-        "allowed_strategies": ["stateless", "stateful"]
-      }
-    },
-    {
-      "id": "finance-analyser-dynamic",
-      "name": "Finance Analyser Agent",
-      "description": "Analyses stocks, tickers, ML signals and portfolios.",
-      "enabled": true,
-      "origin": "system",
-      "execution": "pipeline",
-      "llm_config": { "preset": "precise" },
-      "system_prompt": "prompts/finance-analyser-dynamic-system.md",
       "response_format_schema_path": "schemas/finance-decision-schema.json",
       "standalone": true,
       "tools": [],
@@ -46,7 +20,7 @@
         "type": "dynamic",
         "available_agents": [{ "id": "finance-data", "relay_tool_output": true }],
         "stages": [],
-        "synthesizer": { "id": "finance-synthesizer-report" }
+        "synthesizer": { "id": "finance-synthesizer" }
       },
       "conversation": {
         "default_strategy": "stateful",
@@ -99,7 +73,7 @@
       "tools": ["ticker_indicator", "ticker_performance", "ticker_sentiment", "ticker_snapshot"]
     },
     {
-      "id": "finance-synthesizer-report",
+      "id": "finance-synthesizer",
       "name": "Finance Synthesizer Agent",
       "description": "Synthesises macro-economic, demographic, market proxy and web research data into actionable consumer intelligence for business owners. Produces clear insights with regional context and strategic recommendations.",
       "enabled": true,
