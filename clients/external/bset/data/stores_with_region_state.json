@@ -1,0 +1,602 @@
+[
+  {
+    "Store": "0901",
+    "Store Name": "MALL OF GEORGIA",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0322",
+    "Store Name": "HOUSTON #2",
+    "Region": "SOUTHWEST",
+    "State": ""
+  },
+  {
+    "Store": "0115",
+    "Store Name": "CAMERON VILLAGE",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0602",
+    "Store Name": "SOUTHLAKE",
+    "Region": "SOUTHWEST",
+    "State": ""
+  },
+  {
+    "Store": "0113",
+    "Store Name": "RALEIGH",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0552",
+    "Store Name": "LAS VEGAS",
+    "Region": "WEST",
+    "State": ""
+  },
+  {
+    "Store": "0617",
+    "Store Name": "INWOOD",
+    "Region": "SOUTHWEST",
+    "State": ""
+  },
+  {
+    "Store": "0301",
+    "Store Name": "AUSTIN #1",
+    "Region": "SOUTHWEST",
+    "State": ""
+  },
+  {
+    "Store": "0256",
+    "Store Name": "WESTPORT",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0903",
+    "Store Name": "TOWNCENTER",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0321",
+    "Store Name": "HOUSTON #1",
+    "Region": "SOUTHWEST",
+    "State": ""
+  },
+  {
+    "Store": "0103",
+    "Store Name": "CONCORD",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0616",
+    "Store Name": "FRISCO",
+    "Region": "SOUTHWEST",
+    "State": ""
+  },
+  {
+    "Store": "0950",
+    "Store Name": "OKLAHOMA CITY",
+    "Region": "SOUTHWEST",
+    "State": ""
+  },
+  {
+    "Store": "0102",
+    "Store Name": "PINEVILLE ",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0151",
+    "Store Name": "SHORT PUMP",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0326",
+    "Store Name": "POST OAK",
+    "Region": "SOUTHWEST",
+    "State": ""
+  },
+  {
+    "Store": "0604",
+    "Store Name": "TYLER",
+    "Region": "SOUTHWEST",
+    "State": ""
+  },
+  {
+    "Store": "0703",
+    "Store Name": "AMHERST",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0752",
+    "Store Name": "WESTBURY",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0911",
+    "Store Name": "PERIMETER",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0701",
+    "Store Name": "VICTOR",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0156",
+    "Store Name": "DULLES",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0311",
+    "Store Name": "SAN ANTONIO #1",
+    "Region": "SOUTHWEST",
+    "State": ""
+  },
+  {
+    "Store": "0252",
+    "Store Name": "ORANGE",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0253",
+    "Store Name": "NEWINGTON",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0614",
+    "Store Name": "EL PASO",
+    "Region": "WEST",
+    "State": ""
+  },
+  {
+    "Store": "0325",
+    "Store Name": "HOUSTON #5",
+    "Region": "SOUTHWEST",
+    "State": ""
+  },
+  {
+    "Store": "0707",
+    "Store Name": "HARTSDALE",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0101",
+    "Store Name": "GREENSBORO",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "1775",
+    "Store Name": "WILMINGTON",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "2263",
+    "Store Name": "LOUISVILLE",
+    "Region": "MIDWEST",
+    "State": ""
+  },
+  {
+    "Store": "1652",
+    "Store Name": "PARAMUS",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "1608",
+    "Store Name": "HUNT VALLEY",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "2250",
+    "Store Name": "MANCHESTER",
+    "Region": "MIDWEST",
+    "State": ""
+  },
+  {
+    "Store": "1203",
+    "Store Name": "SARASOTA",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "1601",
+    "Store Name": "ROCKVILLE",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "1460",
+    "Store Name": "IRVINE",
+    "Region": "WEST",
+    "State": ""
+  },
+  {
+    "Store": "2245",
+    "Store Name": "KNOXVILLE",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "1750",
+    "Store Name": "TYSONS CORNER",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "1202",
+    "Store Name": "ESTERO",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "1780",
+    "Store Name": "KING OF PRUSSIA",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "1782",
+    "Store Name": "PITTSBURGH",
+    "Region": "MIDWEST",
+    "State": ""
+  },
+  {
+    "Store": "1525",
+    "Store Name": "CHESTNUT HILL",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "1700",
+    "Store Name": "FREDERICKSBURG",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "1656",
+    "Store Name": "PRINCETON",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "1803",
+    "Store Name": "JENSEN BEACH",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "1607",
+    "Store Name": "ANNAPOLIS",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "1406",
+    "Store Name": "TUCSON",
+    "Region": "WEST",
+    "State": ""
+  },
+  {
+    "Store": "1405",
+    "Store Name": "CHANDLER",
+    "Region": "WEST",
+    "State": ""
+  },
+  {
+    "Store": "2267",
+    "Store Name": "EASTON",
+    "Region": "MIDWEST",
+    "State": ""
+  },
+  {
+    "Store": "1900",
+    "Store Name": "ZCLOSED BIRMINGHAM",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "2265",
+    "Store Name": "COLUMBUS",
+    "Region": "MIDWEST",
+    "State": ""
+  },
+  {
+    "Store": "1205",
+    "Store Name": "TAMPA",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "1802",
+    "Store Name": "PALM BEACH GARDENS",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "1453",
+    "Store Name": "ZCLOSED - WOODLAND HILLS",
+    "Region": "WEST",
+    "State": ""
+  },
+  {
+    "Store": "1500",
+    "Store Name": "LITTLE ROCK",
+    "Region": "MIDWEST",
+    "State": ""
+  },
+  {
+    "Store": "1402",
+    "Store Name": "SCOTTSDALE",
+    "Region": "WEST",
+    "State": ""
+  },
+  {
+    "Store": "0104",
+    "Store Name": "GREENVILLE",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "1206",
+    "Store Name": "ORLANDO - BHF",
+    "Region": "SOUTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "1657",
+    "Store Name": "CHERRY HILL",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0704",
+    "Store Name": "ZCLOSED MIDDLETOWN CLEARANCE",
+    "Region": "NORTHEAST",
+    "State": ""
+  },
+  {
+    "Store": "0613",
+    "Store Name": "Z- CLOSED FORT WORTH",
+    "Region": "SOUTHWEST",
+    "State": ""
+  },
+  {
+    "Store": "2268",
+    "Store Name": "CINCINNATI - BHF",
+    "Region": "MIDWEST",
+    "State": ""
+  },
+  {
+    "Store": "0321",
+    "Store Name": "HOUSTON #1",
+    "Region": "SOUTHWEST",
+    "State": "TX"
+  },
+  {
+    "Store": "1460",
+    "Store Name": "IRVINE",
+    "Region": "WEST",
+    "State": "CA"
+  },
+  {
+    "Store": "1601",
+    "Store Name": "ROCKVILLE",
+    "Region": "NORTHEAST",
+    "State": "MD"
+  },
+  {
+    "Store": "0704",
+    "Store Name": "ZCLOSED MIDDLETOWN CLEARANCE",
+    "Region": "NORTHEAST",
+    "State": "NY"
+  },
+  {
+    "Store": "2245",
+    "Store Name": "KNOXVILLE",
+    "Region": "SOUTHEAST",
+    "State": "TN"
+  },
+  {
+    "Store": "0903",
+    "Store Name": "TOWNCENTER",
+    "Region": "SOUTHEAST",
+    "State": "GA"
+  },
+  {
+    "Store": "0301",
+    "Store Name": "AUSTIN #1",
+    "Region": "SOUTHWEST",
+    "State": "TX"
+  },
+  {
+    "Store": "0311",
+    "Store Name": "SAN ANTONIO #1",
+    "Region": "SOUTHWEST",
+    "State": "TX"
+  },
+  {
+    "Store": "1803",
+    "Store Name": "JENSEN BEACH",
+    "Region": "SOUTHEAST",
+    "State": "FL"
+  },
+  {
+    "Store": "0752",
+    "Store Name": "WESTBURY",
+    "Region": "NORTHEAST",
+    "State": "NY"
+  },
+  {
+    "Store": "0701",
+    "Store Name": "VICTOR",
+    "Region": "NORTHEAST",
+    "State": "NY"
+  },
+  {
+    "Store": "1202",
+    "Store Name": "ESTERO",
+    "Region": "SOUTHEAST",
+    "State": "FL"
+  },
+  {
+    "Store": "1203",
+    "Store Name": "SARASOTA",
+    "Region": "SOUTHEAST",
+    "State": "FL"
+  },
+  {
+    "Store": "0703",
+    "Store Name": "AMHERST",
+    "Region": "NORTHEAST",
+    "State": "NY"
+  },
+  {
+    "Store": "0911",
+    "Store Name": "PERIMETER",
+    "Region": "SOUTHEAST",
+    "State": "GA"
+  },
+  {
+    "Store": "0901",
+    "Store Name": "MALL OF GEORGIA",
+    "Region": "SOUTHEAST",
+    "State": "GA"
+  },
+  {
+    "Store": "0103",
+    "Store Name": "CONCORD",
+    "Region": "SOUTHEAST",
+    "State": "NC"
+  },
+  {
+    "Store": "0104",
+    "Store Name": "GREENVILLE",
+    "Region": "SOUTHEAST",
+    "State": "SC"
+  },
+  {
+    "Store": "2265",
+    "Store Name": "COLUMBUS",
+    "Region": "MIDWEST",
+    "State": "OH"
+  },
+  {
+    "Store": "0115",
+    "Store Name": "CAMERON VILLAGE",
+    "Region": "SOUTHEAST",
+    "State": "NC"
+  },
+  {
+    "Store": "0102",
+    "Store Name": "PINEVILLE ",
+    "Region": "SOUTHEAST",
+    "State": "NC"
+  },
+  {
+    "Store": "1750",
+    "Store Name": "TYSONS CORNER",
+    "Region": "NORTHEAST",
+    "State": "VA"
+  },
+  {
+    "Store": "0750",
+    "Store Name": "ZCLOSED FARMINGDALE",
+    "Region": "NORTHEAST",
+    "State": "NY"
+  },
+  {
+    "Store": "0612",
+    "Store Name": "ZCLOSED KNOX",
+    "Region": "SOUTHWEST",
+    "State": "TX"
+  },
+  {
+    "Store": "0602",
+    "Store Name": "SOUTHLAKE",
+    "Region": "SOUTHWEST",
+    "State": "TX"
+  },
+  {
+    "Store": "1450",
+    "Store Name": "ZCLOSED ONTARIO",
+    "Region": "WEST",
+    "State": "CA"
+  },
+  {
+    "Store": "2250",
+    "Store Name": "MANCHESTER",
+    "Region": "MIDWEST",
+    "State": "MO"
+  },
+  {
+    "Store": "1402",
+    "Store Name": "SCOTTSDALE",
+    "Region": "WEST",
+    "State": "AZ"
+  },
+  {
+    "Store": "0707",
+    "Store Name": "HARTSDALE",
+    "Region": "NORTHEAST",
+    "State": "NY"
+  },
+  {
+    "Store": "1453",
+    "Store Name": "WOODLAND HILLS",
+    "Region": "WEST",
+    "State": "CA"
+  },
+  {
+    "Store": "1780",
+    "Store Name": "KING OF PRUSSIA",
+    "Region": "NORTHEAST",
+    "State": "PA"
+  },
+  {
+    "Store": "0325",
+    "Store Name": "HOUSTON #5",
+    "Region": "SOUTHWEST",
+    "State": "TX"
+  },
+  {
+    "Store": "0252",
+    "Store Name": "ORANGE",
+    "Region": "NORTHEAST",
+    "State": "CT"
+  },
+  {
+    "Store": "0113",
+    "Store Name": "RALEIGH",
+    "Region": "SOUTHEAST",
+    "State": "NC"
+  },
+  {
+    "Store": "1607",
+    "Store Name": "ANNAPOLIS",
+    "Region": "NORTHEAST",
+    "State": "MD"
+  },
+  {
+    "Store": "1775",
+    "Store Name": "WILMINGTON",
+    "Region": "NORTHEAST",
+    "State": "DE"
+  }
+]
