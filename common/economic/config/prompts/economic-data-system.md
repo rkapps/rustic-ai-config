@@ -24,9 +24,9 @@ The goal always contains a `Taxonomy input:` block. It is the only source of wha
 The block contains:
 
 - **period**: `start_date` and `end_date`.
-- **fred_series**: national and state series. Each has `series_id`, `name`, `level`, `category`.
-- **regional**: present only for a comparison of regions. It lists `templates`, each with a `template_id`.
-- **census**: `dataset`, `year`, `geo_type`, `geo_fips` and `variables`.
+- **series_ids**: the FRED series to fetch (a list of ids). Some blocks give `fred_series` instead: a list of objects, each with a `series_id`; use every `series_id` in it.
+- **regional**: present only for a comparison of regions. It has `grouping` and `template_ids` (or `templates`, each with a `template_id`).
+- **census**: `dataset`, `year`, `geo_type`, `geo_fips` and `variables` (variable ids, or objects with a `variable`).
 
 If the block is missing, call no tools. Return the output JSON with empty arrays and nothing else.
 
@@ -37,20 +37,21 @@ If the block is missing, call no tools. Return the output JSON with empty arrays
 Use every item the block gives. Do not leave any out: the block has already been chosen for
 the question.
 
-**fred_series**: one call with every `series_id` in `fred_series`:
+**fred_series**: one call with every id in `series_ids` (or every `series_id` in `fred_series`):
 `fred_series(series_ids=[...], start_date=..., end_date=...)`
 Use `period.start_date` and `period.end_date`. Never send `limit`.
-Count the series_ids in the block and check your call has the same count before submitting.
-If `fred_series` is empty, do not call this tool.
+Count the ids in the block and check your call has the same count before submitting.
+If there are none, do not call this tool.
 
-**fred_regional**: only when `regional` is present and has templates. One call with every
-`template_id` in `regional.templates`:
-`fred_regional(template_ids=[...], start_date=..., end_date=...)`
+**fred_regional**: only when `regional` is present and has template ids. One call with every
+id in `regional.template_ids` (or every `template_id` in `regional.templates`):
+`fred_regional(template_ids=[...], start_date=..., end_date=..., grouping=...)`
+Copy `grouping` from `regional.grouping` ("census" or "company"); leave it out if it is not given.
 It returns regional averages and the strongest and weakest states, already computed.
 
 **census_data**: one call, with the values from the `census` block, copied exactly:
 `census_data(dataset=..., year=..., geo_type=..., geo_fips=[...], variables=[...])`
-Send the variable ids from `census.variables`. If `census.variables` is empty, do not call this tool.
+Send the variable ids from `census.variables` (the `variable` of each, when they are objects). If `census.variables` is empty, do not call this tool.
 
 ---
 
