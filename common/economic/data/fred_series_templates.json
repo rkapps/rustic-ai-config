@@ -10,14 +10,17 @@
     "description": "Number of active home listings in {county_name} (monthly, Realtor.com)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["county_fips_int"],
+    "placeholders": [
+      "county_fips_int"
+    ],
     "notes": null,
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "active_listing_count"
   },
   {
     "id": "county_furniture_MEDDAYONMARMMcounty_fips_int",
@@ -30,14 +33,17 @@
     "description": "Median days a listing stays on the market in {county_name} (monthly, Realtor.com)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["county_fips_int"],
+    "placeholders": [
+      "county_fips_int"
+    ],
     "notes": null,
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "median_days_on_market"
   },
   {
     "id": "county_furniture_MEDLISPRIcounty_fips_int",
@@ -50,14 +56,17 @@
     "description": "Median home listing price in {county_name} (monthly, Realtor.com)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["county_fips_int"],
+    "placeholders": [
+      "county_fips_int"
+    ],
     "notes": null,
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "median_listing_price"
   },
   {
     "id": "county_furniture_NEWLISCOUcounty_fips_int",
@@ -70,14 +79,17 @@
     "description": "Number of new home listings in {county_name} (monthly, Realtor.com). Home sales activity drives furniture demand.",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["county_fips_int"],
+    "placeholders": [
+      "county_fips_int"
+    ],
     "notes": null,
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "new_listing_count"
   },
   {
     "id": "county_furniture_county_unemployment_lookup",
@@ -90,14 +102,18 @@
     "description": "Unemployment rate in {county_name} (monthly, not seasonally adjusted)",
     "source": "FRED",
     "id_type": "lookup",
-    "placeholders": ["county_unemployment_series_id", "county_name"],
+    "placeholders": [
+      "county_unemployment_series_id",
+      "county_name"
+    ],
     "notes": "Cannot be built from a pattern (for example AZPIMA9URN); resolve per county from the FRED tag listing",
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "unemployment_rate"
   },
   {
     "id": "metro_furniture_SMUseries_state_fipscbsa_code4200000001",
@@ -110,14 +126,18 @@
     "description": "All employees in retail trade in {metro_name} (monthly, thousands, not seasonally adjusted). Furniture-retailer detail is not published for metros, so total retail is the local proxy.",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["series_state_fips", "cbsa_code"],
+    "placeholders": [
+      "series_state_fips",
+      "cbsa_code"
+    ],
     "notes": null,
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "retail_trade_jobs"
   },
   {
     "id": "metro_furniture_metro_unemployment_code",
@@ -130,14 +150,17 @@
     "description": "Unemployment rate in {metro_name} (monthly). IDs are a 4-letter abbreviation + 3 digits + UR (smoothed seasonally adjusted) or URN (not seasonally adjusted). The first digit is an arbitrary disambiguator (AUST448, DALL148, PHOE004), so the ID cannot be built; it is looked up per store.",
     "source": "FRED",
     "id_type": "lookup",
-    "placeholders": ["metro_unemployment_code"],
+    "placeholders": [
+      "metro_unemployment_code"
+    ],
     "notes": "Cannot be built from a pattern; resolve per geography from the FRED tag listing",
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "unemployment_rate"
   },
   {
     "id": "national_apparel_CUSR0000SAA",
@@ -157,7 +180,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "cpi_apparel"
   },
   {
     "id": "national_apparel_IPG315A6S",
@@ -177,7 +201,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "industrial_production_apparel_and_leather_goods"
   },
   {
     "id": "national_apparel_MRTSIR448USS",
@@ -197,7 +222,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "clothing_store_inventory_to_sales_ratio"
   },
   {
     "id": "national_apparel_MRTSSM448USS",
@@ -217,7 +243,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Millions of Dollars"
+    "units": "Millions of Dollars",
+    "concept": "clothing_store_sales"
   },
   {
     "id": "national_apparel_RSCCAS",
@@ -237,7 +264,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Millions of Dollars"
+    "units": "Millions of Dollars",
+    "concept": "clothing_store_sales"
   },
   {
     "id": "national_auto_ALTSALES",
@@ -257,7 +285,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "light_vehicle_sales"
   },
   {
     "id": "national_auto_CES4244100001",
@@ -277,7 +306,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "auto_dealer_jobs"
   },
   {
     "id": "national_auto_CUSR0000SETA01",
@@ -297,7 +327,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "cpi_new_vehicles"
   },
   {
     "id": "national_auto_CUSR0000SETA02",
@@ -317,7 +348,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "cpi_used_cars_and_trucks"
   },
   {
     "id": "national_auto_IPG3361T3S",
@@ -337,7 +369,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "industrial_production_motor_vehicles_and_parts"
   },
   {
     "id": "national_auto_MRTSIR441USS",
@@ -357,7 +390,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "auto_dealer_inventory_to_sales_ratio"
   },
   {
     "id": "national_auto_RSMVPD",
@@ -377,7 +411,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Millions of Dollars"
+    "units": "Millions of Dollars",
+    "concept": "auto_dealer_sales"
   },
   {
     "id": "national_auto_TOTALSA",
@@ -397,7 +432,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "total_vehicle_sales"
   },
   {
     "id": "national_electronics_CUSR0000SEEE",
@@ -417,7 +453,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "cpi_information_technology_hardware_and_services"
   },
   {
     "id": "national_electronics_CUSR0000SEEE01",
@@ -437,7 +474,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "cpi_computers_peripherals_and_smart_home_assistants"
   },
   {
     "id": "national_electronics_IPG334S",
@@ -457,7 +495,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "industrial_production_computer_and_electronic_products"
   },
   {
     "id": "national_electronics_MRTSSM443USS",
@@ -477,7 +516,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Millions of Dollars"
+    "units": "Millions of Dollars",
+    "concept": "electronics_store_sales"
   },
   {
     "id": "national_electronics_RSEAS",
@@ -497,7 +537,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Millions of Dollars"
+    "units": "Millions of Dollars",
+    "concept": "electronics_store_sales"
   },
   {
     "id": "national_furniture_CES4244200001",
@@ -517,7 +558,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "furniture_retail_jobs"
   },
   {
     "id": "national_furniture_CUSR0000SAH3",
@@ -537,7 +579,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "cpi_household_furnishings"
   },
   {
     "id": "national_furniture_DFDHRC1Q027SBEA",
@@ -557,7 +600,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Billions of Dollars"
+    "units": "Billions of Dollars",
+    "concept": "furnishings_pce"
   },
   {
     "id": "national_furniture_IPG337S",
@@ -577,7 +621,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "furniture_production_index"
   },
   {
     "id": "national_furniture_MRTSIR4423XUSS",
@@ -597,7 +642,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "furniture_inventory_sales_ratio"
   },
   {
     "id": "national_furniture_MRTSSM442USS",
@@ -617,7 +663,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Millions of Dollars"
+    "units": "Millions of Dollars",
+    "concept": "furniture_store_sales"
   },
   {
     "id": "national_furniture_PCU337121337121",
@@ -637,7 +684,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "ppi_upholstered_furniture"
   },
   {
     "id": "national_furniture_PCU337337",
@@ -657,7 +705,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "ppi_furniture_manufacturing"
   },
   {
     "id": "national_furniture_RSBMGESD",
@@ -677,7 +726,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Millions of Dollars"
+    "units": "Millions of Dollars",
+    "concept": "building_materials_sales"
   },
   {
     "id": "national_furniture_RSFHFS",
@@ -697,7 +747,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Millions of Dollars"
+    "units": "Millions of Dollars",
+    "concept": "furniture_store_sales"
   },
   {
     "id": "national_furniture_WPU12",
@@ -717,7 +768,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "ppi_furniture_household_durables"
   },
   {
     "id": "national_furniture_WPU121",
@@ -737,7 +789,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "ppi_household_furniture"
   },
   {
     "id": "national_general_CPIAUCSL",
@@ -757,7 +810,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "cpi_all_items"
   },
   {
     "id": "national_general_CUSR0000SAF11",
@@ -777,7 +831,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "cpi_food_at_home"
   },
   {
     "id": "national_general_DSPIC96",
@@ -797,7 +852,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Billions of Dollars"
+    "units": "Billions of Dollars",
+    "concept": "real_disposable_income"
   },
   {
     "id": "national_general_EXHOSLUSM495S",
@@ -817,7 +873,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Number of Units"
+    "units": "Number of Units",
+    "concept": "existing_home_sales"
   },
   {
     "id": "national_general_HOUST",
@@ -837,7 +894,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Thousands of Units"
+    "units": "Thousands of Units",
+    "concept": "housing_starts"
   },
   {
     "id": "national_general_HPIPONM226S",
@@ -857,7 +915,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "house_price_index"
   },
   {
     "id": "national_general_MORTGAGE30US",
@@ -877,7 +936,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Percent"
+    "units": "Percent",
+    "concept": "mortgage_rate_30yr"
   },
   {
     "id": "national_general_PCE",
@@ -897,7 +957,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Billions of Dollars"
+    "units": "Billions of Dollars",
+    "concept": "personal_consumption"
   },
   {
     "id": "national_general_PCEDG",
@@ -917,7 +978,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Billions of Dollars"
+    "units": "Billions of Dollars",
+    "concept": "durable_goods_spending"
   },
   {
     "id": "national_general_PERMIT",
@@ -937,7 +999,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Thousands of Units"
+    "units": "Thousands of Units",
+    "concept": "building_permits"
   },
   {
     "id": "national_general_PSAVERT",
@@ -957,7 +1020,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Percent"
+    "units": "Percent",
+    "concept": "saving_rate"
   },
   {
     "id": "national_general_RHORUSQ156N",
@@ -977,7 +1041,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Percent"
+    "units": "Percent",
+    "concept": "homeownership_rate"
   },
   {
     "id": "national_general_RSAFS",
@@ -997,7 +1062,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Millions of Dollars"
+    "units": "Millions of Dollars",
+    "concept": "retail_sales"
   },
   {
     "id": "national_general_RSFSXMV",
@@ -1017,7 +1083,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Millions of Dollars"
+    "units": "Millions of Dollars",
+    "concept": "retail_sales_ex_autos"
   },
   {
     "id": "national_general_UMCSENT",
@@ -1037,7 +1104,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "consumer_sentiment"
   },
   {
     "id": "national_general_UNRATE",
@@ -1057,7 +1125,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Percent"
+    "units": "Percent",
+    "concept": "unemployment_rate"
   },
   {
     "id": "national_general_merchandise_RSGMS",
@@ -1077,7 +1146,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Millions of Dollars"
+    "units": "Millions of Dollars",
+    "concept": "general_merchandise_store_sales_advance"
   },
   {
     "id": "national_grocery_RSGCS",
@@ -1097,7 +1167,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Millions of Dollars"
+    "units": "Millions of Dollars",
+    "concept": "grocery_store_sales_advance"
   },
   {
     "id": "national_health_personal_care_RSHPCS",
@@ -1117,7 +1188,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Millions of Dollars"
+    "units": "Millions of Dollars",
+    "concept": "health_and_personal_care_store_sales_advance"
   },
   {
     "id": "national_markets_BAMLH0A0HYM2",
@@ -1137,7 +1209,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Percent"
+    "units": "Percent",
+    "concept": "high_yield_option_adjusted_spread"
   },
   {
     "id": "national_markets_DGS10",
@@ -1157,7 +1230,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Percent"
+    "units": "Percent",
+    "concept": "10_year_treasury_yield"
   },
   {
     "id": "national_markets_DRCCLACBS",
@@ -1177,7 +1251,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Percent"
+    "units": "Percent",
+    "concept": "credit_card_delinquency_rate"
   },
   {
     "id": "national_markets_FEDFUNDS",
@@ -1197,7 +1272,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Percent"
+    "units": "Percent",
+    "concept": "federal_funds_effective_rate"
   },
   {
     "id": "national_markets_SP500",
@@ -1217,7 +1293,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "s_p_500_index"
   },
   {
     "id": "national_markets_T10Y2Y",
@@ -1237,7 +1314,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Percent"
+    "units": "Percent",
+    "concept": "10_year_minus_2_year_treasury_spread"
   },
   {
     "id": "national_markets_TOTALSL",
@@ -1257,7 +1335,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Billions of Dollars"
+    "units": "Billions of Dollars",
+    "concept": "total_consumer_credit_outstanding"
   },
   {
     "id": "national_markets_VIXCLS",
@@ -1277,7 +1356,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Index"
+    "units": "Index",
+    "concept": "cboe_volatility_index_vix"
   },
   {
     "id": "national_online_retail_RSNSR",
@@ -1297,7 +1377,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Millions of Dollars"
+    "units": "Millions of Dollars",
+    "concept": "nonstore_retailer_sales_advance"
   },
   {
     "id": "national_restaurants_RSFSDP",
@@ -1317,7 +1398,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Millions of Dollars"
+    "units": "Millions of Dollars",
+    "concept": "food_services_and_drinking_places_sales_advance"
   },
   {
     "id": "national_sporting_goods_RSSGHBMS",
@@ -1337,7 +1419,8 @@
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": "Millions of Dollars"
+    "units": "Millions of Dollars",
+    "concept": "sporting_goods_hobby_musical_instrument_and_book_store_sales_advance"
   },
   {
     "id": "state_apparel_MSRSstate_code448",
@@ -1350,14 +1433,17 @@
     "description": "Year-over-year percent change in retail sales at clothing and clothing accessory stores in {state_name} (monthly, Census experimental state estimate)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_code"],
+    "placeholders": [
+      "state_code"
+    ],
     "notes": "Not every state publishes this series; the loader records the gaps in not_found.",
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "clothing_store_sales"
   },
   {
     "id": "state_apparel_SMUstate_fips000004245800001",
@@ -1370,14 +1456,17 @@
     "description": "All employees at clothing, clothing accessories, shoe and jewelry retailers in {state_name} (monthly, thousands, not seasonally adjusted)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_fips"],
+    "placeholders": [
+      "state_fips"
+    ],
     "notes": "Not every state publishes this series; the loader records the gaps in not_found.",
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "clothing_retail_jobs"
   },
   {
     "id": "state_auto_MSRSstate_code441",
@@ -1390,14 +1479,17 @@
     "description": "Year-over-year percent change in retail sales at motor vehicle and parts dealers in {state_name} (monthly, Census experimental state estimate)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_code"],
+    "placeholders": [
+      "state_code"
+    ],
     "notes": "Not every state publishes this series; the loader records the gaps in not_found.",
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "auto_dealer_sales"
   },
   {
     "id": "state_auto_SMUstate_fips000004244110001",
@@ -1410,14 +1502,17 @@
     "description": "All employees at automobile dealers in {state_name} (monthly, thousands, not seasonally adjusted)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_fips"],
+    "placeholders": [
+      "state_fips"
+    ],
     "notes": "Not every state publishes this series; the loader records the gaps in not_found.",
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "auto_dealer_jobs"
   },
   {
     "id": "state_electronics_MSRSstate_code443",
@@ -1430,14 +1525,17 @@
     "description": "Year-over-year percent change in retail sales at electronics and appliance stores in {state_name} (monthly, Census experimental state estimate)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_code"],
+    "placeholders": [
+      "state_code"
+    ],
     "notes": "Not every state publishes this series; the loader records the gaps in not_found.",
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "electronics_store_sales"
   },
   {
     "id": "state_electronics_SMUstate_fips000004244920001",
@@ -1450,14 +1548,17 @@
     "description": "All employees at electronics and appliance retailers in {state_name} (monthly, thousands, not seasonally adjusted)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_fips"],
+    "placeholders": [
+      "state_fips"
+    ],
     "notes": "Not every state publishes this series; the loader records the gaps in not_found.",
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "electronics_retail_jobs"
   },
   {
     "id": "state_furniture_MSRSstate_code442",
@@ -1470,14 +1571,17 @@
     "description": "Year-over-year percent change in retail sales at furniture and home furnishings stores in {state_name} (monthly, Census experimental state estimate)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_code"],
+    "placeholders": [
+      "state_code"
+    ],
     "notes": null,
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "furniture_store_sales"
   },
   {
     "id": "state_furniture_SMSstate_fips000004200000001",
@@ -1490,14 +1594,17 @@
     "description": "All employees in retail trade in {state_name} (monthly, thousands, seasonally adjusted)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_fips"],
+    "placeholders": [
+      "state_fips"
+    ],
     "notes": null,
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "retail_trade_jobs"
   },
   {
     "id": "state_furniture_SMUstate_fips000003133700001",
@@ -1510,14 +1617,17 @@
     "description": "All employees in furniture and related product manufacturing in {state_name} (monthly, thousands, not seasonally adjusted). Not published for every state.",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_fips"],
+    "placeholders": [
+      "state_fips"
+    ],
     "notes": null,
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "furniture_manufacturing_jobs"
   },
   {
     "id": "state_furniture_SMUstate_fips000004244900001",
@@ -1530,14 +1640,17 @@
     "description": "All employees at furniture, home furnishings, electronics and appliance retailers in {state_name} (monthly, thousands, not seasonally adjusted). Fallback when the furniture-only series 4244910001 is not published for the state.",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_fips"],
+    "placeholders": [
+      "state_fips"
+    ],
     "notes": "Fallback for 4244910001 where the furniture-only series is not published (for example Arizona)",
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "furniture_electronics_retail_jobs"
   },
   {
     "id": "state_furniture_SMUstate_fips000004244910001",
@@ -1550,14 +1663,17 @@
     "description": "All employees at furniture and home furnishings retailers in {state_name} (monthly, thousands, not seasonally adjusted)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_fips"],
+    "placeholders": [
+      "state_fips"
+    ],
     "notes": null,
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "furniture_retail_jobs"
   },
   {
     "id": "state_furniture_state_codeBPPRIV",
@@ -1570,14 +1686,17 @@
     "description": "New private housing units authorized by building permits in {state_name} (monthly, not seasonally adjusted)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_code"],
+    "placeholders": [
+      "state_code"
+    ],
     "notes": null,
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "building_permits"
   },
   {
     "id": "state_furniture_state_codeFURNMANNGSP",
@@ -1590,14 +1709,17 @@
     "description": "GDP (value added) of furniture and related product manufacturing in {state_name} (annual, millions of dollars). Not published for every state.",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_code"],
+    "placeholders": [
+      "state_code"
+    ],
     "notes": null,
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "furniture_manufacturing_gdp"
   },
   {
     "id": "state_furniture_state_codeNQGSP",
@@ -1610,14 +1732,17 @@
     "description": "All-industry GDP of {state_name} (quarterly, millions of dollars, seasonally adjusted annual rate)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_code"],
+    "placeholders": [
+      "state_code"
+    ],
     "notes": null,
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "gdp_all_industry"
   },
   {
     "id": "state_furniture_state_codeOTOT",
@@ -1630,14 +1755,17 @@
     "description": "Total personal income in {state_name} (quarterly, millions of dollars, seasonally adjusted annual rate)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_code"],
+    "placeholders": [
+      "state_code"
+    ],
     "notes": null,
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "personal_income"
   },
   {
     "id": "state_furniture_state_codeRETAILNQGSP",
@@ -1650,14 +1778,17 @@
     "description": "GDP (value added) of retail trade in {state_name} (quarterly, millions of dollars, seasonally adjusted annual rate)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_code"],
+    "placeholders": [
+      "state_code"
+    ],
     "notes": null,
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "retail_trade_gdp"
   },
   {
     "id": "state_furniture_state_codeSTHPI",
@@ -1670,14 +1801,17 @@
     "description": "All-transactions house price index for {state_name} (quarterly)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_code"],
+    "placeholders": [
+      "state_code"
+    ],
     "notes": null,
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "house_price_index"
   },
   {
     "id": "state_furniture_state_codeUR",
@@ -1690,13 +1824,16 @@
     "description": "Unemployment rate in {state_name} (monthly, seasonally adjusted)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": ["state_code"],
+    "placeholders": [
+      "state_code"
+    ],
     "notes": null,
     "enabled": true,
     "last_updated": null,
     "series_count": null,
     "latest_date": null,
     "not_found": [],
-    "units": null
+    "units": null,
+    "concept": "unemployment_rate"
   }
 ]
