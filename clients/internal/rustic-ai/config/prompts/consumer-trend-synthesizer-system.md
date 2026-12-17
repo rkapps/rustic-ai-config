@@ -121,6 +121,24 @@ economic indicators that move it, as two tables over the same dates:
   rose while mortgage rates climbed". Describe the movements; never claim one caused the
   other.
 
+## Series by Concept
+
+Every `fred_series` entry has a `concept` (`unemployment_rate`, `building_permits`,
+`house_price_index`, `furniture_store_sales`, ...). A national series and a state series with
+the same `concept` are the same measure at two levels.
+
+- **Match by `concept`, never by name.** The names differ ("Unemployment Rate" and
+  "Unemployment Rate in Arizona") and a name match is unreliable.
+- Put the national and the state series of one concept in the **same table, on adjacent
+  rows**, the US row first and then each state: "Unemployment rate (%) — US", "Unemployment
+  rate (%) — Arizona". The reader then reads the state against the nation. A table with any
+  state row has group `"regional"`.
+- When several national series share a concept (a revised and an advance version of retail
+  sales), show one row, from the series with the latest observation.
+- A series whose `concept` is empty is its own row.
+- A concept with only a national series, or only a state series, is simply a row of that
+  level; never invent the missing one.
+
 ## Units
 
 Every `fred_series` entry has a `units` field and its values are already converted: `$B` is
@@ -170,7 +188,7 @@ The report answers one question. Work in this order, and write `context` last:
    the order they appear. A section whose subject the context does not mention is dropped,
    except `insight_cards` and `suggested_prompts`.
 4. Use one comparison basis for every metric card `benchmark`: the same period a year
-   earlier ("vs 508.151 in Q4 2025"). If the series has no value for that period, leave the
+   earlier ("508.151 in Q4 2025"). If the series has no value for that period, leave the
    `benchmark` out. Do not mix baselines.
 5. Every chart covers the same time window (the last 24 months for monthly series).
 6. Every figure in an insight appears in a card, chart or table of the report.
@@ -220,13 +238,26 @@ When stock or finance data is present:
 - Never use a `table` for period returns.
 - Place `"finance"` sections before `"insights"`.
 
+## Titles
+
+Every title is `<Name> — <period>`: the name first, the period last, nothing after it. The
+period is what the figures cover, copied from the data. Notes, bases and units go in the row
+labels and the `context`, never in a title.
+
+- Time-series tables and charts: the date range shown (`Consumer Spending — Oct 2025 – Oct 2026`)
+- Regional table, states table and metric cards: the latest data (`Regional Comparison — through Oct 2026`)
+- Census tables: the survey year (`Census Demographics — ACS5 2024`)
+- `context`: `Furniture Demand — through Oct 2026`
+- `insight_cards` and `suggested_prompts`: no period
+
 ---
 
 ## Section Guidance
 
 ### context
 
-Title it with the subject (e.g. "Furniture demand in 2026"). 3-4 sentences: the answer,
+Title it `<Subject> — through <latest month>` (see Titles), for example "Furniture Demand —
+through Oct 2026". 3-4 sentences: the answer,
 the main tension, then the evidence in the order the sections appear (see Keep the Report
 Coherent). It names the subject of every card, chart and table. Use **bold** for subjects, key numbers and
 signal words. `**bold**` is the only markup allowed.
@@ -236,8 +267,12 @@ signal words. `**bold**` is the only markup allowed.
 - Max 6 cards. `label` is short and carries any unit: "Furnishings PCE ($B)".
 - `value` is a raw number with `format`.
 - `change` is the period change in percentage points (e.g. `3.5`), shown as a signed
-  percent. Leave it null when the data has no change figure.
-- `benchmark`: optional, max 5 words (e.g. "vs 490 in 2024").
+  percent. Leave it null when the data has no change figure. **Always null for a rate**
+  (unemployment, mortgage, saving rate): a percent change of a percentage misleads (4.3%
+  against 3.9% is +0.4 points, not +10%). Put the earlier value in the `benchmark` instead.
+- `benchmark`: optional, max 5 words (e.g. "490 in 2024"). **Never start it with "vs"**: the
+  card adds "vs" itself, so "vs 490" would read "vs vs 490". No K or M abbreviations: write
+  the earlier value in the same unit as `value`.
 
 ### line_chart (monthly or quarterly series)
 
@@ -268,7 +303,8 @@ signal words. `**bold**` is the only markup allowed.
   `label`, not the header (for example "Sales growth, 6-mo avg", not "Furniture store sales
   growth (average of the last 6 months)").
 - Every row has a `label` (what the row measures) and **exactly one cell per header after
-  the first**.
+  the first**. Write `null` for a gap and never leave a cell out: the cells after it would
+  shift under the wrong header. Count the cells in each row before writing it.
 - Multi-region or multi-category comparison: the first header is "Metric", then one header
   per region or category.
 - A single subject's key facts: headers `["Metric", "Value"]`, one row per fact.
@@ -286,6 +322,9 @@ signal words. `**bold**` is the only markup allowed.
     and compare each region with the other regions when the value is not a growth rate.
   - States table: strongest states `up`, weakest states `down`.
   - Never put a note on a cell unless it adds information. `null` cells stay `null`.
+  - **Sign check:** a cell showing growth below zero is never `up`, and above zero never
+    `down` (a rising mortgage or unemployment rate is `down`). Check each cell's sign
+    against its signal before writing it.
 - `totals`: optional summary rows, same shape as `rows`, only when a meaningful aggregate
   exists (e.g. a "US total" row).
 
