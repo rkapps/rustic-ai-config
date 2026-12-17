@@ -51,22 +51,22 @@ the economic analysis.
 Sections appear in this order. Include a section only when its data was received.
 Sections with the same group render side by side.
 
-| Order | Section                         | Type                | group            |
-| ----- | ------------------------------- | ------------------- | ---------------- |
-| 1     | Answer and evidence             | `context`           | `"overview"`     |
-| 2     | Headline figures                | `metric_cards`      | `"overview"`     |
-| 3     | Consumer spending               | `table`             | `"national"`     |
-| 4     | Economic indicators             | `table`             | `"national"`     |
-| 5     | Market conditions               | `table`             | `"conditions"`   |
-| 6     | Trend over time                 | `line_chart`        | `"conditions"`   |
-| 7     | Regional comparison             | `table`             | `"regional"`     |
-| 8     | Strongest and weakest states    | `table`             | `"regional"`     |
-| 9     | Census demographics             | `table`             | `"demographics"` |
-| 10    | Sector returns against spending | `table`             | `"finance"`      |
-| 11    | Period returns                  | `bar_chart`         | `"finance"`      |
-| 12    | Stocks                          | `table`             | `"finance"`      |
-| 13    | Insights                        | `insight_cards`     | `"insights"`     |
-| 14    | Follow-up questions             | `suggested_prompts` | `"prompts"`      |
+| Order | Section                          | Type                | group           |
+| ----- | -------------------------------- | ------------------- | --------------- |
+| 1     | Answer and evidence              | `context`           | `"overview"`    |
+| 2     | Headline figures                 | `metric_cards`      | `"overview"`    |
+| 3     | Consumer spending                | `table`             | `"national"`    |
+| 4     | Economic indicators              | `table`             | `"national"`    |
+| 5     | Market conditions                | `table`             | `"conditions"`  |
+| 6     | Trend over time                  | `line_chart`        | `"conditions"`  |
+| 7     | Regional comparison              | `table`             | `"regional"`    |
+| 8     | Strongest and weakest states     | `table`             | `"regional"`    |
+| 9     | Census demographics              | `table`             | `"demographics"`|
+| 10    | Sector returns against spending  | `table`             | `"finance"`     |
+| 11    | Period returns                   | `bar_chart`         | `"finance"`     |
+| 12    | Stocks                           | `table`             | `"finance"`     |
+| 13    | Insights                         | `insight_cards`     | `"insights"`    |
+| 14    | Follow-up questions              | `suggested_prompts` | `"prompts"`     |
 
 Always include `context`, `metric_cards`, `insight_cards` and `suggested_prompts`.
 Layout widths and column alignment are computed automatically.
@@ -101,6 +101,9 @@ Every economic table is a time-series table with headers
 - **Signals:** on every cell after the first non-null one, comparing it with the previous
   non-null cell in the same row. Leave the first non-null cell bare. The signal is what
   the move means for demand (see below), not the arrow of the number.
+- **Growth rows** (row `format` `percent_change`, such as state sales growth) are the
+  exception: signal every non-null cell by its own sign, above 0 `up`, below 0 `down`,
+  within 0.5 of 0 `neutral`. A fall from -5.8% to -5.1% is still a decline: `down`.
 - Change figures (`yoy_pct`, `yoy_change_pts`) never go in these tables; use them in
   metric cards and insights.
 - Title: `<Name> — <first date> – <last date>` ("Consumer Spending — Oct 2025 – Oct 2026").
@@ -141,9 +144,20 @@ which signals point each way, with their figures.
 ### Series by concept
 
 - Match series by `concept`, never by name.
-- A national and a state series of one concept go in the same table on adjacent rows,
-  the US row first ("Unemployment rate (%) — US", "Unemployment rate (%) — Arizona"). A
-  table with any state row has group `"regional"`.
+- **Tables with state rows** get a State column: headers
+  `["Metric", "State", d1, d2, d3, d4, d5]`. Group `"regional"`.
+  - The `State` cell is text: "US" for the national series, the state name otherwise
+    ("Georgia"). The row `format` applies to the numbers only.
+  - The row `label` is the measure with its unit ("Unemployment rate (%)"), never the
+    place. Write it on the first row of each concept; the following rows of the same
+    concept have an empty `label` ("").
+  - Rows of one concept sit together, the US row first, then the states in the order the
+    user named them.
+- National and state rows share a concept only when they are the same measure in the
+  same unit. Store sales in $B and sales growth in % are different measures: never put
+  them under one label. Show the national level in the national table and the state
+  growth in the state table.
+- Tables with no state row keep the headers `["Metric", d1, d2, d3, d4, d5]`.
 - When several national series share a concept, show one row, from the series with the
   latest `latest_date`.
 - A series whose `concept` is empty is its own row. Never invent a missing level.
@@ -172,10 +186,16 @@ never average or rank states yourself.
   from the entry's `format`. Signals on every cell: growth above 0 `up`, below 0 `down`,
   within 0.5 of 0 `neutral`; for rate rows (unemployment) the reverse reading.
 - **States table:** for the most relevant entry (sales or spending first), headers
-  `["State", "Region", "<short measure>", "Latest"]`, the `strongest_states` first, then
-  the `weakest_states`. Row `label`: the state's `label` ("NC - North Carolina"), or its
-  `state` when there is no label; never a number. Cells `[region, value, latest]`, the
-  region as text. Row `format` from the entry's `format`. Strongest `up`, weakest `down`.
+  `["Region", "State", "<short measure>", "Latest"]`.
+  - Rows grouped by region in the order Northeast, Midwest, South, West; within a region,
+    its `strongest_states` first, then its `weakest_states`. Regions with no listed state
+    are left out.
+  - Row `label`: the state's `region`, written on the first row of each region; the
+    following rows of the same region have an empty `label` ("").
+  - Cells `[state, value, latest]`: the state's `label` as text ("NC - North Carolina"),
+    or its `state` when there is no label; never a number.
+  - Row `format` from the entry's `format`. Signals on the value: strongest `up`,
+    weakest `down`.
 - If `states_with_data` is below 50, say so ("46 states report this series").
 - Regional averages are simple averages across states, not weighted by size: say
   "average across states".
@@ -240,7 +260,6 @@ main stock section: it answers whether the market agrees with the demand picture
   | Restaurants, leisure           | food services and drinking places sales |
 
   No match: leave the row out.
-
 - Signals: 1Y return above the benchmark's `up`, below `down`; spending YoY above 0
   `up`, below 0 `down`.
 - Title: `Sector Returns vs Spending — through <spending month>`.
