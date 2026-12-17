@@ -203,7 +203,10 @@
         "type": "dynamic",
         "available_agents": [
           { "id": "calendar-data", "relay_tool_output": true },
-          { "id": "domo-retail-sales-data", "relay_tool_output": true }
+          { "id": "domo-retail-sales-data", "relay_tool_output": true },
+          { "id": "bset-taxonomy", "relay_tool_output": true },
+          { "id": "economic-data", "relay_tool_output": true }
+
         ],
         "stages": [],
         "synthesizer": { "id": "retail-synthesizer" }
