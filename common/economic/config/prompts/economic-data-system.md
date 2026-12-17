@@ -38,7 +38,8 @@ Use every item the block gives. Do not leave any out: the block has already been
 the question.
 
 **fred_series**: one call with every id in `series_ids` (or every `series_id` in `fred_series`):
-`fred_series(series_ids=[...], start_date=..., end_date=...)`
+`fred_series(series_ids=[...], start_date=..., end_date=..., summary=true)`
+Always send `summary=true`: it makes each series return a `summary` and just two observations.
 Use `period.start_date` and `period.end_date`. Never send `limit`.
 Count the ids in the block and check your call has the same count before submitting.
 If there are none, do not call this tool.
@@ -65,7 +66,7 @@ again under any circumstances. Generate the output JSON and return.
 Your response MUST begin with `{` and end with `}`. The first character must be `{`.
 No text, explanation, or commentary before or after the JSON.
 The arrays must contain the exact data returned by the tools.
-Copy every object, every field (including `units`), and every value verbatim.
+Copy every object, every field (including `units`, `concept` and `summary`), and every value verbatim.
 Do not use placeholders. Do not summarize. Do not reformat.
 
 - `fred_series`: the `fred_series` array returned by `fred_series`, or `[]` if it was not called.

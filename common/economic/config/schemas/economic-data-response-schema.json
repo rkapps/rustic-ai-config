@@ -35,11 +35,90 @@
                   "type": "string"
                 }
               },
-              "required": ["date", "value"]
+              "required": [
+                "date",
+                "value"
+              ]
             }
+          },
+          "concept": {
+            "type": "string"
+          },
+          "summary": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "latest_date": {
+                "type": "string"
+              },
+              "latest_value": {
+                "type": "number"
+              },
+              "year_ago_date": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "year_ago_value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "yoy_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "basis": {
+                "type": "string"
+              },
+              "cell": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "recent_avg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "yoy_change_pts": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "latest_date",
+              "latest_value",
+              "year_ago_date",
+              "year_ago_value",
+              "yoy_pct",
+              "basis",
+              "cell",
+              "recent_avg",
+              "yoy_change_pts"
+            ]
           }
         },
-        "required": ["series_id", "category", "name", "units", "observations"]
+        "required": [
+          "series_id",
+          "category",
+          "name",
+          "concept",
+          "units",
+          "summary",
+          "observations"
+        ]
       }
     },
     "census": {
@@ -87,15 +166,28 @@
                         "type": "string"
                       }
                     },
-                    "required": ["year", "value"]
+                    "required": [
+                      "year",
+                      "value"
+                    ]
                   }
                 }
               },
-              "required": ["geo_type", "geo_name", "geo_fips", "data"]
+              "required": [
+                "geo_type",
+                "geo_name",
+                "geo_fips",
+                "data"
+              ]
             }
           }
         },
-        "required": ["dataset", "variable", "description", "geos"]
+        "required": [
+          "dataset",
+          "variable",
+          "description",
+          "geos"
+        ]
       }
     },
     "fred_regional": {
@@ -144,7 +236,11 @@
                   "type": "number"
                 }
               },
-              "required": ["region", "states", "avg"]
+              "required": [
+                "region",
+                "states",
+                "avg"
+              ]
             }
           },
           "strongest_states": {
@@ -163,7 +259,11 @@
                   "type": "number"
                 }
               },
-              "required": ["state", "value", "latest"]
+              "required": [
+                "state",
+                "value",
+                "latest"
+              ]
             }
           },
           "weakest_states": {
@@ -182,13 +282,33 @@
                   "type": "number"
                 }
               },
-              "required": ["state", "value", "latest"]
+              "required": [
+                "state",
+                "value",
+                "latest"
+              ]
             }
           }
         },
-        "required": ["template_id", "name", "frequency", "measure", "format", "latest_date", "states_with_data", "national_avg", "regions", "strongest_states", "weakest_states"]
+        "required": [
+          "template_id",
+          "name",
+          "frequency",
+          "measure",
+          "format",
+          "latest_date",
+          "states_with_data",
+          "national_avg",
+          "regions",
+          "strongest_states",
+          "weakest_states"
+        ]
       }
     }
   },
-  "required": ["fred_series", "fred_regional", "census"]
+  "required": [
+    "fred_series",
+    "fred_regional",
+    "census"
+  ]
 }
