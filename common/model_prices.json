@@ -443,6 +443,19 @@
       "reasoning": null
     },
     {
+      "id": "akashml:Qwen/Qwen4-35B-A3B:2026-12-04",
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "provider": "akashml",
+      "model": "Qwen/Qwen4-35B-A3B",
+      "effective_from": "2026-12-04",
+      "input": "0.06",
+      "output": "0.36",
+      "cached_input": "0.003",
+      "cache_write": null,
+      "reasoning": null
+    },
+    {
       "id": "asione:asi1:2026-10-25",
       "currency": "USD",
       "unit": "per_million_tokens",

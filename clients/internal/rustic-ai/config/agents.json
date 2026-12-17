@@ -17,15 +17,15 @@
       }
     },
     {
-      "id": "consumer-trend",
-      "name": "Consumer Trend Analyser Agent",
-      "description": "descriptions/consumer-trend-description.md",
+      "id": "consumer-pulse",
+      "name": "Consumer Pulse Agent",
+      "description": "descriptions/consumer-pulse-description.md",
       "enabled": true,
       "origin": "system",
       "execution": "pipeline",
       "llm_config": { "preset": "precise" },
-      "system_prompt": "prompts/consumer-trend-system.md",
-      "response_format_schema_path": "schemas/consumer-trend-decision-schema.json",
+      "system_prompt": "prompts/consumer-pulse-system.md",
+      "response_format_schema_path": "schemas/consumer-pulse-decision-schema.json",
       "standalone": true,
       "tools": [],
       "delivery": {
@@ -34,9 +34,13 @@
       },
       "pipeline": {
         "type": "dynamic",
-        "available_agents": [{ "id": "economic-taxonomy" }, { "id": "finance-data" }, { "id": "web-research" }, { "id": "web-sentiment" }],
+        "available_agents": [
+          { "id": "economic-taxonomy", "relay_tool_output": true },
+          { "id": "economic-data", "relay_tool_output": true },
+          { "id": "finance-data", "relay_tool_output": true }
+        ],
         "stages": [],
-        "synthesizer": { "id": "consumer-trend-synthesizer" }
+        "synthesizer": { "id": "consumer-pulse-synthesizer" }
       },
       "conversation": {
         "default_strategy": "stateful",
@@ -44,15 +48,15 @@
       }
     },
     {
-      "id": "consumer-trend-synthesizer",
-      "name": "Consumer Trend Synthesizer Agent",
-      "description": "Synthesises macro-economic, demographic, market proxy and web research data into actionable consumer intelligence for business owners. Produces clear insights with regional context and strategic recommendations.",
+      "id": "consumer-pulse-synthesizer",
+      "name": "Consumer Pulse Synthesizer Agent",
+      "description": "Turns economic, regional and Census data, with supporting stock data when asked, into a consumer demand report for business owners.",
       "enabled": true,
       "origin": "system",
       "standalone": false,
       "execution": "pipeline_agent",
       "llm_config": { "preset": "thorough" },
-      "system_prompt": "prompts/consumer-trend-synthesizer-system.md",
+      "system_prompt": "prompts/consumer-pulse-synthesizer-system.md",
       "response_format_schema_path": "../common/schemas/synthesizer-schema-refs.json",
       "tools": []
     },
@@ -67,6 +71,44 @@
       "system_prompt": "prompts/economic-taxonomy-system.md",
       "standalone": false,
       "tools": ["economic_demo_taxonomy"]
+    },
+    {
+      "id": "market-pulse",
+      "name": "Market Pulse Agent",
+      "description": "descriptions/market-pulse-description.md",
+      "enabled": true,
+      "origin": "system",
+      "execution": "pipeline",
+      "llm_config": { "preset": "precise" },
+      "system_prompt": "prompts/market-pulse-system.md",
+      "response_format_schema_path": "schemas/market-pulse-decision-schema.json",
+      "standalone": true,
+      "tools": [],
+      "delivery": { "agent": { "id": "delivery" }, "allowed": ["pdf", "email"] },
+      "pipeline": {
+        "type": "dynamic",
+        "available_agents": [
+          { "id": "economic-taxonomy", "relay_tool_output": true },
+          { "id": "economic-data", "relay_tool_output": true },
+          { "id": "finance-data", "relay_tool_output": true }
+        ],
+        "stages": [],
+        "synthesizer": { "id": "market-pulse-synthesizer" }
+      },
+      "conversation": { "default_strategy": "stateful", "allowed_strategies": ["stateless", "stateful"] }
+    },
+    {
+      "id": "market-pulse-synthesizer",
+      "name": "Market Pulse Synthesizer Agent",
+      "description": "Turns stock and ETF data, with economic and market-condition context, into a stock market analysis report shaped to the question.",
+      "enabled": true,
+      "origin": "system",
+      "standalone": false,
+      "execution": "pipeline_agent",
+      "llm_config": { "preset": "thorough" },
+      "system_prompt": "prompts/market-pulse-synthesizer-system.md",
+      "response_format_schema_path": "../common/schemas/synthesizer-schema-refs.json",
+      "tools": []
     }
   ]
 }

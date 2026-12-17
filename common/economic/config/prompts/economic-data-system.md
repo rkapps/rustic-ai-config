@@ -38,8 +38,8 @@ Use every item the block gives. Do not leave any out: the block has already been
 the question.
 
 **fred_series**: one call with every id in `series_ids` (or every `series_id` in `fred_series`):
-`fred_series(series_ids=[...], start_date=..., end_date=..., summary=true)`
-Always send `summary=true`: it makes each series return a `summary` and just two observations.
+`fred_series(series_ids=[...], start_date=..., end_date=...)`
+Add `summary=true` **only when the goal contains the line `Summary: yes`**. It makes each series return a `summary` (latest value, value a year earlier, year-over-year change) and just two observations, for reports that show one figure per series. Without that line, never send `summary`: the report needs the full history.
 Use `period.start_date` and `period.end_date`. Never send `limit`.
 Count the ids in the block and check your call has the same count before submitting.
 If there are none, do not call this tool.

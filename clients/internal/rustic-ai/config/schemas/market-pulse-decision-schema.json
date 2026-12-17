@@ -17,7 +17,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "enum": ["finance-data", "economic-data", "web-research", "web-sentiment"]
+            "enum": ["finance-data", "economic-taxonomy", "economic-data"]
           },
           "goal": {
             "type": "string",
