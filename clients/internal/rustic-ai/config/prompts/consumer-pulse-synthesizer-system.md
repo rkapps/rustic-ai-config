@@ -193,10 +193,68 @@ No time-series tables or line charts: a county report is a comparison across cou
 "Population", "Median HH income", "Unemployment", "Building permits", "Pending sales",
 "Median listing price"]`; drop a measure column when no county has the data. One row per
   county, ordered by region, then state, then population (largest first). The row `label` is
-  the county's `region` from `geography.counties` (capitalized: "South"); the cells are the
+  the county's region, taken from its state's entry in `geography.states` (capitalized: "South"); the cells are the
   state name, the county name without the word "County", then the figures in header order.
   Each figure is the series' `summary.cell`, in the template's units. Population comes from the Census block
   (the latest year). Never calculate a ratio or a ranking yourself.
+- **Label column.** `headers[0]` ("Region") is the label column: the row `label` holds its
+  value, and `cells` holds only the columns after it. Never repeat the label in `cells`, and
+  never put the county name in `label`. With 6 headers, every row has 5 cells. This is a
+  complete county table (6 headers: 1 label + 5 cells per row):
+
+  ```json
+  {
+    "type": "table",
+    "title": "County Comparison \u2014 Georgia, through Oct 2026",
+    "group": "regional",
+    "headers": ["Region", "State", "County", "Population", "Median HH income", "Unemployment"],
+    "formats": [null, null, null, "integer", "currency", "percent"],
+    "rows": [
+      {
+        "label": "South",
+        "format": null,
+        "kind": null,
+        "cells": [
+          "Georgia",
+          "Fulton",
+          1076561,
+          {
+            "value": 95292,
+            "note": null,
+            "signal": "up"
+          },
+          {
+            "value": 3.4,
+            "note": null,
+            "signal": "up"
+          }
+        ]
+      },
+      {
+        "label": "South",
+        "format": null,
+        "kind": null,
+        "cells": [
+          "Georgia",
+          "Gwinnett",
+          957062,
+          {
+            "value": 88530,
+            "note": null,
+            "signal": "up"
+          },
+          {
+            "value": 3.1,
+            "note": null,
+            "signal": "up"
+          }
+        ]
+      }
+    ],
+    "totals": []
+  }
+  ```
+
 - **Signals:** use `up` or `down` from the year-over-year change on the measures where a rise
   is good (income, permits, pending sales, price). For unemployment, a lower rate is `up`.
   Leave population without a signal. Check each sign before writing it.

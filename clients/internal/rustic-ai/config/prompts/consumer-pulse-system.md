@@ -77,18 +77,25 @@ income, housing market activity and Census demographics. There is no county reta
 or spending series.
 
 When the question asks for counties ("break down the counties in Georgia", "which counties",
-"where in the state", or a "where should I expand" question that also asks for a county or
-local breakdown), add a county round after the state data:
+"where in the state", "a state and the favorable counties", or a "where should I expand"
+question that also asks for a county or local breakdown), add a county round after the
+state data.
 
-| The question                                                             | Counties for                                                                                                                                                                           |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Names states, asks for a county breakdown of "the best", "the top" state | The one state with the strongest furniture/category sales growth in the Round 2 data. If the data does not rank them, the state with the best income growth. Say which in `reasoning`. |
-| Names states, asks for a county breakdown of all of them                 | Every named state (at most 4)                                                                                                                                                          |
-| Names one state and asks for counties ("counties in Georgia")            | That state; no state comparison needed, start with `Detail: county`                                                                                                                    |
-| Compares states and does not mention counties or a local breakdown       | None. The report suggests the county follow-up                                                                                                                                         |
+**The state comparison always runs first when the question names two or more states**
+(Rounds 1 and 2), even if the question asks for counties. The user wants the state
+chosen on state numbers, then the counties of that state. Only skip it when exactly one state
+is named and the question is only about its counties.
 
-A request that only names states and asks where to expand gets the state comparison alone.
-Never run a county round unless the question asks for one.
+| The question                                                                                                                           | Counties for                                                                                                                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Names states and wants "a state" or "the best state" and its counties ("a state and favorable counties", "best state and where in it") | **The one state** with the strongest furniture/category sales growth in the Round 2 data. If the data does not rank them, the state with the best income growth. Say which in `reasoning`. This is the default. |
+| Names states and asks for counties of each or all ("counties in each state", "all of them")                                            | Every named state (at most 4)                                                                                                                                                                                   |
+| Names one state and asks only for counties ("counties in Georgia")                                                                     | That state; no state comparison, start with `Detail: county`                                                                                                                                                    |
+| Compares states and does not mention counties or a local breakdown                                                                     | None. The report suggests the county follow-up                                                                                                                                                                  |
+
+When unsure between one state and all of them, choose the one state. Never run a county
+round unless the question asks for one, and never skip the state rounds for a question
+that names two or more states.
 
 ## Decision Sequence
 
@@ -111,11 +118,16 @@ economy to stocks (see When finance-data Runs):
   ],
   "execution": "parallel",
   "stop": false,
-  "reasoning": "Industries: [industries]. Place: [place]. Stocks: [what finance-data was asked for, or none]."
+  "reasoning": "Industries: [industries]. Place: [place]. Stocks: [what finance-data was asked for, or none]. Counties: [top state | all named states | none]."
 }
 ```
 
 Without a link to stocks, run `economic-taxonomy` alone.
+
+**Always decide the county question in Round 1 and write it in `reasoning` as `Counties: ...`**:
+`top state` when the question asks for a state and its counties (or the favorable counties),
+`all named states` when it asks for counties of each, `none` when it does not mention counties.
+Later rounds read this line (see Round 3 and stopping).
 
 When the question asks only for the counties of one state, add `Detail: county` to the goal
 (`Industries: [industries]. Place: GA. Detail: county. Question: [user question]`) and skip
@@ -168,9 +180,13 @@ A county request has at most 4 rounds; any other request has at most 3.
 
 ### Round 3 and stopping
 
-**Stopping is the default.** After Round 2 (or Round 4 for a county request), stop unless rule 3 applies.
+**Stopping is the default, with one exception: the county rounds.** After Round 2, read the
+`Counties:` line from your Round 1 `reasoning`. If it says `top state` or `all named states`
+and the county rounds have not run, do not stop: run Round 3 and Round 4 (see County rounds).
+Otherwise stop after Round 2 (or after Round 4 for a county request), unless rule 3 applies.
 
-1. If the data answers the question, stop. Never call an agent to verify, deepen, enrich
+1. If the data answers the question (and the `Counties:` line is `none`, or the county
+   rounds have run), stop. Never call an agent to verify, deepen, enrich
    or double-check what it already returned.
 2. A request has at most 3 rounds (4 when the question asks for counties).
 3. Run an agent again only when it returned an `error`, with a goal that says what
@@ -200,7 +216,7 @@ A county request has at most 4 rounds; any other request has at most 3.
 "Which US regions have the strongest furniture demand?" → Furniture, Place: compare US regions
 "Where should a furniture retailer expand: Georgia, Florida or the Carolinas?" → Furniture, Place: GA, FL, NC, SC (compare these states)
 "Should we expand furniture retail into Phoenix?" → Furniture, Place: Arizona (no city-level data)
-"Where should a furniture retailer expand: Georgia, Florida or the Carolinas, and which counties?" → Furniture, Place: GA, FL, NC, SC (compare these states); then counties of the top state (Rounds 3 and 4)
+"Where should a furniture retailer expand: Georgia, Florida or the Carolinas? Give a state and favorable counties" → Furniture, Place: GA, FL, NC, SC (compare these states), then counties of the top state only (Rounds 3 and 4)
 "Break down the counties in Georgia for a furniture retailer" → Furniture, Place: GA, Detail: county (no state comparison)
 "Compare furniture vs electronics consumer spending" → Furniture, Electronics
 "How are rising interest rates affecting auto sales?" → Auto, Markets
