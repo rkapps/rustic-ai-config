@@ -1,121 +1,5 @@
 [
   {
-    "id": "county_furniture_ACTLISCOUcounty_fips_int",
-    "level": "county",
-    "industry": "furniture",
-    "series_id": "ACTLISCOU{county_fips_int}",
-    "name": "Active Listing Count in {county_name}, {state_code}",
-    "category": "housing_demand",
-    "frequency": "m",
-    "description": "Number of active home listings in {county_name} (monthly, Realtor.com)",
-    "source": "FRED",
-    "id_type": "template",
-    "placeholders": [
-      "county_fips_int"
-    ],
-    "notes": null,
-    "enabled": true,
-    "last_updated": null,
-    "series_count": null,
-    "latest_date": null,
-    "not_found": [],
-    "units": null,
-    "concept": "active_listing_count"
-  },
-  {
-    "id": "county_furniture_MEDDAYONMARMMcounty_fips_int",
-    "level": "county",
-    "industry": "furniture",
-    "series_id": "MEDDAYONMARMM{county_fips_int}",
-    "name": "Median Days on Market in {county_name}, {state_code}",
-    "category": "housing_demand",
-    "frequency": "m",
-    "description": "Median days a listing stays on the market in {county_name} (monthly, Realtor.com)",
-    "source": "FRED",
-    "id_type": "template",
-    "placeholders": [
-      "county_fips_int"
-    ],
-    "notes": null,
-    "enabled": true,
-    "last_updated": null,
-    "series_count": null,
-    "latest_date": null,
-    "not_found": [],
-    "units": null,
-    "concept": "median_days_on_market"
-  },
-  {
-    "id": "county_furniture_MEDLISPRIcounty_fips_int",
-    "level": "county",
-    "industry": "furniture",
-    "series_id": "MEDLISPRI{county_fips_int}",
-    "name": "Median Listing Price in {county_name}, {state_code}",
-    "category": "housing_demand",
-    "frequency": "m",
-    "description": "Median home listing price in {county_name} (monthly, Realtor.com)",
-    "source": "FRED",
-    "id_type": "template",
-    "placeholders": [
-      "county_fips_int"
-    ],
-    "notes": null,
-    "enabled": true,
-    "last_updated": null,
-    "series_count": null,
-    "latest_date": null,
-    "not_found": [],
-    "units": null,
-    "concept": "median_listing_price"
-  },
-  {
-    "id": "county_furniture_NEWLISCOUcounty_fips_int",
-    "level": "county",
-    "industry": "furniture",
-    "series_id": "NEWLISCOU{county_fips_int}",
-    "name": "New Listing Count in {county_name}, {state_code}",
-    "category": "housing_demand",
-    "frequency": "m",
-    "description": "Number of new home listings in {county_name} (monthly, Realtor.com). Home sales activity drives furniture demand.",
-    "source": "FRED",
-    "id_type": "template",
-    "placeholders": [
-      "county_fips_int"
-    ],
-    "notes": null,
-    "enabled": true,
-    "last_updated": null,
-    "series_count": null,
-    "latest_date": null,
-    "not_found": [],
-    "units": null,
-    "concept": "new_listing_count"
-  },
-  {
-    "id": "county_furniture_county_unemployment_lookup",
-    "level": "county",
-    "industry": "furniture",
-    "series_id": "{county_unemployment_series_id}",
-    "name": "Unemployment Rate in {county_name}",
-    "category": "consumer_health",
-    "frequency": "m",
-    "description": "Unemployment rate in {county_name} (monthly, not seasonally adjusted)",
-    "source": "FRED",
-    "id_type": "lookup",
-    "placeholders": [
-      "county_unemployment_series_id",
-      "county_name"
-    ],
-    "notes": "Cannot be built from a pattern (for example AZPIMA9URN); resolve per county from the FRED tag listing",
-    "enabled": true,
-    "last_updated": null,
-    "series_count": null,
-    "latest_date": null,
-    "not_found": [],
-    "units": null,
-    "concept": "unemployment_rate"
-  },
-  {
     "id": "metro_furniture_SMUseries_state_fipscbsa_code4200000001",
     "level": "metro",
     "industry": "furniture",
@@ -126,10 +10,7 @@
     "description": "All employees in retail trade in {metro_name} (monthly, thousands, not seasonally adjusted). Furniture-retailer detail is not published for metros, so total retail is the local proxy.",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "series_state_fips",
-      "cbsa_code"
-    ],
+    "placeholders": ["series_state_fips", "cbsa_code"],
     "notes": null,
     "enabled": true,
     "last_updated": null,
@@ -150,9 +31,7 @@
     "description": "Unemployment rate in {metro_name} (monthly). IDs are a 4-letter abbreviation + 3 digits + UR (smoothed seasonally adjusted) or URN (not seasonally adjusted). The first digit is an arbitrary disambiguator (AUST448, DALL148, PHOE004), so the ID cannot be built; it is looked up per store.",
     "source": "FRED",
     "id_type": "lookup",
-    "placeholders": [
-      "metro_unemployment_code"
-    ],
+    "placeholders": ["metro_unemployment_code"],
     "notes": "Cannot be built from a pattern; resolve per geography from the FRED tag listing",
     "enabled": true,
     "last_updated": null,
@@ -1433,9 +1312,7 @@
     "description": "Year-over-year percent change in retail sales at clothing and clothing accessory stores in {state_name} (monthly, Census experimental state estimate)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_code"
-    ],
+    "placeholders": ["state_code"],
     "notes": "Not every state publishes this series; the loader records the gaps in not_found.",
     "enabled": true,
     "last_updated": null,
@@ -1456,9 +1333,7 @@
     "description": "All employees at clothing, clothing accessories, shoe and jewelry retailers in {state_name} (monthly, thousands, not seasonally adjusted)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_fips"
-    ],
+    "placeholders": ["state_fips"],
     "notes": "Not every state publishes this series; the loader records the gaps in not_found.",
     "enabled": true,
     "last_updated": null,
@@ -1479,9 +1354,7 @@
     "description": "Year-over-year percent change in retail sales at motor vehicle and parts dealers in {state_name} (monthly, Census experimental state estimate)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_code"
-    ],
+    "placeholders": ["state_code"],
     "notes": "Not every state publishes this series; the loader records the gaps in not_found.",
     "enabled": true,
     "last_updated": null,
@@ -1502,9 +1375,7 @@
     "description": "All employees at automobile dealers in {state_name} (monthly, thousands, not seasonally adjusted)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_fips"
-    ],
+    "placeholders": ["state_fips"],
     "notes": "Not every state publishes this series; the loader records the gaps in not_found.",
     "enabled": true,
     "last_updated": null,
@@ -1525,9 +1396,7 @@
     "description": "Year-over-year percent change in retail sales at electronics and appliance stores in {state_name} (monthly, Census experimental state estimate)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_code"
-    ],
+    "placeholders": ["state_code"],
     "notes": "Not every state publishes this series; the loader records the gaps in not_found.",
     "enabled": true,
     "last_updated": null,
@@ -1548,9 +1417,7 @@
     "description": "All employees at electronics and appliance retailers in {state_name} (monthly, thousands, not seasonally adjusted)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_fips"
-    ],
+    "placeholders": ["state_fips"],
     "notes": "Not every state publishes this series; the loader records the gaps in not_found.",
     "enabled": true,
     "last_updated": null,
@@ -1571,9 +1438,7 @@
     "description": "Year-over-year percent change in retail sales at furniture and home furnishings stores in {state_name} (monthly, Census experimental state estimate)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_code"
-    ],
+    "placeholders": ["state_code"],
     "notes": null,
     "enabled": true,
     "last_updated": null,
@@ -1594,9 +1459,7 @@
     "description": "All employees in retail trade in {state_name} (monthly, thousands, seasonally adjusted)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_fips"
-    ],
+    "placeholders": ["state_fips"],
     "notes": null,
     "enabled": true,
     "last_updated": null,
@@ -1617,9 +1480,7 @@
     "description": "All employees in furniture and related product manufacturing in {state_name} (monthly, thousands, not seasonally adjusted). Not published for every state.",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_fips"
-    ],
+    "placeholders": ["state_fips"],
     "notes": null,
     "enabled": true,
     "last_updated": null,
@@ -1640,9 +1501,7 @@
     "description": "All employees at furniture, home furnishings, electronics and appliance retailers in {state_name} (monthly, thousands, not seasonally adjusted). Fallback when the furniture-only series 4244910001 is not published for the state.",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_fips"
-    ],
+    "placeholders": ["state_fips"],
     "notes": "Fallback for 4244910001 where the furniture-only series is not published (for example Arizona)",
     "enabled": true,
     "last_updated": null,
@@ -1663,9 +1522,7 @@
     "description": "All employees at furniture and home furnishings retailers in {state_name} (monthly, thousands, not seasonally adjusted)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_fips"
-    ],
+    "placeholders": ["state_fips"],
     "notes": null,
     "enabled": true,
     "last_updated": null,
@@ -1686,9 +1543,7 @@
     "description": "New private housing units authorized by building permits in {state_name} (monthly, not seasonally adjusted)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_code"
-    ],
+    "placeholders": ["state_code"],
     "notes": null,
     "enabled": true,
     "last_updated": null,
@@ -1709,9 +1564,7 @@
     "description": "GDP (value added) of furniture and related product manufacturing in {state_name} (annual, millions of dollars). Not published for every state.",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_code"
-    ],
+    "placeholders": ["state_code"],
     "notes": null,
     "enabled": true,
     "last_updated": null,
@@ -1732,9 +1585,7 @@
     "description": "All-industry GDP of {state_name} (quarterly, millions of dollars, seasonally adjusted annual rate)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_code"
-    ],
+    "placeholders": ["state_code"],
     "notes": null,
     "enabled": true,
     "last_updated": null,
@@ -1755,9 +1606,7 @@
     "description": "Total personal income in {state_name} (quarterly, millions of dollars, seasonally adjusted annual rate)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_code"
-    ],
+    "placeholders": ["state_code"],
     "notes": null,
     "enabled": true,
     "last_updated": null,
@@ -1778,9 +1627,7 @@
     "description": "GDP (value added) of retail trade in {state_name} (quarterly, millions of dollars, seasonally adjusted annual rate)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_code"
-    ],
+    "placeholders": ["state_code"],
     "notes": null,
     "enabled": true,
     "last_updated": null,
@@ -1801,9 +1648,7 @@
     "description": "All-transactions house price index for {state_name} (quarterly)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_code"
-    ],
+    "placeholders": ["state_code"],
     "notes": null,
     "enabled": true,
     "last_updated": null,
@@ -1824,9 +1669,7 @@
     "description": "Unemployment rate in {state_name} (monthly, seasonally adjusted)",
     "source": "FRED",
     "id_type": "template",
-    "placeholders": [
-      "state_code"
-    ],
+    "placeholders": ["state_code"],
     "notes": null,
     "enabled": true,
     "last_updated": null,

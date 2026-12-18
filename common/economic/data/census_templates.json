@@ -128,5 +128,83 @@
     "series_count": null,
     "latest_date": null,
     "not_found": []
+  },
+  {
+    "id": "acs5_B11001_001E",
+    "dataset": "acs5",
+    "variable": "B11001_001E",
+    "name": "Total households",
+    "description": "Households: the number of buying units, which sets how many customers a market holds",
+    "notes": null,
+    "enabled": true,
+    "last_updated": null,
+    "series_count": null,
+    "latest_date": null,
+    "not_found": []
+  },
+  {
+    "id": "acs5_B19025_001E",
+    "dataset": "acs5",
+    "variable": "B19025_001E",
+    "name": "Aggregate household income",
+    "description": "Total income of all households in dollars: market spending power",
+    "notes": null,
+    "enabled": true,
+    "last_updated": null,
+    "series_count": null,
+    "latest_date": null,
+    "not_found": []
+  },
+  {
+    "id": "acs5_B25064_001E",
+    "dataset": "acs5",
+    "variable": "B25064_001E",
+    "name": "Median gross rent",
+    "description": "Median monthly gross rent: housing cost burden for renters",
+    "notes": null,
+    "enabled": true,
+    "last_updated": null,
+    "series_count": null,
+    "latest_date": null,
+    "not_found": []
+  },
+  {
+    "id": "acs5_B17001_001E",
+    "dataset": "acs5",
+    "variable": "B17001_001E",
+    "name": "Population with poverty status determined",
+    "description": "Base for the poverty rate (divide population below poverty level by this)",
+    "notes": null,
+    "enabled": true,
+    "last_updated": null,
+    "series_count": null,
+    "latest_date": null,
+    "not_found": []
+  },
+  {
+    "id": "acs5_B15003_001E",
+    "dataset": "acs5",
+    "variable": "B15003_001E",
+    "name": "Population age 25 and over",
+    "description": "Base for the education rate (divide bachelor's degree holders by this)",
+    "notes": null,
+    "enabled": true,
+    "last_updated": null,
+    "series_count": null,
+    "latest_date": null,
+    "not_found": []
+  },
+  {
+    "id": "acs5_B23025_003E",
+    "dataset": "acs5",
+    "variable": "B23025_003E",
+    "name": "Labor force",
+    "description": "Base for the employment rate (divide employed population by this)",
+    "notes": null,
+    "enabled": true,
+    "last_updated": null,
+    "series_count": null,
+    "latest_date": null,
+    "not_found": []
   }
 ]
