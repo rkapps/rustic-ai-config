@@ -61,11 +61,12 @@
       "api_key_env": "TOGETHER_API_KEY",
       "default_model": "MiniMaxAI/MiniMax-M3",
       "models": [
-        { "id": "zai-org/GLM-5.3", "enabled": true, "context_window": 1048576, "max_output_tokens": 131072 },
-        { "id": "zai-org/GLM-5.3-Flash", "enabled": true, "context_window": 1048576 },
+        { "id": "zai-org/GLM-5.3", "enabled": false, "context_window": 1048576, "max_output_tokens": 131072 },
+        { "id": "zai-org/GLM-5.3-Flash", "enabled": false, "context_window": 1048576 },
         { "id": "moonshotai/Kimi-K3", "enabled": true, "context_window": 1048576 },
         { "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017", "enabled": true, "context_window": 1048576 },
-        { "id": "MiniMaxAI/MiniMax-M3", "enabled": true, "context_window": 524288 }
+        { "id": "MiniMaxAI/MiniMax-M3", "enabled": true, "context_window": 524288 },
+        { "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214", "enabled": true, "context_window": 524288 }
       ]
     },
     {
