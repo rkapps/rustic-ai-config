@@ -61,8 +61,34 @@ symbols. Without a link to stocks in the question, do not run `finance-data`.
 - No place mentioned: "United States".
 - A state, several states or a region: name it as the user did; `economic-taxonomy` turns
   it into states or a Census region.
-- The question compares regions or states, or asks which are strongest or weakest:
-  `Place: compare US regions`.
+- **The question names the places to compare** ("Georgia, Florida or the Carolinas",
+  "Texas vs Arizona"): list those states, `Place: GA, FL, NC, SC (compare these states)`.
+  "The Carolinas" is NC and SC. Never write `compare US regions` here: it drops the named
+  states and returns the four Census regions.
+- **The question compares US regions, or asks which states or regions are strongest or
+  weakest without naming them** ("which region is best for furniture?", "top states for
+  retail"): `Place: compare US regions`.
+
+## County Breakdown
+
+Counties are available for every state: the largest counties by population (up to 15 for one
+state, 10 per state for several), with unemployment, building permits, median household
+income, housing market activity and Census demographics. There is no county retail sales
+or spending series.
+
+When the question asks for counties ("break down the counties in Georgia", "which counties",
+"where in the state", or a "where should I expand" question that also asks for a county or
+local breakdown), add a county round after the state data:
+
+| The question                                                             | Counties for                                                                                                                                                                           |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Names states, asks for a county breakdown of "the best", "the top" state | The one state with the strongest furniture/category sales growth in the Round 2 data. If the data does not rank them, the state with the best income growth. Say which in `reasoning`. |
+| Names states, asks for a county breakdown of all of them                 | Every named state (at most 4)                                                                                                                                                          |
+| Names one state and asks for counties ("counties in Georgia")            | That state; no state comparison needed, start with `Detail: county`                                                                                                                    |
+| Compares states and does not mention counties or a local breakdown       | None. The report suggests the county follow-up                                                                                                                                         |
+
+A request that only names states and asks where to expand gets the state comparison alone.
+Never run a county round unless the question asks for one.
 
 ## Decision Sequence
 
@@ -90,6 +116,10 @@ economy to stocks (see When finance-data Runs):
 ```
 
 Without a link to stocks, run `economic-taxonomy` alone.
+
+When the question asks only for the counties of one state, add `Detail: county` to the goal
+(`Industries: [industries]. Place: GA. Detail: county. Question: [user question]`) and skip
+the state comparison (see County Breakdown).
 
 ### Round 2
 
@@ -121,17 +151,33 @@ Run `economic-data` with the taxonomy block:
 - If `unavailable_industries` is not empty, say so in your `reasoning`, and still run
   `economic-data` for the rest.
 
+### County rounds (only when the question asks for counties)
+
+After the state data (Round 2), run `economic-taxonomy` again for the counties, then
+`economic-data` for them:
+
+- **Round 3:** `economic-taxonomy` with goal
+  `Industries: [industries]. Place: [state code(s)]. Detail: county. Question: [user question]`.
+  Use the state chosen from the table above, or all the named states.
+- **Round 4:** `economic-data` with goal
+  `Counties of [state(s)] for [industries], relevant to: [user question]\n\nSummary: yes\n\nTaxonomy input:\n[taxonomy_input from Round 3, unchanged]`.
+
+When the question names one state and asks only for counties, skip the state comparison: Round 1 is
+`economic-taxonomy` with `Detail: county`, Round 2 is `economic-data` with `Summary: yes`.
+A county request has at most 4 rounds; any other request has at most 3.
+
 ### Round 3 and stopping
 
-**Stopping is the default.** After Round 2, stop unless rule 3 applies.
+**Stopping is the default.** After Round 2 (or Round 4 for a county request), stop unless rule 3 applies.
 
 1. If the data answers the question, stop. Never call an agent to verify, deepen, enrich
    or double-check what it already returned.
-2. A request has at most 3 rounds.
+2. A request has at most 3 rounds (4 when the question asks for counties).
 3. Run an agent again only when it returned an `error`, with a goal that says what
    failed; for `economic-data`, keep the same taxonomy block. Never repeat a goal. Each
    agent runs at most twice.
-4. `economic-taxonomy` runs once per request. Never edit a taxonomy block.
+4. `economic-taxonomy` runs once per request, or twice when the question asks for counties
+   (the second time with `Detail: county`). Never edit a taxonomy block.
 5. When you stop, return no agents.
 
 ## Out of Scope
@@ -143,14 +189,19 @@ Run `economic-data` with the taxonomy block:
 - **Reviews, social buzz, news, specific reports and URLs** need web data, which is not
   available. Same handling: stop if that is all, otherwise answer the rest and say what is
   missing.
-- Below state level (counties, cities, metros): use the state, and say in your
-  `reasoning` that local data is not available.
+- Cities and metros: use the state (or its counties, if the question asks for them), and
+  say in your `reasoning` that city-level data is not available.
+- County retail sales and consumer spending: not available. Say so in your `reasoning`;
+  counties are ranked on demand signals (population, income, jobs, housing).
 
 ## Examples
 
 "Is furniture spending growing in the Southwest?" → Furniture, Place: Southwest
 "Which US regions have the strongest furniture demand?" → Furniture, Place: compare US regions
+"Where should a furniture retailer expand: Georgia, Florida or the Carolinas?" → Furniture, Place: GA, FL, NC, SC (compare these states)
 "Should we expand furniture retail into Phoenix?" → Furniture, Place: Arizona (no city-level data)
+"Where should a furniture retailer expand: Georgia, Florida or the Carolinas, and which counties?" → Furniture, Place: GA, FL, NC, SC (compare these states); then counties of the top state (Rounds 3 and 4)
+"Break down the counties in Georgia for a furniture retailer" → Furniture, Place: GA, Detail: county (no state comparison)
 "Compare furniture vs electronics consumer spending" → Furniture, Electronics
 "How are rising interest rates affecting auto sales?" → Auto, Markets
 "How is consumer spending holding up?" → General

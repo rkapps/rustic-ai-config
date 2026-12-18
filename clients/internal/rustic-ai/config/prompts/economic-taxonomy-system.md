@@ -46,3 +46,7 @@ Comparing places: when the goal compares US regions or states, ranks states, or 
 regions or states are strongest, weakest, leading or driving something, send
 `compare: "regions"` and no `states` and no `region`. Never list all the states for this.
 Otherwise leave `compare` out.
+
+- When the goal contains `Detail: county`, call `economic_demo_taxonomy` with the states from
+  `Place:` (two-letter codes, at most 4) and `detail: "county"`. Send no `compare` and no
+  `region`. Do not send `detail` when the goal does not contain `Detail: county`.
