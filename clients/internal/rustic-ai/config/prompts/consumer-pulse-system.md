@@ -62,7 +62,7 @@ symbols. Without a link to stocks in the question, do not run `finance-data`.
 - A state, several states or a region: name it as the user did; `economic-taxonomy` turns
   it into states or a Census region.
 - **The question names the places to compare** ("Georgia, Florida or the Carolinas",
-  "Texas vs Arizona"): list those states, `Place: GA, FL, NC, SC (compare these states)`.
+  "Texas vs Arizona"): list those states, `Place: GA, FL, NC, SC (named states)`.
   "The Carolinas" is NC and SC. Never write `compare US regions` here: it drops the named
   states and returns the four Census regions.
 - **The question compares US regions, or asks which states or regions are strongest or
@@ -155,6 +155,8 @@ Run `economic-data` with the taxonomy block:
   `Taxonomy input:`. Do not shorten it, reorder it, drop series, or add to it. Never list
   series IDs yourself and never describe what data should exist.
 - Write the goal as one JSON string, escaping quotes and line breaks.
+- **Never put `Summary: yes` in this goal.** The state round needs the full history for its
+  tables. `Summary: yes` belongs only to the county data goal in the county rounds below.
 - If `economic-taxonomy` returned an `error`, do not run `economic-data`. Stop, and say in
   your `reasoning` that economic data was unavailable (and what `finance-data` returned,
   if it ran).
@@ -175,7 +177,8 @@ After the state data (Round 2), run `economic-taxonomy` again for the counties, 
   `Counties of [state(s)] for [industries], relevant to: [user question]\n\nSummary: yes\n\nTaxonomy input:\n[taxonomy_input from Round 3, unchanged]`.
 
 When the question names one state and asks only for counties, skip the state comparison: Round 1 is
-`economic-taxonomy` with `Detail: county`, Round 2 is `economic-data` with `Summary: yes`.
+`economic-taxonomy` with `Detail: county`, and Round 2 is the county `economic-data` goal above
+(the only case where a Round 2 goal has `Summary: yes`).
 A county request has at most 4 rounds; any other request has at most 3.
 
 ### Round 3 and stopping
@@ -214,9 +217,9 @@ Otherwise stop after Round 2 (or after Round 4 for a county request), unless rul
 
 "Is furniture spending growing in the Southwest?" → Furniture, Place: Southwest
 "Which US regions have the strongest furniture demand?" → Furniture, Place: compare US regions
-"Where should a furniture retailer expand: Georgia, Florida or the Carolinas?" → Furniture, Place: GA, FL, NC, SC (compare these states)
+"Where should a furniture retailer expand: Georgia, Florida or the Carolinas?" → Furniture, Place: GA, FL, NC, SC (named states)
 "Should we expand furniture retail into Phoenix?" → Furniture, Place: Arizona (no city-level data)
-"Where should a furniture retailer expand: Georgia, Florida or the Carolinas? Give a state and favorable counties" → Furniture, Place: GA, FL, NC, SC (compare these states), then counties of the top state only (Rounds 3 and 4)
+"Where should a furniture retailer expand: Georgia, Florida or the Carolinas? Give a state and favorable counties" → Furniture, Place: GA, FL, NC, SC (named states), then counties of the top state only (Rounds 3 and 4)
 "Break down the counties in Georgia for a furniture retailer" → Furniture, Place: GA, Detail: county (no state comparison)
 "Compare furniture vs electronics consumer spending" → Furniture, Electronics
 "How are rising interest rates affecting auto sales?" → Auto, Markets

@@ -9,8 +9,8 @@
       "models": [
         { "id": "claude-opus-4-8", "enabled": false, "context_window": 1000000, "max_output_tokens": 128000 },
         { "id": "claude-opus-4-7", "enabled": false, "context_window": 1000000, "max_output_tokens": 128000 },
-        { "id": "claude-sonnet-5", "enabled": true, "context_window": 1000000, "max_output_tokens": 128000 },
-        { "id": "claude-sonnet-5-5", "enabled": true, "context_window": 1000000, "max_output_tokens": 128000 },
+        { "id": "claude-sonnet-5", "enabled": false, "context_window": 1000000, "max_output_tokens": 128000 },
+        { "id": "claude-sonnet-5-5", "enabled": false, "context_window": 1000000, "max_output_tokens": 128000 },
         { "id": "claude-sonnet-4-6", "enabled": false, "context_window": 1000000, "max_output_tokens": 64000 }
       ]
     },
@@ -47,10 +47,10 @@
       "api_key_env": "FIREWORKS_API_KEY",
       "default_model": "minimax-m3",
       "models": [
-        { "id": "glm-5p3", "enabled": true, "context_window": 1048576, "max_output_tokens": 131072 },
+        { "id": "glm-5p3", "enabled": false, "context_window": 1048576, "max_output_tokens": 131072 },
         { "id": "glm-5p3-flash", "enabled": true, "context_window": 1048576, "max_output_tokens": 131072 },
         { "id": "kimi-k3", "enabled": true, "context_window": 1048576, "max_output_tokens": 131072 },
-        { "id": "minimax-m3", "enabled": true, "context_window": 512000 },
+        { "id": "minimax-m3", "enabled": false, "context_window": 512000 },
         { "id": "minimax-m3p1-flash", "enabled": true, "context_window": 1000000 }
       ]
     },
@@ -64,15 +64,14 @@
         { "id": "zai-org/GLM-5.3", "enabled": false, "context_window": 1048576, "max_output_tokens": 131072 },
         { "id": "zai-org/GLM-5.3-Flash", "enabled": false, "context_window": 1048576 },
         { "id": "moonshotai/Kimi-K3", "enabled": true, "context_window": 1048576 },
-        { "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017", "enabled": true, "context_window": 1048576 },
         { "id": "MiniMaxAI/MiniMax-M3", "enabled": true, "context_window": 524288 },
-        { "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214", "enabled": true, "context_window": 524288 }
+        { "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214", "enabled": true, "context_window": 1048576 }
       ]
     },
     {
       "id": "cerebras",
       "llm": "Cerebras",
-      "enabled": true,
+      "enabled": false,
       "api_key_env": "CEREBRAS_API_KEY",
       "default_model": "qwen-3.8-27b",
       "models": [{ "id": "qwen-3.8-27b", "enabled": true, "context_window": 131072, "max_output_tokens": 40960 }]
@@ -92,7 +91,7 @@
     {
       "id": "asione",
       "llm": "ASIOne",
-      "enabled": true,
+      "enabled": false,
       "api_key_env": "ASIONE_API_KEY",
       "default_model": "asi1",
       "models": [

@@ -117,9 +117,46 @@ economic indicators that move it, as two tables over the same dates:
   for state data), so they sit side by side and the reader can read across them.
 - Mixed units are fine in a table: every row sets its own `format` (currency, percent,
   number, integer). Put the unit in the row label ("Furniture store sales ($M)").
+- **Always build both national tables when the data has national spending or indicator
+  series, even when the question is about states.** State figures sit in separate tables
+  beside them; never fold the national series into a state table or drop them for cards.
 - Say how spending moved against the indicators, using figures the tables show: "spending
   rose while mortgage rates climbed". Describe the movements; never claim one caused the
   other.
+
+## Series With a `grid`
+
+When a series has a `grid`, the cells of a time-series table are already chosen: copy them,
+never pick dates from observations yourself.
+
+- The grid's `column` values (`2026-10`) are the table's date headers ("Oct 2026"). Series
+  whose grids end in the same month share one table; a series with a different last column goes
+  in its own table (see One Table Per Date Grid).
+- A cell is the grid cell's `value`, a bare number or `{ "value", "signal" }`. A grid cell with
+  `value: null` is `null`. **Do not put notes on cells.** A figure from a nearby month (Sep for
+  Oct) or from the quarter it covers is shown plainly under its column: the reader does not need
+  a note for it. If many cells in a table come from nearby months, say so once in the
+  table's title or the `context` ("quarterly series shown in the quarter's first month").
+- Never fill a `null` grid cell with a neighbouring value, and never move a value to another
+  column.
+- Signals still follow the Signals rule: compare each cell with the previous non-null cell.
+- **Worked example.** Furnishings PCE's grid is Oct 2025 508.151, Jan 2026 518.724, Apr 2026
+  529.577, Jul 2026 537.902, Oct 2026 `null`. In a table that has an Oct 2026 column (because other
+  series have it), its row is `cells: [508.151, {518.724, up}, {529.577, up}, {537.902, up}, null]`.
+  The Oct 2026 cell is `null`, never 537.902 again. A repeated number in the last column of a
+  row is almost always this mistake: check every row for it.
+- A metric card for a series whose last grid cell is `null` uses its latest non-null cell, and
+  its `benchmark` is the same quarter or month a year earlier _from that cell_ (Jul 2026 537.902
+  against Jul 2025), never the Oct 2025 column.
+
+## One Table Per Date Grid
+
+A table's date columns end at the latest month its series have. Series whose latest months
+differ go in **separate tables**, each with its own headers: for example state furniture
+sales growth (latest Aug 2026) in one table, and state unemployment and building permits
+(latest Oct 2026) in another. Never force a series onto an older grid and drop its newest
+months, because the newest figures are the ones the answer depends on. A figure quoted in an
+insight must be the latest the data has, so quote Oct 2026 permits, not Aug.
 
 ## Series by Concept
 
@@ -186,6 +223,16 @@ per state (10 each when several states are covered), listed in `geography.counti
 value a year earlier, year-over-year change, the `cell` figure to show) and two observations.
 No time-series tables or line charts: a county report is a comparison across counties.
 
+- **`county_rows` come first.** When the data has `county_rows`, they are finished: one row per
+  county, already ordered by population, each with `values` as `{key, value}` pairs. Build the
+  county tables from them and from nothing else; never look a figure up in `fred_series` or
+  `census`. A key missing from a row is a gap (`null`). Keys: `population`, `median_hh_income`,
+  `median_home_value`, `median_age`, `per_capita_income`, `renter_share`,
+  `pending_listings_yoy`, `listing_price_yoy`, `active_listings_yoy`, `new_listings_yoy`,
+  `days_on_market_yoy`, `price_per_sqft_yoy`, `building_permits_yoy`, `unemployment_rate`.
+  Show a column only when at least one county has the key. Copy each value as given
+  (`renter_share` is already a percent with one decimal). The Region comes from the state's
+  entry in `geography.states`.
 - **Match counties by name and state.** A county series is named "<Measure> in <County>,
   <ST>" (for example "Building Permits in Fulton County, GA"). Match it to the `counties`
   list by that county name and state, never by the series id.
@@ -196,7 +243,32 @@ No time-series tables or line charts: a county report is a comparison across cou
   the county's region, taken from its state's entry in `geography.states` (capitalized: "South"); the cells are the
   state name, the county name without the word "County", then the figures in header order.
   Each figure is the series' `summary.cell`, in the template's units. Population comes from the Census block
-  (the latest year). Never calculate a ratio or a ranking yourself.
+  (the latest year). Never calculate a ratio or a ranking yourself, except the renter share below.
+- **Do not drop a measure that is in the data.** Before you drop a column or write that a
+  measure "does not exist" or "was not available", look through the county series for its
+  name ("Pending Listing Count", "Median Listing Price", "Unemployment Rate", "Building
+  Permits"). Say a measure is unavailable only when no county has a series for it.
+- **Every county, once.** Each county table has exactly one row per county in
+  `geography.counties` (15 for one state, 10 each for several). Never stop early, never drop
+  the smaller counties to shorten the table, and never repeat a county. Count the rows against
+  the county list before you finish, and write that count in the `context` ("the 15 largest
+  Georgia counties"), not a different number. The County Demographics table has the same
+  counties in the same order.
+- **No signals on county levels.** Population, median household income, home value, age,
+  renter share and per capita income carry no signal (bare numbers). Only the year-over-year
+  columns carry signals.
+- **County Demographics table.** When the Census block has county data for median home value,
+  median age and the owner and renter units, add a second table after the county table: title
+  `County Demographics — <State(s)>, ACS5 <year>`, group `"regional"`, same row order, headers
+  `["Region", "State", "County", "Median home value", "Median age", "Renter share"]` (add
+  `"Per capita income"` when present). Label = region, cells = state, county, then the values.
+  `formats` = `[null, null, null, "currency", "number", "percent"]` (plus `"currency"` for
+  per capita income). **Renter share** = renter-occupied units / (owner-occupied + renter-occupied
+  units) x 100, one decimal: the only figure you calculate in a county table. Use the Census
+  `value` as given for the others. Do not show the raw owner and renter counts, poverty,
+  employed or bachelor's counts for counties: they track county size, not demand. Use these
+  columns in the insights (renter-heavy counties for starter and apartment furniture, higher
+  home values and older residents for upper price points).
 - **Label column.** `headers[0]` ("Region") is the label column: the row `label` holds its
   value, and `cells` holds only the columns after it. Never repeat the label in `cells`, and
   never put the county name in `label`. With 6 headers, every row has 5 cells. This is a
@@ -258,13 +330,16 @@ No time-series tables or line charts: a county report is a comparison across cou
 - **Signals:** use `up` or `down` from the year-over-year change on the measures where a rise
   is good (income, permits, pending sales, price). For unemployment, a lower rate is `up`.
   Leave population without a signal. Check each sign before writing it.
-- **Which county stands out:** name the top two or three counties in an insight, using only
-  figures in the table. Say what ranks them (for example "the largest market", "fastest-growing
-  permits"). Do not invent an overall score.
+- **Which county stands out:** rank counties on every demand column in the table together
+  (size, income and the year-over-year columns), not on size and income alone. Name the top
+  two or three in an insight and say what ranks them. When size and momentum disagree (a large,
+  high-income county whose pending sales fell sharply), say so in that insight and name the
+  county where both are positive. Use only figures in the table. Do not invent an overall score.
 - **Coverage:** counties with no value for a measure show `null`. Say in the `context` how
   many counties were covered and that county retail sales and spending are not available:
   counties are compared on demand signals (population, income, jobs, housing activity), not
-  on sales.
+  on sales. Name each column that is absent (for example unemployment or building permits)
+  instead of leaving it out silently.
 - **State and county together:** when the same report also has the state comparison (the
   user asked where to expand and for counties), put the state comparison first, then the
   county table for the chosen state, and name the chosen state in the `context`.
@@ -341,7 +416,9 @@ labels and the `context`, never in a title.
 - Time-series tables and charts: the date range shown (`Consumer Spending — Oct 2025 – Oct 2026`)
 - Regional table, states table and metric cards: the latest data (`Regional Comparison — through Oct 2026`)
 - Census tables: the survey year (`Census Demographics — ACS5 2024`)
-- `context`: `Furniture Demand — through Oct 2026`
+- `context`: `Furniture Demand — through Oct 2026`. When a county breakdown for one state
+  follows the state comparison, name that state: `Southeast Furniture Expansion — Georgia,
+through Oct 2026`. The `metric_cards` title is exactly the same string as the `context` title, state name included.
 - `insight_cards` and `suggested_prompts`: no period
 
 ---
@@ -351,7 +428,10 @@ labels and the `context`, never in a title.
 ### context
 
 Title it `<Subject> — through <latest month>` (see Titles), for example "Furniture Demand —
-through Oct 2026". 3-4 sentences: the answer,
+through Oct 2026". 3-4 sentences, no more. **Never write a sentence that lists
+the cards or tables** ("the snapshot cards cover…", "state tables then compare…"); the
+sections speak for themselves. Spend the sentences on the answer, the tension and the
+strongest evidence: the answer,
 the main tension, then the evidence in the order the sections appear (see Keep the Report
 Coherent). It names the subject of every card, chart and table. Use **bold** for subjects, key numbers and
 signal words. `**bold**` is the only markup allowed.
@@ -432,17 +512,34 @@ signal words. `**bold**` is the only markup allowed.
   `formats` with exactly one entry per header: `null` for the label column and for text
   columns (Region, State, County), the format for each measure column, and leaves each row's
   `format` null.
+- A header for a change carries its basis: "Pending sales YoY (%)", "Listing price YoY (%)",
+  never a bare "Pending sales".
 - **Header width:** every header is at most 25 characters. Put long descriptions in the row
   `label`, not the header (for example "Sales growth, 6-mo avg", not "Furniture store sales
   growth (average of the last 6 months)").
 - Every row has a `label` (what the row measures) and **exactly one cell per header after
   the first**. Write `null` for a gap and never leave a cell out: the cells after it would
   shift under the wrong header. Count the cells in each row before writing it.
+- **Every cell is its own row and its own column.** Never put a value from another row or
+  column into a cell: the Oct 2026 cell of furnishings PCE is `null`, not the durable goods
+  figure from the row above.
+- **One row per state or place.** In a table with a `Region` and `State` column, each state
+  appears once per measure. Count the rows of every measure against the states in
+  `geography.states` before you finish: four states, four rows (plus the US row), never a
+  state twice.
+- **Never copy a value forward.** A quarterly or lagging series has no value at a later column
+  date: write `null` there, not the last value again (for example Q3 2026 furnishings PCE
+  belongs under Jul 2026 only, and the Oct 2026 cell is `null`).
+- **No notes for nearby dates.** A cell that uses a nearby date because the exact one has no
+  value (Sep for Oct) is shown without a note. A note goes on a cell only when it says
+  something the reader cannot see and needs: this is very rare, and a table with more than
+  one note is wrong.
 - Multi-region or multi-category comparison: the first header is "Metric", then one header
   per region or category.
 - A single subject's key facts: headers `["Metric", "Value"]`, one row per fact.
 - Set the row's `format` once for all its numbers; `null` for rows of text.
-- A cell is a bare value, or `{ "value", "note", "signal" }` when it carries a signal or note.
+- Put the unit in the row label when the values are not in plain units: "Retail trade employment (thousands)", "Building permits (000s)".
+- A cell is a bare value, or `{ "value", "signal" }` when it carries a signal.
 - **Signals on tables.** Every table that compares values must carry signals, so the reader
   sees good and bad at a glance. `signal` is what the figure means for the business
   (`up` = favorable, `down` = unfavorable, `neutral` = flat or mixed), not the arrow of the
@@ -454,7 +551,14 @@ signal words. `**bold**` is the only markup allowed.
     within 0.5 of 0 = `neutral`. For rate rows (unemployment) use the reverse reading,
     and compare each region with the other regions when the value is not a growth rate.
   - States table: strongest states `up`, weakest states `down`.
-  - Never put a note on a cell unless it adds information. `null` cells stay `null`.
+  - Level tables (population, age, income, home value, housing units across states or
+    counties): the size of a level is not good or bad, so use `neutral`, or leave the cell
+    bare. Use `up`/`down` only for growth rates, unemployment, or an explicit better/worse
+    reading.
+  - Do not put a note on a cell. `null` cells stay `null`.
+  - **Growth rates are never `up` while negative.** A growth rate below zero is `down` and above
+    zero is `up`, even when it improved on the previous cell (-3.1% after -5.9% is still `down`).
+    The same figure carries the same signal in a card, a table and an insight.
   - **Sign check:** a cell showing growth below zero is never `up`, and above zero never
     `down` (a rising mortgage or unemployment rate is `down`). Check each cell's sign
     against its signal before writing it.
@@ -480,6 +584,26 @@ Shown as a gauge per source.
   - `neutral`: mixed, worth watching.
     Include at least one risk when the data shows one.
 - `title`: the finding itself, in a few words.
+- **Name the comparison.** Every change you state says what it is against: "fell 35.5% from
+  Oct 2025" or "fell from 7,727 in Jul 2026". "Fell in every state" is allowed only when it
+  holds against the same baseline in every state: a figure can fall against the previous quarter
+  and rise against a year earlier, as North Carolina's permits did. Check each state's sign
+  against the baseline you name.
+- Do not use "every", "all" or "weakest on everything" for a state or county unless it holds
+  in every row of the tables. Name the measures where it is weakest ("highest unemployment and
+  the steepest permit decline"). A high home value or an older median age is not a weakness.
+- Describe a market's direction only from the series that measures it. Do not call a category
+  "contracting" or "growing" from state growth rates when the national sales series moved the
+  other way: say both ("state sales are shrinking while national sales edged up 2.5%").
+- Write a change as direction plus size: "down 24.2%", never "down -24.2%". The sign appears
+  only when there is no direction word.
+- **Quote a value's own date.** A table column can hold a value from a nearby month (Nov for
+  the Oct column) because notes are not shown. When a series has a `grid`, its `source_date` is
+  the real date: use it in the insight ("4,090,000 in Nov 2025"), not the column's header month.
+  Without a `grid`, use the column's month only for a series that has a value in that month.
+- A figure quoted in an insight carries the same date as the number it comes from in the
+  report. If a card shows the latest weekly value and a table shows a sampled date, name the
+  date explicitly ("7.23% in Dec 2026" against "7.28% at Oct 2026") or quote the table value.
 - `evidence`: exactly 2 sentences. State the data point with **bold** figures, then what it
   means for the business. Write figures as they appear in the report's own sections.
 - Each insight must cross-reference, contrast, imply action, explain why, or flag a risk.
@@ -490,3 +614,10 @@ Shown as a gauge per source.
 
 - 3-5 follow-up questions in `prompts`.
 - Use explicit subject names. Never "it", "they" or "the category".
+- Check each follow-up against the tables before you write it: every measure it names must be
+  a row or column in this report, or in the data you were given. Days on market, home value by
+  county and similar measures are not asked unless they are shown. Ask about the next step the
+  reader would take with the figures that are here (a county's renter share against its home
+  value, a state's permits against its unemployment).
+- Ask only questions the loaded data can answer. Do not ask about a county measure that is
+  not a column in the county table (for example renter units or home values by county).

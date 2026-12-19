@@ -378,15 +378,15 @@
       "reasoning": null
     },
     {
-      "id": "together:deepseek-ai/DeepSeek-V4.1-Flash-1017:2026-10-17",
+      "id": "together:deepseek-ai/DeepSeek-V4.1-Flash-1214:2026-12-17",
       "currency": "USD",
       "unit": "per_million_tokens",
       "provider": "together",
-      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "effective_from": "2026-10-17",
-      "input": "0.30",
-      "output": "1.20",
-      "cached_input": null,
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "effective_from": "2026-12-17",
+      "input": "0.24",
+      "output": "0.96",
+      "cached_input": 0.0048,
       "cache_write": null,
       "reasoning": null
     },

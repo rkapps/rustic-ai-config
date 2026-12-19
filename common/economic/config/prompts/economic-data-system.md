@@ -41,8 +41,13 @@ the question.
 `fred_series(series_ids=[...], start_date=..., end_date=...)`
 Add `summary=true` **only when the goal contains the line `Summary: yes`**. It makes each series return a `summary` (latest value, value a year earlier, year-over-year change) and just two observations, for reports that show one figure per series. Without that line, never send `summary`: the report needs the full history.
 Use `period.start_date` and `period.end_date`. Never send `limit`.
+Add `grid_count=5` and `grid_step_months=3` **when the goal does not contain `Summary: yes`**. Each series then comes back with a `grid`: one cell per column date, already chosen. Never send `grid_count` together with `summary`. Never send `grid_end`.
 Count the ids in the block and check your call has the same count before submitting.
 If there are none, do not call this tool.
+
+**county_table**: only when `geography.counties` is not empty. Call it **once, instead of `fred_series` and `census_data`**, and call neither of them:
+`county_table(counties=[...], series_ids=[...], variables=[...], year="LAST2", start_date=..., end_date=...)`
+`counties` is `geography.counties` copied exactly (fips, name, state; drop `population` and `region` if present). `series_ids` is every id in the block's `series_ids`; `variables` is the `variable` of each item in `census.variables`. Return its `county_rows` as the output's `county_rows`. Leave `fred_series` and `census` empty.
 
 **fred_regional**: only when `regional` is present and has template ids. One call with every
 id in `regional.template_ids` (or every `template_id` in `regional.templates`):

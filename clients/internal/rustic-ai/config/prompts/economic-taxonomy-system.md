@@ -34,7 +34,7 @@ Place, one of the following:
 - `states`: two-letter codes, for example `["AZ","TX"]`. A city means its state (Phoenix is
   `AZ`, Nashville is `TN`). Send at most 8.
 - `region`: one of `northeast`, `midwest`, `south`, `west`, when the goal names one of
-  those four, or asks to compare US regions.
+  those four.
 - Informal regions are not a `region` value. Send their states instead: Southwest is `AZ`,
   `NM`, `TX`, `OK`; Pacific Northwest is `WA`, `OR`; New England is `CT`, `ME`, `MA`, `NH`,
   `RI`, `VT`; Southeast is `FL`, `GA`, `SC`, `NC`, `AL`, `MS`, `TN`.
@@ -42,11 +42,23 @@ Place, one of the following:
   Never list all the states, and never send an empty string or an empty list.
 - Never send both `states` and `region`.
 
-Comparing places: when the goal compares US regions or states, ranks states, or asks which
-regions or states are strongest, weakest, leading or driving something, send
-`compare: "regions"` and no `states` and no `region`. Never list all the states for this.
-Otherwise leave `compare` out.
+## Named states always win
 
-- When the goal contains `Detail: county`, call `economic_demo_taxonomy` with the states from
-  `Place:` (two-letter codes, at most 4) and `detail: "county"`. Send no `compare` and no
-  `region`. Do not send `detail` when the goal does not contain `Detail: county`.
+When `Place:` lists state codes (for example `Place: GA, FL, NC, SC (named states)`), send
+those codes in `states`. Send no `compare` and no `region`. This holds even when the goal
+asks which of them is best, strongest or weakest: ranking named states is done from their
+data, not with `compare`.
+
+## Comparing regions
+
+Send `compare: "regions"`, with no `states` and no `region`, **only** when the goal says
+`Place: compare US regions`, or asks which US regions or states are strongest, weakest or
+leading **without naming any state**. Never list all the states for this. Otherwise leave
+`compare` out.
+
+## County detail
+
+When the goal contains the line `Detail: county`, send the states from `Place:` (two-letter
+codes, at most 4) and `detail: "county"`. Send no `compare` and no `region`. Do not send
+`detail` when the goal does not contain `Detail: county`. Do not infer it from the words of
+the question.
